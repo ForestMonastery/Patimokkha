@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Noto Serif Sinhala", Georgia, serif;
+  --font-serif: "Noto Serif Sinhala", Georgia, serif;
+  --font-sans: "Noto Sans Sinhala", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "Noto Sans Sinhala", monospace;
+  --font-sinhala: "Noto Serif Sinhala", serif;
+}
+
+@layer base {
+  :root,
+  html[data-theme='parchment'] {
+    --reader-bg: #fbf9f5;
+  }
+
+  html[data-theme='cream'] {
+    --reader-bg: #f5eedb;
+  }
+
+  html[data-theme='mint'] {
+    --reader-bg: #eef7f2;
+  }
+
+  html[data-theme='sky'] {
+    --reader-bg: #eff6fc;
+  }
+
+  html.dark,
+  html[data-theme='night'] {
+    --reader-bg: #12100e;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(120, 113, 108, 0.25);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(120, 113, 108, 0.45);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  line-height: 1.9;
+}
+
+.font-sinhala {
+  font-family: var(--font-sinhala);
+  line-height: 1.92;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Semantic highlight styles for Sinhala translation */
+.hl-ruling {
+  background-color: rgba(140, 45, 25, 0.11);
+  color: #6B1F10;
+  padding: 0.05em 0.3em;
+  border-radius: 2px;
+}
+.dark .hl-ruling {
+  background-color: rgba(217, 119, 87, 0.18);
+  color: #F6C5B6;
+}
+
+.hl-exception {
+  background-color: rgba(20, 83, 45, 0.10);
+  color: #14532D;
+  padding: 0.05em 0.3em;
+  border-radius: 2px;
+}
+.dark .hl-exception {
+  background-color: rgba(74, 222, 128, 0.14);
+  color: #BBF7D0;
+}
+
+.hl-definition {
+  background-color: rgba(30, 58, 138, 0.09);
+  color: #1E3A8A;
+  padding: 0.05em 0.3em;
+  border-radius: 2px;
+}
+.dark .hl-definition {
+  background-color: rgba(96, 165, 250, 0.15);
+  color: #BFDBFE;
+}
+
+/* Distinct inline highlight for special Aṭṭhakathā points */
+.hl-special {
+  background-color: rgba(217, 119, 6, 0.16);
+  color: #78350F;
+  padding: 0.05em 0.32em;
+  border-radius: 2px;
+}
+.dark .hl-special {
+  background-color: rgba(245, 158, 11, 0.22);
+  color: #FDE68A;
+}
+
+/* Uniform Āpatti & Anāpatti Color Coding (Pārājika Red → Dukkaṭa Dark Yellow, Anāpatti Green) */
+.hl-parajika {
+  background-color: rgba(220, 38, 38, 0.15);
+  color: #991B1B;
+  font-weight: 600;
+  padding: 0.04em 0.34em;
+  border-radius: 2px;
+}
+.dark .hl-parajika {
+  background-color: rgba(239, 68, 68, 0.24);
+  color: #FCA5A5;
+}
+
+.hl-sanghadisesa {
+  background-color: rgba(225, 29, 72, 0.12);
+  color: #9F1239;
+  font-weight: 600;
+  padding: 0.04em 0.34em;
+  border-radius: 2px;
+}
+.dark .hl-sanghadisesa {
+  background-color: rgba(244, 63, 94, 0.22);
+  color: #FDA4AF;
+}
+
+.hl-thullaccaya {
+  background-color: rgba(234, 88, 12, 0.16);
+  color: #9A3412;
+  font-weight: 600;
+  padding: 0.04em 0.34em;
+  border-radius: 2px;
+}
+.dark .hl-thullaccaya {
+  background-color: rgba(249, 115, 22, 0.24);
+  color: #FDBA74;
+}
+
+.hl-pacittiya {
+  background-color: rgba(217, 119, 6, 0.18);
+  color: #92400E;
+  font-weight: 600;
+  padding: 0.04em 0.34em;
+  border-radius: 2px;
+}
+.dark .hl-pacittiya {
+  background-color: rgba(245, 158, 11, 0.22);
+  color: #FDE68A;
+}
+
+.hl-dukkata {
+  background-color: rgba(202, 138, 4, 0.25);
+  color: #713F12;
+  font-weight: 600;
+  padding: 0.04em 0.34em;
+  border-radius: 2px;
+}
+.dark .hl-dukkata {
+  background-color: rgba(234, 179, 8, 0.24);
+  color: #FEF08A;
+}
+
+.hl-anapatti {
+  background-color: rgba(21, 128, 61, 0.14);
+  color: #14532D;
+  font-weight: 600;
+  padding: 0.04em 0.34em;
+  border-radius: 2px;
+}
+.dark .hl-anapatti {
+  background-color: rgba(34, 197, 94, 0.20);
+  color: #86EFAC;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

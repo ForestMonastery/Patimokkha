@@ -1,0 +1,6 @@
+{
+  "name": "Kaṅkhāvitaraṇī Vinaya Archive",
+  "description": "English translation and Pāḷi Mūla critical study edition of the Kaṅkhāvitaraṇī Aṭṭhakathā (Nidānuddesa and 4 Pārājikas) with Vinaya Mūla stories, Padabhājana word analysis, and commentarial discrepancy notes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
