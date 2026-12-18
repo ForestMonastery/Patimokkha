@@ -23,7 +23,7 @@ import { SaptadasakaraTable } from './components/SaptadasakaraTable';
 import { SearchModal } from './components/SearchModal';
 import { SettingsSheet, type ReaderThemeId } from './components/SettingsSheet';
 
-const SOURCE_ASSET_PATH = '/assets/aistudio/_______________-____________-________ab402637.md';
+const SOURCE_ASSET_PATH = `${import.meta.env.BASE_URL}assets/aistudio/_______________-____________-________ab402637.md`;
 
 const STORAGE_KEYS = {
   theme: 'kkh_theme_v1',
