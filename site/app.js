@@ -269,7 +269,7 @@ const $ = id => document.getElementById(id);
 // භාෂාව
 const EN = {
   'පාතිමොක්ඛ අධ්‍යයනය': 'Pātimokkha Study', 'කඞ්ඛාවිතරණී අට්ඨකථාව ඇසුරෙන්': 'Based on the Kaṅkhāvitaraṇī commentary',
-  'පදයක් සොයන්න': 'Search a word…', 'සොයන්න': 'Search', 'සැකසුම්': 'Settings', 'පටුන': 'Contents',
+  'සිංහල හෝ English අකුරෙන් සොයන්න': 'Search in Sinhala or English letters', 'සොයන්න': 'Search', 'සැකසුම්': 'Settings', 'පටුන': 'Contents',
   'පෙනුම': 'Appearance', 'ආලෝක': 'Light', 'අඳුරු': 'Dark', 'අකුරු ප්‍රමාණය': 'Text size', 'භාෂාව': 'Language', 'යෙදුම': 'App',
   'යෙදුම install කරන්න': 'Install the app', 'Install කරන ආකාරය (Android · iPhone · Windows)': 'How to install (Android · iPhone · Windows)',
   'Offline ZIP ගොනුව බාගන්න': 'Download offline ZIP', 'යාවත්කාලීන පරීක්ෂා කරන්න': 'Check for updates', 'යෙදුම install කරන ආකාරය': 'How to install the app',
@@ -311,7 +311,7 @@ $('fsDown').addEventListener('click', () => { fs = Math.max(13, fs - 1); applyFs
 const setTheme = t => {
   document.documentElement.dataset.theme = t;
   $('themeSeg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.th === t));
-  document.querySelector('meta[name=theme-color]')?.setAttribute('content', t === 'dark' ? '#1a0405' : '#3f0a0c');
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', t === 'dark' ? '#2a1a10' : '#7a320a');
 };
 setTheme(store.get('pm-theme') === 'dark' ? 'dark' : 'light');
 $('themeSeg').addEventListener('click', e => { const b = e.target.closest('[data-th]'); if (b) { setTheme(b.dataset.th); store.set('pm-theme', b.dataset.th); } });
@@ -389,9 +389,52 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
 // ───────── සෙවුම ─────────
 const strip = s => String(s || '').replace(/\{\{\w+\|/g, '').replace(/\}\}|\[\[|\]\]|\*\*|^#+ |^!! |^\s*[-|]/gm, '').replace(/-{3,}|:?-{2,}:?/g, ' ').replace(/[*|]/g, ' ').replace(/[\u200c\u200d]/g, '').replace(/\s+/g, ' ').trim();
 const norm = s => strip(s).toLowerCase();
+// සිංහල / පාළි / Singlish → පොදු ලතින් "හැඩය" (සෙවීම සඳහා)
+const ROM = (() => {
+  const C = { 'ක':'k','ඛ':'k','ග':'g','ඝ':'g','ඞ':'n','ඟ':'ng','ච':'c','ඡ':'c','ජ':'j','ඣ':'j','ඤ':'n','ඥ':'gn','ඦ':'nj','ට':'t','ඨ':'t','ඩ':'d','ඪ':'d','ණ':'n','ඬ':'nd','ත':'t','ථ':'t','ද':'d','ධ':'d','න':'n','ඳ':'nd','ප':'p','ඵ':'p','බ':'b','භ':'b','ම':'m','ඹ':'mb','ය':'y','ර':'r','ල':'l','ව':'v','ශ':'s','ෂ':'s','ස':'s','හ':'h','ළ':'l','ෆ':'f' };
+  const V = { 'අ':'a','ආ':'a','ඇ':'a','ඈ':'a','ඉ':'i','ඊ':'i','උ':'u','ඌ':'u','ඍ':'ri','ඎ':'ri','එ':'e','ඒ':'e','ඓ':'ai','ඔ':'o','ඕ':'o','ඖ':'au' };
+  const S = { 'ා':'a','ැ':'a','ෑ':'a','ි':'i','ී':'i','ු':'u','ූ':'u','ෘ':'ru','ෲ':'ru','ෙ':'e','ේ':'e','ෛ':'ai','ො':'o','ෝ':'o','ෞ':'au','ෟ':'lu' };
+  const isV = ch => 'aeiou'.includes(ch);
+  return str => {
+    const out = []; // [ch, srcIndex]
+    const s = String(str);
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i];
+      if (C[ch]) {
+        for (const c of C[ch]) out.push([c, i]);
+        let j = i + 1; while (s[j] === '\u200d' || s[j] === '\u200c') j++;
+        const nx = s[j];
+        if (nx === '්') { i = j; continue; }
+        if (S[nx]) { for (const c of S[nx]) out.push([c, j]); i = j; continue; }
+        out.push(['a', i]); continue;
+      }
+      if (V[ch]) { for (const c of V[ch]) out.push([c, i]); continue; }
+      if (ch === 'ං') { out.push(['m', i]); continue; }
+      if (ch === 'ඃ') { out.push(['h', i]); continue; }
+      if (S[ch] || ch === '්' || ch === '\u200d' || ch === '\u200c') continue;
+      let l = ch.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      if (l === 'w') l = 'v'; else if (l === 'ŋ') l = 'm'; else if (l === 'x') l = 'ks'; else if (l === 'z') l = 's'; else if (l === 'q') l = 'k';
+      if (/[a-z0-9]/.test(l)) { for (const c of l) out.push([c, i]); }
+      else out.push([' ', i]);
+    }
+    // h ව්‍යඤ්ජනයකට පසු ඉවත් කිරීම (kh→k, th→t, sh→s …) සහ දෙවරක් ආ අකුරු එකක් කිරීම
+    const r = [];
+    for (const p of out) {
+      const prev = r[r.length - 1];
+      if (p[0] === 'h' && prev && !isV(prev[0]) && prev[0] !== ' ') continue;
+      if (prev && prev[0] === p[0]) continue;
+      r.push(p);
+    }
+    for (let k = 0; k < r.length - 1; k++) if (r[k][0] === 'm' && 'kg'.includes(r[k + 1][0])) r[k] = ['n', r[k][1]];
+    let t = '', m = [];
+    for (const [c, i] of r) { if (c === ' ' && (t.endsWith(' ') || !t)) continue; t += c; m.push(i); }
+    return { s: t, m };
+  };
+})();
 let INDEX = null;
 const buildIndex = () => {
   const I = [], add = (pg, id, crumb, title, text, pali) => I.push({ pg, id, crumb, title: strip(title), text: strip(text), pali: strip(pali), n: norm(title + ' ' + text + ' ' + (pali || '')) });
+  const fin = () => I.forEach(e => { e.r = ROM(e.n).s; e.rt = ROM(e.title).s; });
   const nm = id => tr(NAV.flatMap(g => g.items.flatMap(it => [it, ...(it.kids || [])])).find(x => x.id === id)?.t || id);
   if (window.BN) {
     add('bahira-nidana', 'main', nm('bahira-nidana'), nm('bahira-nidana'), window.BN.intro.b, window.BN.intro.p);
@@ -410,22 +453,43 @@ const buildIndex = () => {
     [...(P.padaSp || []), ...(P.kvSp || []), ...P.stories.flatMap(s => s.sp || []), ...(P.vinita || []).flatMap(g => g.sp || [])].forEach(n => add(pg, n.kv >= 0 ? `kv-${n.kv + 1}` : `${x}-kv`, `${c} › සමන්තපාසාදිකා`, n.t, n.s, n.p));
     P.s17.forEach((r, i) => add(pg, `${x}-s17`, `${c} › ${tr('සප්තදසාකාරය')}`, `${i + 1}. ${r.t}`, r.s, r.p));
   }
+  fin();
   return I;
 };
 const hsQ = $('hsQ'), hsPanel = $('hsPanel');
-const snip = (t, q) => { const i = t.toLowerCase().indexOf(q); if (i < 0) return esc(t.slice(0, 160)) + (t.length > 160 ? '…' : ''); const a = Math.max(0, i - 60); return (a ? '…' : '') + esc(t.slice(a, i)) + `<mark>${esc(t.slice(i, i + q.length))}</mark>` + esc(t.slice(i + q.length, i + q.length + 110)) + '…'; };
+// t පාඨයේ [a,b) කොටස mark කර කෙටි උපුටනයක්
+const cut = (t, a, b) => { let s0 = Math.max(0, a - 60); while (s0 > 0 && /[\u0DCA-\u0DDF\u0DF2\u0DF3\u200c\u200d\u0D82\u0D83]/.test(t[s0])) s0--; return (s0 ? '…' : '') + esc(t.slice(s0, a)) + `<mark>${esc(t.slice(a, b))}</mark>` + esc(t.slice(b, b + 110)) + (b + 110 < t.length ? '…' : ''); };
+const isLat = w => /[a-z]/.test(w);
+const wkey = w => isLat(w) ? ROM(w).s.trim() : w;
+const has = (e, w, k) => isLat(w) ? e.r.includes(k) : e.n.includes(w);
+// පාඨය තුළ වචනය සොයා පරාසය දෙයි (Singlish නම් ROM සිතියම මගින්)
+const find = (t, w, k) => {
+  if (!t) return null;
+  if (!isLat(w)) { const i = t.toLowerCase().indexOf(w); return i < 0 ? null : [i, i + w.length]; }
+  const R = ROM(t), i = R.s.indexOf(k); if (i < 0) return null;
+  let a = R.m[i], b = R.m[i + k.length - 1] + 1;
+  while (b < t.length && /[\u0DCA-\u0DDF\u0DF2\u0DF3\u200c\u200d\u0D82\u0D83]/.test(t[b])) b++;
+  return [a, b];
+};
 let hits = [];
 const runSearch = () => {
   const q = norm(hsQ.value); $('hsX').hidden = !hsQ.value;
-  if (q.length < 2) { hsPanel.hidden = true; return; }
+  const words = q.split(' ').filter(Boolean).map(w => [w, wkey(w)]).filter(([w, k]) => k.length >= (isLat(w) ? 2 : 1));
+  if (q.length < 2 || !words.length) { hsPanel.hidden = true; return; }
   INDEX = INDEX || buildIndex();
-  const words = q.split(' ').filter(Boolean);
-  hits = INDEX.map(e => { if (!words.every(w => e.n.includes(w))) return null; let sc = 0; const tl = e.title.toLowerCase(); if (tl.includes(q)) sc += 10; if (e.text.toLowerCase().includes(q)) sc += 3; return [sc, e]; }).filter(Boolean).sort((a, b) => b[0] - a[0]).slice(0, 60).map(x => x[1]);
+  const [w0, k0] = words[0], full = isLat(q) ? ROM(q).s.trim() : q;
+  hits = INDEX.map(e => { if (!words.every(([w, k]) => has(e, w, k))) return null; let sc = 0; if (isLat(q) ? e.rt.includes(full) : e.title.toLowerCase().includes(q)) sc += 10; if (isLat(q) ? e.r.includes(full) : e.n.includes(q)) sc += 3; return [sc, e]; }).filter(Boolean).sort((a, b) => b[0] - a[0]).slice(0, 60).map(x => x[1]);
   $('hsMeta').textContent = hits.length ? (lang === 'en' ? `${hits.length}${hits.length === 60 ? '+' : ''} results` : `ප්‍රතිඵල ${hits.length}${hits.length === 60 ? '+' : ''}`) : (lang === 'en' ? 'No results.' : 'ප්‍රතිඵල නැත.');
-  $('hsRes').innerHTML = hits.map((e, i) => { const src = e.text.toLowerCase().includes(words[0]) ? e.text : e.pali.toLowerCase().includes(words[0]) ? e.pali : e.text; return `<li><a href="#${e.pg}" data-hit="${i}"><span class="hs-c">${esc(e.crumb)}</span><b>${esc(e.title)}</b><span class="hs-s${src === e.pali && src !== e.text ? ' pl' : ''}">${snip(src, words[0])}</span></a></li>`; }).join('');
+  $('hsRes').innerHTML = hits.map((e, i) => {
+    let pl = false, r = find(e.text, w0, k0), src = e.text;
+    if (!r && (r = find(e.pali, w0, k0))) { src = e.pali; pl = true; }
+    const sn = r ? cut(src, r[0], r[1]) : esc(e.text.slice(0, 160)) + (e.text.length > 160 ? '…' : '');
+    const tr0 = find(e.title, w0, k0), tt = tr0 ? esc(e.title.slice(0, tr0[0])) + `<mark>${esc(e.title.slice(tr0[0], tr0[1]))}</mark>` + esc(e.title.slice(tr0[1])) : esc(e.title);
+    return `<li><a href="#${e.pg}" data-hit="${i}"><span class="hs-c">${esc(e.crumb)}</span><b>${tt}</b><span class="hs-s${pl ? ' pl' : ''}">${sn}</span></a></li>`;
+  }).join('');
   hsPanel.hidden = false;
 };
-const closeSearch = () => { hsPanel.hidden = true; document.body.classList.remove('searching'); };
+const closeSearch = () => { hsPanel.hidden = true; document.body.classList.remove('searching'); if (document.activeElement === hsQ) hsQ.blur(); };
 const goHit = e => {
   closeSearch(); hsQ.blur(); document.body.classList.remove('navopen');
   const flash = () => { const el = document.getElementById(e.id); if (el) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); } };
@@ -436,10 +500,12 @@ let hsT;
 hsQ.addEventListener('input', () => { clearTimeout(hsT); hsT = setTimeout(runSearch, 120); });
 hsQ.addEventListener('focus', () => { openSet(false); if (hsQ.value.trim().length >= 2) runSearch(); });
 $('hsForm').addEventListener('submit', e => { e.preventDefault(); runSearch(); if (hits[0]) goHit(hits[0]); });
-$('hsX').addEventListener('click', () => { hsQ.value = ''; $('hsX').hidden = true; closeSearch(); hsQ.focus(); });
+$('hsX').addEventListener('click', () => { hsQ.value = ''; $('hsX').hidden = true; hsPanel.hidden = true; hsQ.focus(); });
+hsQ.addEventListener('keydown', e => { if (e.key === 'Escape') closeSearch(); });
 $('hsRes').addEventListener('click', e => { const a = e.target.closest('[data-hit]'); if (a) { e.preventDefault(); goHit(hits[+a.dataset.hit]); } });
-$('hsOpen').addEventListener('click', () => { document.body.classList.add('searching'); hsQ.focus(); });
-document.addEventListener('click', e => { if (!hsPanel.hidden && !hsPanel.contains(e.target) && !e.target.closest('#hsForm')) closeSearch(); });
+$('hsOpen').addEventListener('click', () => { openSet(false); document.body.classList.add('searching'); hsQ.focus(); });
+// පිටුවේ වෙනත් තැනක click කළ විට සෙවුම පෙර ප්‍රමාණයට
+document.addEventListener('click', e => { if (document.body.classList.contains('searching') && !hsPanel.contains(e.target) && !e.target.closest('#hsForm,#hsOpen')) closeSearch(); });
 applyLang();
 
 const topEl = document.querySelector('header.top');
