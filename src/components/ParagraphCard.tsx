@@ -330,7 +330,7 @@ export const ParagraphCard: React.FC<ParagraphCardProps> = ({
                 {paragraph.samantapasadikaNotes.map((note, nIdx) => (
                   <div
                     key={nIdx}
-                    className="text-sm leading-relaxed text-stone-800 dark:text-stone-200 space-y-1"
+                    className="text-sm leading-relaxed text-stone-800 dark:text-stone-200 space-y-2"
                   >
                     <div className="font-semibold text-purple-900 dark:text-purple-300">
                       {note.source}
@@ -340,6 +340,57 @@ export const ParagraphCard: React.FC<ParagraphCardProps> = ({
                       showHighlights={showHighlights}
                       searchHighlight={searchHighlight}
                     />
+                    {note.table && (
+                      <div className="border border-purple-200 dark:border-purple-500/30 overflow-hidden bg-white/80 dark:bg-[#160E20]/80 mt-2">
+                        <div className="px-3 py-1.5 bg-purple-100/70 dark:bg-purple-950/50 border-b border-purple-200 dark:border-purple-500/30 text-xs font-semibold text-purple-950 dark:text-purple-200">
+                          {note.table.caption}
+                        </div>
+                        <div className="overflow-x-auto">
+                          <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                              <tr className="border-b border-purple-200/80 dark:border-purple-500/25 bg-purple-50/70 dark:bg-purple-950/30">
+                                {note.table.headers.map((h, hIdx) => (
+                                  <th
+                                    key={hIdx}
+                                    className="px-3 py-1.5 text-xs font-semibold text-purple-900 dark:text-purple-200"
+                                  >
+                                    {h}
+                                  </th>
+                                ))}
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-purple-200/60 dark:divide-purple-500/20">
+                              {note.table.rows.map((row, rIdx) => (
+                                <tr key={rIdx}>
+                                  {row.map((cell, cIdx) => (
+                                    <td
+                                      key={cIdx}
+                                      className={`px-3 py-2 align-top leading-relaxed ${
+                                        cIdx === 0
+                                          ? 'font-medium text-stone-900 dark:text-stone-100 tabular-nums'
+                                          : 'text-stone-700 dark:text-stone-300'
+                                      }`}
+                                    >
+                                      <FormattedText
+                                        text={cell}
+                                        inlineOnly
+                                        showHighlights={showHighlights}
+                                        searchHighlight={searchHighlight}
+                                      />
+                                    </td>
+                                  ))}
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                        {note.table.footnote && (
+                          <div className="px-3 py-1.5 border-t border-purple-200/70 dark:border-purple-500/20 text-xs text-purple-900/75 dark:text-purple-300/75">
+                            {note.table.footnote}
+                          </div>
+                        )}
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>

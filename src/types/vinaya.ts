@@ -27,6 +27,7 @@ export interface WordAnalysisItem {
 export interface ImportantNote {
   source: string;
   detail: string;
+  table?: TableBlock;
 }
 
 export interface VinayaParagraph {

@@ -36,8 +36,7 @@ This document summarizes everything built so far, all scholarly/editorial conven
    - Full coverage of all 13 Saṅghādisesa rules (*Sukkavissaṭṭhi* through *Kuladūsaka* + *Saṅghādisesa Nigamana*).
    - **Important Structural Fixes Already Applied:**
      - `sg1-m-0` (*Saṅghādisesuddesa* opening: *"Ime kho panāyasmanto terasa saṅghādisesā..."*) was moved out of `කථාවස්තුව` (`tabGroup: 'pali'`) into `කඞ්ඛාවිතරණී` (`sg1-sub-kankha-intro`), so the Story tab opens directly with Ven. Seyyasaka's story (`sg1-c-1`), matching Pārājika 1.
-     - Under **Saṅghādisesa 1**, added full breakdown of how **2,000 Saṅghādisesa offenses (*ද්වෙ ආපත්තිසහස්සානි*)** arise (`sg1-3` under `sg1-sub-2000` + note in `sg1-c-3`):
-       `4 රූප ස්ථාන (අජ්ඣත්ත, බහිද්ධ, අජ්ඣත්තබහිද්ධ, ආකාස) × 5 උපත්ථම්භ (රාග, වච්ච, පස්සාව, වාත, උච්චාලිඞ්ගපාණකදට්ඨ) × 10 අරමුණු (ආරෝග්‍යත්ථාය ... දවත්ථාය) × 10 දසවිධ ශුක්‍ර (නීල ... සප්පිවණ්ණ) = 2,000`, with verbatim *Samantapāsādikā* Pāḷi and two structured tables.
+     - Under **Saṅghādisesa 1**, added **one** concise summary of how **2,000 Saṅghādisesa offenses (*ද්වෙ ආපත්තිසහස්සානි*)** arise (`10 × 10 × 5 × 4 = 2,000`) inside **Samantapāsādikā's (`Sp.`) purple color-coded box** on `sg1-c-3` (with a compact summary table).
      - Separated **විපත්ති** and **අංග** onto separate bullets across all SG1–SG13 commentary summaries (never merged on one bullet).
      - Shortened `sg1-2` bullet 7 label from `අංග (විපත්තියට පසු ව වෙන ම — අංග 3 කි):` to `අංග 3:` per user feedback (*"short and sweet"*).
 
@@ -47,14 +46,14 @@ This document summarizes everything built so far, all scholarly/editorial conven
 
 | File / Folder | Responsibility |
 | --- | --- |
-| `src/types/vinaya.ts` | Core TypeScript interfaces (`VinayaSection`, `VinayaParagraph`, `SectionSubtitle`, `SaptadasakaraItem`, `SourceProvenance`, `PreceptTab`, `TableBlock`, etc.) |
+| `src/types/vinaya.ts` | Core TypeScript interfaces (`VinayaSection`, `VinayaParagraph`, `SectionSubtitle`, `SaptadasakaraItem`, `SourceProvenance`, `PreceptTab`, `TableBlock`, `ImportantNote`, etc.) |
 | `src/utils/paliParser.ts` | Parses the Sinhala-script Pāḷi `.md` source into `ParsedSourceSection` arrays, strips VRI page markers, and converts Sinhala Pāḷi to IAST (`sinhalaToIast`) |
 | `src/data/corpus.ts` | Builds all 18 active `VinayaSection` objects (`buildPhase1Corpus`) and lists `PLANNED_VINAYA_EXPANSION` |
 | `src/data/nidana.ts` | Nidāna data + exports `ParagraphTranslationEntry` interface (`sourceGroup?: keyof ParsedSourceSection`) |
 | `src/data/parajika1.ts` .. `parajika4.ts` | Pārājika 1–4 entries, subtitles, and 17-point *Saptadasakāra* arrays |
 | `src/data/sanghadisesa1_4.ts`, `5_9.ts`, `10_13.ts` | Saṅghādisesa 1–13 entries, subtitles, and 17-point *Saptadasakāra* arrays |
 | `src/components/NavigationPane.tsx` | Left sidebar with collapsible sections (`නිදානුද්දෙසො`, `[4] පාරාජිකුද්දෙසො`, `[13] සඞ්ඝාදිසෙසුද්දෙසො`) and overview cards |
-| `src/components/ParagraphCard.tsx` | Renders Pāḷi box (collapsible for `kankhavitarani`), Sinhala translation, `tables`, `wordAnalysis`, `canonExtraNotes`, and `samantapasadikaNotes` |
+| `src/components/ParagraphCard.tsx` | Renders Pāḷi box (collapsible for `kankhavitarani`), Sinhala translation, `tables`, `wordAnalysis`, `canonExtraNotes`, and purple `Sp.` `samantapasadikaNotes` (including optional `note.table`) |
 | `src/components/FormattedText.tsx` | Markdown-like parser (`-` bullets, `**bold**`, `*italic*`), explicit `==token:text==` spans, and automatic Sinhala *Āpatti*/*Anāpatti* word colorizer |
 | `src/components/SaptadasakaraTable.tsx` | 17-point Vinaya analysis table + Pāḷi toggle + filter/highlight for `vipatti` and `anga` |
 | `src/components/SearchModal.tsx` | Full-text search across Sinhala, Sinhala Pāḷi, IAST, and table contents |
@@ -67,13 +66,19 @@ This document summarizes everything built so far, all scholarly/editorial conven
 
 1. **100% Translated Sinhala Scholarly Copy:**
    - Every Pāḷi phrase or canonical term cited in translations/notes must be clearly explained in accurate, readable Sinhala. Never leave untranslated Pāḷi fragments standing alone.
-2. **Three-Tab Structure per Precept (`PreceptTab`):**
-   - `pali` (`පෙළ · කථාවස්තුව හා පදභාජනය`): Strictly canonical *Kathāvatthu* (origin story), *Mūla/Anupaññatti* rule text, *Padabhājana*, *Vinītavatthu*, and *Samantapāsādikā* (`Sp.`) notes. Do **not** place *Uddesa* section preambles inside the story section.
-   - `kankha` (`කඞ්ඛාවිතරණී · පද විවරණය`): Commentary, word definitions, *Mātikā* summary, special numerical matrices (like 25 *Avahāras*, 2,000 *Saṅghādisesas*), and separate **විපත්ති** and **අංග** lines.
+2. **Single Explanation Rule & `Sp.` Purple Color Code Rule (CRITICAL):**
+   - **Keep ONLY ONE explanation** of any point — do not duplicate it across Mūla, Kaṅkhāvitaraṇī, and Samantapāsādikā.
+   - If an explanation is already in **Mūla**, do **not** repeat it from *Samantapāsādikā*.
+   - If an explanation is already in **Kaṅkhāvitaraṇī**, do **not** repeat it from *Samantapāsādikā*.
+   - Only add **Samantapāsādikā (`Sp.`)** when explaining a **special point specifically related to the offense** that is missing from Mūla and Kaṅkhāvitaraṇī.
+   - Whenever an explanation comes from **Samantapāsādikā**, it **must** live inside `samantapasadikaNotes` so it renders in **Samantapāsādikā's own purple color code** (`Sp. · සමන්තපාසාදිකා අට්ඨකථාව` in `ParagraphCard.tsx`), not as a plain commentary card.
+3. **Three-Tab Structure per Precept (`PreceptTab`):**
+   - `pali` (`පෙළ · කථාවස්තුව හා පදභාජනය`): Strictly canonical *Kathāvatthu* (origin story), *Mūla/Anupaññatti* rule text, *Padabhājana*, *Vinītavatthu*, and *Samantapāsādikā* (`Sp.`) purple offense notes. Do **not** place *Uddesa* section preambles inside the story section.
+   - `kankha` (`කඞ්ඛාවිතරණී · පද විවරණය`): Commentary, word definitions, *Mātikā* summary, special numerical matrices, and separate **විපත්ති** and **අංග** lines.
    - `saptadasakara` (`සප්තදසාකාරය · අංග 17`): 17-point analysis table (`vipatti` and `anga` items marked with `emphasis: 'vipatti' | 'anga'`).
-3. **Concise Bullet Labels ("Short and Sweet"):**
+4. **Concise Bullet Labels ("Short and Sweet"):**
    - Keep summary headings short and immediately scannable (e.g., `**අංග 3:**` instead of verbose parenthetical labels like `**අංග (විපත්තියට පසු ව වෙන ම — අංග 3 කි):**`).
-4. **Uniform Āpatti Color Coding (`src/index.css` & `src/components/FormattedText.tsx`):**
+5. **Uniform Āpatti Color Coding (`src/index.css` & `src/components/FormattedText.tsx`):**
    - Consistent severity gradient everywhere (explicit `==token:text==` and auto-matched Sinhala penalty words):
      - `parajika` → **Red** (`.hl-parajika`)
      - `sanghadisesa` → **Crimson-Rose** (`.hl-sanghadisesa`)
@@ -83,7 +88,7 @@ This document summarizes everything built so far, all scholarly/editorial conven
      - `anapatti` → **Green** (`.hl-anapatti`)
    - Additional semantic tags: `==ruling:...==`, `==exception:...==`, `==def:...==`, `==special:...==`.
    - **Rule for New Sections:** When adding Aniyata, Nissaggiya, or Pācittiya rules, update exclusion regexes in `src/components/FormattedText.tsx` (e.g., `PACITTIYA_SUFFIX_EXCLUDE` / prefix exclusions) so rule names/counts (e.g., *"පළමු පාචිත්තිය ශික්ෂාපදය"*) are not accidentally highlighted as an offense penalty.
-5. **TypeScript Safety:**
+6. **TypeScript Safety:**
    - `SourceProvenance` only permits `'vinaya_pali' | 'patimokkha_mula' | 'kankhavitarani'`.
    - `ParagraphTranslationEntry['sourceGroup']` must match keys in `ParsedSourceSection` (`src/utils/paliParser.ts`).
 
