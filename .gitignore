@@ -6,3 +6,5 @@ coverage/
 *.log
 .env*
 !.env.example
+site/version.json
+site/kv-study-offline.zip

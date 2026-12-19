@@ -28,6 +28,7 @@ const tocFor = id => PAGE_DATA[id] ? TOC(id.slice(-1)) : id === 'bahira-nidana' 
   : id === 'nidana-uddesa' && window.NID ? [['nid-text', '1. නිදාන පාඨය'], ...window.NID.kvGroups.map((g, i) => [`nid-kv-${i + 1}`, `2.${i + 1} ${g.h}`])] : null;
 
 // ───────── සලකුණු → HTML ─────────
+let tr = s => s, trPage = h => h;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const inline = s => esc(s)
   .replace(/\{\{([res])\|(.+?)\}\}/g, (m, k, x) => `<mark class="${k}">${x}</mark>`)
@@ -98,7 +99,7 @@ function pageRule(P, KV) {
   <h2 class="title">${P.name}</h2>`;
 
   // ── පටිති 3 ──
-  h += `<div class="tabs" role="tablist">${TABS.map(([k, t], i) => `<button role="tab" class="tabbtn" data-t="${k}" aria-selected="${i === 0}">${t}</button>`).join('')}</div><section class="tab" data-tab="story">`;
+  h += `<div class="tabs" role="tablist">${TABS.map(([k, t], i) => `<button role="tab" class="tabbtn" data-t="${k}" aria-selected="${i === 0}">${tr(t)}</button>`).join('')}</div><section class="tab" data-tab="story">`;
   // 1. කථා වස්තුව
   h += `<h3 class="sec" id="${x}-story"><span class="n">1</span>කථා වස්තුව</h3><p class="secsrc">මූලාශ්‍රය: <span style="color:var(--canon);font-weight:700">පාරාජිකපාළි</span></p>`;
   P.stories.forEach((st, si) => {
@@ -161,7 +162,7 @@ function pageBN(B) {
 function pageNid(N, KV) {
   const rng = a => a.length > 1 ? `§ ${a[0] + 1}–${a[a.length - 1] + 1}` : `§ ${a[0] + 1}`;
   let h = `<p class="eyebrow">භික්ඛු පාතිමොක්ඛය</p><h2 class="title">නිදාන උද්දේසය</h2>
-  <div class="tabs" role="tablist"><button role="tab" class="tabbtn" data-t="text" aria-selected="true">නිදාන පාඨය</button><button role="tab" class="tabbtn" data-t="kv" aria-selected="false">කඞ්ඛාවිතරණී</button></div>
+  <div class="tabs" role="tablist"><button role="tab" class="tabbtn" data-t="text" aria-selected="true">${tr('නිදාන පාඨය')}</button><button role="tab" class="tabbtn" data-t="kv" aria-selected="false">${tr('කඞ්ඛාවිතරණී')}</button></div>
   <section class="tab" data-tab="text"><h3 class="sec" id="nid-text"><span class="n">1</span>නිදාන පාඨය</h3><p class="secsrc">මූලාශ්‍රය: <span style="color:var(--canon);font-weight:700">භික්ඛු පාතිමොක්ඛ පාළිය · නිදානුද්දෙසො</span></p>
   ${N.text.map(t => `<div class="rule"><div class="lab">${esc(t.lab)}</div><div class="p">${paliInline(t.p).replace(/\n/g, '<br>')}</div><div class="s">${blocks(t.s)}</div></div>`).join('')}</section>
   <section class="tab" data-tab="kv" hidden><h3 class="sec" id="nid-kv"><span class="n">2</span>කඞ්ඛාවිතරණී වර්ණනාව</h3><p class="secsrc">මූලාශ්‍රය: <span style="color:var(--kv);font-weight:700">කඞ්ඛාවිතරණී අට්ඨකථා · නිදානවණ්ණනා</span></p>`;
@@ -195,15 +196,15 @@ const side = document.getElementById('side'), main = document.getElementById('ma
 let navOpen = null, pendingToc = null;
 const topOf = cur => { for (const g of NAV) for (const it of g.items) if (it.id === cur || (it.kids || []).some(k => k.id === cur)) return it.id; return null; };
 function drawNav(cur) {
-  const link = it => `<a href="#${it.id}" class="${it.id === cur ? 'on' : ''} ${it.soon ? 'off' : ''}">${esc(it.t)}${it.soon ? '<span class="soon">ළඟදී</span>' : ''}</a>`;
-  const toc = id => `<div class="toc">${tocFor(id).map(([i, t]) => `<a href="#${id}" data-toc="${i}" data-pg="${id}">${t}</a>`).join('')}</div>`;
+  const link = it => `<a href="#${it.id}" class="${it.id === cur ? 'on' : ''} ${it.soon ? 'off' : ''}">${esc(tr(it.t))}${it.soon ? `<span class="soon">${tr('ළඟදී')}</span>` : ''}</a>`;
+  const toc = id => `<div class="toc">${tocFor(id).map(([i, t]) => `<a href="#${id}" data-toc="${i}" data-pg="${id}">${esc(tr(t))}</a>`).join('')}</div>`;
   const item = it => {
     const body = it.kids ? `<div class="sub">${it.kids.map(k => link(k) + (k.id === cur && tocFor(k.id) ? toc(k.id) : '')).join('')}</div>` : tocFor(it.id) ? toc(it.id) : '';
     if (!body) return link(it);
     const open = navOpen === it.id;
-    return `<div class="nx${open ? ' open' : ''}"><div class="nrow">${link(it)}<button class="ntog" data-tog="${it.id}" aria-expanded="${open}" aria-label="${open ? 'හකුළන්න' : 'දිග හරින්න'}"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>${open ? body : ''}</div>`;
+    return `<div class="nx${open ? ' open' : ''}"><div class="nrow">${link(it)}<button class="ntog" data-tog="${it.id}" aria-expanded="${open}" aria-label="${tr(open ? 'හකුළන්න' : 'දිග හරින්න')}"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>${open ? body : ''}</div>`;
   };
-  side.innerHTML = NAV.map(g => `<div class="grp">${g.grp}</div>${g.items.map(item).join('')}`).join('');
+  side.innerHTML = NAV.map(g => `<div class="grp">${tr(g.grp)}</div>${g.items.map(item).join('')}`).join('');
 }
 
 let spy;
@@ -211,16 +212,16 @@ function route() {
   let id = location.hash.slice(1) || 'parajika-1';
   let anchor = null;
   if (!PAGES[id]) { anchor = id; id = 'parajika-1'; }
+  if (!anchor && pendingToc) { anchor = pendingToc; pendingToc = null; }
   if (main.dataset.page !== id) {
     navOpen = topOf(id);
-    main.innerHTML = PAGES[id]();
+    main.innerHTML = trPage(PAGES[id]());
     main.dataset.page = id;
     bindPage();
     if (!anchor) window.scrollTo(0, 0);
   }
   drawNav(id);
   document.body.classList.remove('navopen');
-  if (!anchor && pendingToc) { anchor = pendingToc; pendingToc = null; }
   if (anchor) reveal(anchor);
   watch();
 }
@@ -263,24 +264,183 @@ addEventListener('hashchange', route);
 
 // ───────── සැකසුම් ─────────
 const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+const $ = id => document.getElementById(id);
+
+// භාෂාව
+const EN = {
+  'පාතිමොක්ඛ අධ්‍යයනය': 'Pātimokkha Study', 'කඞ්ඛාවිතරණී අට්ඨකථාව ඇසුරෙන්': 'Based on the Kaṅkhāvitaraṇī commentary',
+  'පදයක් සොයන්න': 'Search a word…', 'සොයන්න': 'Search', 'සැකසුම්': 'Settings', 'පටුන': 'Contents',
+  'පෙනුම': 'Appearance', 'ආලෝක': 'Light', 'අඳුරු': 'Dark', 'අකුරු ප්‍රමාණය': 'Text size', 'භාෂාව': 'Language', 'යෙදුම': 'App',
+  'යෙදුම install කරන්න': 'Install the app', 'Install කරන ආකාරය (Android · iPhone · Windows)': 'How to install (Android · iPhone · Windows)',
+  'Offline ZIP ගොනුව බාගන්න': 'Download offline ZIP', 'යාවත්කාලීන පරීක්ෂා කරන්න': 'Check for updates', 'යෙදුම install කරන ආකාරය': 'How to install the app',
+  'හැඳින්වීම': 'Introduction', 'භික්ඛු පාතිමොක්ඛය': 'Bhikkhu Pātimokkha', 'බාහිර නිදානය': 'Bāhira Nidāna', 'නිදාන උද්දේසය': 'Nidāna Uddesa',
+  'පාරාජික උද්දේසය': 'Pārājika Uddesa', 'සංඝාදිසේස උද්දේසය': 'Saṅghādisesa Uddesa',
+  '1. මෙථුනධම්ම සික්ඛාපදය': '1. Methunadhamma Sikkhāpada', '2. අදින්නාදාන සික්ඛාපදය': '2. Adinnādāna Sikkhāpada',
+  '3. මනුස්සවිග්ගහ සික්ඛාපදය': '3. Manussaviggaha Sikkhāpada', '4. උත්තරිමනුස්සධම්ම සික්ඛාපදය': '4. Uttarimanussadhamma Sikkhāpada',
+  'ළඟදී': 'Soon', 'කථා වස්තුව': 'Origin story', 'පද භාජනීය': 'Word analysis', 'විනීතවත්ථු': 'Case rulings',
+  'කඞ්ඛාවිතරණී වර්ණනාව': 'Kaṅkhāvitaraṇī commentary', 'කඞ්ඛාවිතරණී': 'Kaṅkhāvitaraṇī', 'සප්තදසාකාරය': 'Seventeen aspects',
+  'නිදාන පාඨය': 'Nidāna text', '1. නිදාන පාඨය': '1. Nidāna text',
+  'මූලාශ්‍රය:': 'Source:', 'කඞ්ඛාවිතරණී පාළි පාඨය': 'Kaṅkhāvitaraṇī Pāḷi text', 'සමන්තපාසාදිකා පාළි පාඨය': 'Samantapāsādikā Pāḷi text',
+  'පාළි පාඨය': 'Pāḷi text', 'සමන්තපාසාදිකා අට්ඨකථා විනිශ්චය': 'Samantapāsādikā ruling',
+  'හකුළන්න': 'Collapse', 'දිග හරින්න': 'Expand', 'වසන්න': 'Close',
+};
+let lang = store.get('pm-lang') === 'en' ? 'en' : 'si';
+tr = s => lang === 'en' && EN[s] || s;
+const LABELS = ['කඞ්ඛාවිතරණී පාළි පාඨය', 'සමන්තපාසාදිකා පාළි පාඨය', 'සමන්තපාසාදිකා අට්ඨකථා විනිශ්චය', 'පාළි පාඨය', 'මූලාශ්‍රය:'];
+trPage = h => lang === 'en' ? LABELS.reduce((x, k) => x.split(`>${k}`).join(`>${EN[k]}`).split(`${k}<`).join(`${EN[k]}<`), h) : h;
+const applyLang = () => {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(e => e.textContent = tr(e.dataset.i18n));
+  document.querySelectorAll('[data-i18n-ph]').forEach(e => e.placeholder = tr(e.dataset.i18nPh));
+  document.querySelectorAll('[data-i18n-label]').forEach(e => e.setAttribute('aria-label', tr(e.dataset.i18nLabel)));
+  $('langBtn').textContent = lang === 'en' ? 'EN' : 'සිං';
+  $('langSeg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+};
+const setLang = l => { lang = l; INDEX = null; store.set('pm-lang', l); applyLang(); const p = main.dataset.page; main.dataset.page = ''; const y = scrollY; route(); if (p) scrollTo(0, y); };
+$('langBtn').addEventListener('click', () => setLang(lang === 'en' ? 'si' : 'en'));
+$('langSeg').addEventListener('click', e => { const b = e.target.closest('[data-lang]'); if (b) setLang(b.dataset.lang); });
+
+// අකුරු ප්‍රමාණය
 let fs = +store.get('pm-fs') || 17;
-const applyFs = () => document.documentElement.style.setProperty('--fs', fs + 'px');
+const applyFs = () => { document.documentElement.style.setProperty('--fs', fs + 'px'); $('fsVal').textContent = fs; };
 applyFs();
-document.getElementById('fsUp').addEventListener('click', () => { fs = Math.min(22, fs + 1); applyFs(); store.set('pm-fs', fs); });
-document.getElementById('fsDown').addEventListener('click', () => { fs = Math.max(14, fs - 1); applyFs(); store.set('pm-fs', fs); });
-const themeBtn = document.getElementById('themeBtn');
+$('fsUp').addEventListener('click', () => { fs = Math.min(24, fs + 1); applyFs(); store.set('pm-fs', fs); });
+$('fsDown').addEventListener('click', () => { fs = Math.max(13, fs - 1); applyFs(); store.set('pm-fs', fs); });
+
+// තේමාව
 const setTheme = t => {
   document.documentElement.dataset.theme = t;
-  themeBtn.textContent = t === 'dark' ? '☀' : '☾';
-  themeBtn.title = themeBtn.ariaLabel = t === 'dark' ? 'දිවා පෙනුම' : 'රාත්‍රී පෙනුම';
+  $('themeSeg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.th === t));
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', t === 'dark' ? '#1a0405' : '#3f0a0c');
 };
 setTheme(store.get('pm-theme') === 'dark' ? 'dark' : 'light');
-themeBtn.addEventListener('click', () => {
-  const nx = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-  setTheme(nx); store.set('pm-theme', nx);
-});
-document.getElementById('menuBtn').addEventListener('click', () => document.body.classList.toggle('navopen'));
-document.getElementById('scrim').addEventListener('click', () => document.body.classList.remove('navopen'));
+$('themeSeg').addEventListener('click', e => { const b = e.target.closest('[data-th]'); if (b) { setTheme(b.dataset.th); store.set('pm-theme', b.dataset.th); } });
+
+// සැකසුම් පැනලය
+const setPanel = $('setPanel'), setBtn = $('setBtn');
+const openSet = o => { setPanel.hidden = !o; setBtn.setAttribute('aria-expanded', o); };
+setBtn.addEventListener('click', e => { e.stopPropagation(); openSet(setPanel.hidden); closeSearch(); });
+document.addEventListener('click', e => { if (!setPanel.hidden && !setPanel.contains(e.target)) openSet(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { openSet(false); closeSearch(); $('installModal').hidden = true; } });
+
+$('menuBtn').addEventListener('click', () => document.body.classList.toggle('navopen'));
+$('scrim').addEventListener('click', () => document.body.classList.remove('navopen'));
+
+// ───────── ටෝස්ට් ─────────
+const toast = (msg, btn, fn, ms = 6000) => {
+  const t = $('toast'); $('toastMsg').textContent = msg; const b = $('toastBtn');
+  b.hidden = !btn; if (btn) { b.textContent = btn; b.onclick = () => { t.hidden = true; fn(); }; }
+  t.hidden = false; clearTimeout(toast.h); if (!btn) toast.h = setTimeout(() => t.hidden = true, ms);
+};
+
+// ───────── Install ─────────
+let deferredPrompt = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; $('installBtn').hidden = false; });
+addEventListener('appinstalled', () => { $('installBtn').hidden = true; toast(lang === 'en' ? 'App installed.' : 'යෙදුම install විය.'); });
+$('installBtn').addEventListener('click', async () => { if (!deferredPrompt) return showInstallHelp(); deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; $('installBtn').hidden = true; openSet(false); });
+const INSTALL = {
+  si: [
+    ['Android (Chrome)', ['ඉහළ දකුණු කෙළවරේ ⋮ මෙනුව ඔබන්න.', '“යෙදුම install කරන්න” හෝ “Add to Home screen” තෝරන්න.', '“Install” ඔබන්න. යෙදුම මුල් තිරයේ හා යෙදුම් ලැයිස්තුවේ පෙනේ.']],
+    ['iPhone / iPad (Safari)', ['මෙම පිටුව Safari වලින් විවෘත කරන්න.', 'පහළ ඇති Share (⬆︎) බොත්තම ඔබන්න.', '“Add to Home Screen” තෝරා “Add” ඔබන්න.']],
+    ['Windows / Mac (Chrome · Edge)', ['ලිපින තීරුවේ දකුණු පස ඇති install (⊕ හෝ ▭↓) අයිකනය ඔබන්න.', 'නැතහොත් ⋮ මෙනුව → “Cast, save and share” / “Apps” → “Install” තෝරන්න.', 'යෙදුම වෙනම කවුළුවක, Start මෙනුවේ හා desktop එකේ ලැබේ.']],
+    ['Offline ZIP', ['සැකසුම් → “Offline ZIP ගොනුව බාගන්න”.', 'ZIP ගොනුව extract කරන්න.', 'ඇතුළත ඇති index.html ගොනුව ඕනෑම browser එකකින් විවෘත කරන්න. අන්තර්ජාලය අවශ්‍ය නැත.']],
+  ],
+  en: [
+    ['Android (Chrome)', ['Tap the ⋮ menu at the top right.', 'Choose “Install app” or “Add to Home screen”.', 'Tap “Install”. The app appears on your home screen and app list.']],
+    ['iPhone / iPad (Safari)', ['Open this page in Safari.', 'Tap the Share (⬆︎) button.', 'Choose “Add to Home Screen”, then “Add”.']],
+    ['Windows / Mac (Chrome · Edge)', ['Click the install icon (⊕ or ▭↓) at the right of the address bar.', 'Or ⋮ menu → “Cast, save and share” / “Apps” → “Install”.', 'The app opens in its own window and appears in the Start menu.']],
+    ['Offline ZIP', ['Settings → “Download offline ZIP”.', 'Extract the ZIP file.', 'Open index.html inside it in any browser. No internet is needed.']],
+  ],
+};
+const showInstallHelp = () => {
+  openSet(false);
+  const ua = navigator.userAgent, cur = /iPhone|iPad|iPod/.test(ua) ? 1 : /Android/.test(ua) ? 0 : 2;
+  $('imBody').innerHTML = (deferredPrompt ? `<button class="btn-pri" id="imInstall">⬇ ${esc(tr('යෙදුම install කරන්න'))}</button>` : '') +
+    INSTALL[lang].map(([h, st], i) => `<details class="im"${i === cur ? ' open' : ''}><summary>${esc(h)}</summary><ol>${st.map(x => `<li>${esc(x)}</li>`).join('')}</ol></details>`).join('');
+  $('imInstall')?.addEventListener('click', () => { $('installModal').hidden = true; $('installBtn').click(); });
+  $('installModal').hidden = false;
+};
+$('installHelpBtn').addEventListener('click', showInstallHelp);
+$('imClose').addEventListener('click', () => $('installModal').hidden = true);
+$('installModal').addEventListener('click', e => { if (e.target.id === 'installModal') $('installModal').hidden = true; });
+if (location.protocol === 'file:') $('zipLink').hidden = true;
+else if (!/github\.io$|^localhost$|^127\./.test(location.hostname)) $('zipLink').href = 'https://forestmonastery.github.io/Patimokkha/kv-study-offline.zip';
+
+// ───────── Offline හා ස්වයංක්‍රීය යාවත්කාලීන කිරීම ─────────
+const updStatus = m => $('updStatus').textContent = m;
+const fmtDate = d => new Date(d).toLocaleString(lang === 'en' ? 'en-GB' : 'si-LK', { dateStyle: 'medium', timeStyle: 'short' });
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  navigator.serviceWorker.register('sw.js').then(reg => {
+    const sw = () => navigator.serviceWorker.controller || reg.active;
+    const ask = () => sw()?.postMessage({ type: 'check' });
+    navigator.serviceWorker.addEventListener('message', ({ data }) => {
+      if (data.type === 'status') updStatus((lang === 'en' ? 'Offline ready · version ' : 'Offline භාවිතයට සූදානම් · අනුවාදය ') + data.v + (data.t ? ` · ${fmtDate(data.t)}` : ''));
+      if (data.type === 'updated') toast(lang === 'en' ? `Update downloaded (${data.files.length} part${data.files.length > 1 ? 's' : ''}).` : `නව යාවත්කාලීනයක් ලැබුණා (කොටස් ${data.files.length}).`, lang === 'en' ? 'Reload' : 'නැවුම් කරන්න', () => location.reload());
+      if (data.type === 'uptodate' && data.manual) toast(lang === 'en' ? 'Already up to date.' : 'යෙදුම යාවත්කාලීනයි.');
+      if (data.type === 'offline' && data.manual) toast(lang === 'en' ? 'Offline: could not check for updates.' : 'අන්තර්ජාලය නැත. යාවත්කාලීන පරීක්ෂා කළ නොහැක.');
+    });
+    navigator.serviceWorker.ready.then(() => { sw()?.postMessage({ type: 'status' }); ask(); });
+    addEventListener('online', ask);
+    setInterval(ask, 30 * 60 * 1000);
+    $('updBtn').addEventListener('click', () => { sw() ? sw().postMessage({ type: 'check', manual: true }) : reg.update(); });
+  }).catch(() => { $('updBtn').hidden = true; });
+} else { $('updBtn').hidden = true; updStatus(location.protocol === 'file:' ? (lang === 'en' ? 'Offline copy (ZIP).' : 'Offline පිටපත (ZIP).') : ''); }
+
+// ───────── සෙවුම ─────────
+const strip = s => String(s || '').replace(/\{\{\w+\|/g, '').replace(/\}\}|\[\[|\]\]|\*\*|^#+ |^!! |^\s*[-|]/gm, '').replace(/-{3,}|:?-{2,}:?/g, ' ').replace(/[*|]/g, ' ').replace(/[\u200c\u200d]/g, '').replace(/\s+/g, ' ').trim();
+const norm = s => strip(s).toLowerCase();
+let INDEX = null;
+const buildIndex = () => {
+  const I = [], add = (pg, id, crumb, title, text, pali) => I.push({ pg, id, crumb, title: strip(title), text: strip(text), pali: strip(pali), n: norm(title + ' ' + text + ' ' + (pali || '')) });
+  const nm = id => tr(NAV.flatMap(g => g.items.flatMap(it => [it, ...(it.kids || [])])).find(x => x.id === id)?.t || id);
+  if (window.BN) {
+    add('bahira-nidana', 'main', nm('bahira-nidana'), nm('bahira-nidana'), window.BN.intro.b, window.BN.intro.p);
+    window.BN.tabs.forEach((t, ti) => t.secs.forEach((x, si) => add('bahira-nidana', `bn-${t.k}-${si + 1}`, `${nm('bahira-nidana')} › ${t.t}`, `${ti + 1}.${si + 1} ${x.h}`, x.b, x.p)));
+  }
+  if (window.NID) {
+    window.NID.text.forEach(t => add('nidana-uddesa', 'nid-text', nm('nidana-uddesa'), t.lab, t.s, t.p));
+    window.NID.kvGroups.forEach((g, gi) => g.items.forEach(it => add('nidana-uddesa', `kv-${it.i[0] + 1}`, `${nm('nidana-uddesa')} › ${g.h}`, it.t, it.s, it.i.map(i => window.KV_N[i].t).join(' '))));
+  }
+  for (const [pg, f] of Object.entries(PAGE_DATA)) {
+    const [P, KV] = f(); if (!P) continue; const x = 'p' + P.no, c = nm(pg);
+    P.stories.forEach(st => add(pg, `${x}-st-${st.id}`, `${c} › ${tr('කථා වස්තුව')}`, st.title, st.stages.map(sg => sg.h + ' ' + sg.b).join(' ') + ' ' + st.rule.s, st.rule.p));
+    P.pada.forEach(r => add(pg, `${x}-pada`, `${c} › ${tr('පද භාජනීය')}`, r.w, r.s, r.p));
+    (P.vinita || []).forEach((g, gi) => add(pg, `${x}-vv-${gi + 1}`, `${c} › ${tr('විනීතවත්ථු')}`, g.h, g.b));
+    P.kvGroups.forEach(g => g.items.forEach(it => add(pg, `kv-${it.i + 1}`, `${c} › ${g.h}`, it.t, it.s, KV[it.i].t)));
+    [...(P.padaSp || []), ...(P.kvSp || []), ...P.stories.flatMap(s => s.sp || []), ...(P.vinita || []).flatMap(g => g.sp || [])].forEach(n => add(pg, n.kv >= 0 ? `kv-${n.kv + 1}` : `${x}-kv`, `${c} › සමන්තපාසාදිකා`, n.t, n.s, n.p));
+    P.s17.forEach((r, i) => add(pg, `${x}-s17`, `${c} › ${tr('සප්තදසාකාරය')}`, `${i + 1}. ${r.t}`, r.s, r.p));
+  }
+  return I;
+};
+const hsQ = $('hsQ'), hsPanel = $('hsPanel');
+const snip = (t, q) => { const i = t.toLowerCase().indexOf(q); if (i < 0) return esc(t.slice(0, 160)) + (t.length > 160 ? '…' : ''); const a = Math.max(0, i - 60); return (a ? '…' : '') + esc(t.slice(a, i)) + `<mark>${esc(t.slice(i, i + q.length))}</mark>` + esc(t.slice(i + q.length, i + q.length + 110)) + '…'; };
+let hits = [];
+const runSearch = () => {
+  const q = norm(hsQ.value); $('hsX').hidden = !hsQ.value;
+  if (q.length < 2) { hsPanel.hidden = true; return; }
+  INDEX = INDEX || buildIndex();
+  const words = q.split(' ').filter(Boolean);
+  hits = INDEX.map(e => { if (!words.every(w => e.n.includes(w))) return null; let sc = 0; const tl = e.title.toLowerCase(); if (tl.includes(q)) sc += 10; if (e.text.toLowerCase().includes(q)) sc += 3; return [sc, e]; }).filter(Boolean).sort((a, b) => b[0] - a[0]).slice(0, 60).map(x => x[1]);
+  $('hsMeta').textContent = hits.length ? (lang === 'en' ? `${hits.length}${hits.length === 60 ? '+' : ''} results` : `ප්‍රතිඵල ${hits.length}${hits.length === 60 ? '+' : ''}`) : (lang === 'en' ? 'No results.' : 'ප්‍රතිඵල නැත.');
+  $('hsRes').innerHTML = hits.map((e, i) => { const src = e.text.toLowerCase().includes(words[0]) ? e.text : e.pali.toLowerCase().includes(words[0]) ? e.pali : e.text; return `<li><a href="#${e.pg}" data-hit="${i}"><span class="hs-c">${esc(e.crumb)}</span><b>${esc(e.title)}</b><span class="hs-s${src === e.pali && src !== e.text ? ' pl' : ''}">${snip(src, words[0])}</span></a></li>`; }).join('');
+  hsPanel.hidden = false;
+};
+const closeSearch = () => { hsPanel.hidden = true; document.body.classList.remove('searching'); };
+const goHit = e => {
+  closeSearch(); hsQ.blur(); document.body.classList.remove('navopen');
+  const flash = () => { const el = document.getElementById(e.id); if (el) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); } };
+  if (main.dataset.page !== e.pg) { pendingToc = e.id === 'main' ? null : e.id; location.hash = e.pg; setTimeout(flash, 60); }
+  else if (e.id !== 'main') { reveal(e.id); flash(); } else scrollTo(0, 0);
+};
+let hsT;
+hsQ.addEventListener('input', () => { clearTimeout(hsT); hsT = setTimeout(runSearch, 120); });
+hsQ.addEventListener('focus', () => { openSet(false); if (hsQ.value.trim().length >= 2) runSearch(); });
+$('hsForm').addEventListener('submit', e => { e.preventDefault(); runSearch(); if (hits[0]) goHit(hits[0]); });
+$('hsX').addEventListener('click', () => { hsQ.value = ''; $('hsX').hidden = true; closeSearch(); hsQ.focus(); });
+$('hsRes').addEventListener('click', e => { const a = e.target.closest('[data-hit]'); if (a) { e.preventDefault(); goHit(hits[+a.dataset.hit]); } });
+$('hsOpen').addEventListener('click', () => { document.body.classList.add('searching'); hsQ.focus(); });
+document.addEventListener('click', e => { if (!hsPanel.hidden && !hsPanel.contains(e.target) && !e.target.closest('#hsForm')) closeSearch(); });
+applyLang();
 
 const topEl = document.querySelector('header.top');
 const setTopH = () => document.documentElement.style.setProperty('--toph', topEl.offsetHeight + 'px');
