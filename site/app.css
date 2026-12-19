@@ -1,0 +1,323 @@
+/* පාතිමොක්ඛ අධ්‍යයනය — වර්ණ හා අකුරු පද්ධතිය
+   මූලාශ්‍ර වර්ණ කේත (සෑම පිටුවකම එක ලෙස):
+   --canon  මූල පාළිය (පාරාජිකපාළි)      — නිල්
+   --kv     කඞ්ඛාවිතරණී අට්ඨකථාව         — තද හරිත-නිල් (teal)
+   --sp     සමන්තපාසාදිකා අට්ඨකථාව        — දම් (සැමවිට)
+   --pali   පාළි පද / පාඨ                  — කසාවත් දුඹුරු, තද අකුරින්
+*/
+:root{
+  color-scheme:light;
+  --bg:#ffffff;
+  --bg2:#f6f4f1;
+  --card:#ffffff;
+  --ink:#1d1b19;
+  --ink2:#5a5550;
+  --line:#e6e1db;
+  --brand:#8a3a0c;
+  --brand-bg:#7a320a;
+  --pali:#8a3a0c;
+  --canon:#1f57a6;
+  --canon-bg:#eef4fc;
+  --kv:#0b6b64;
+  --kv-bg:#ebf6f4;
+  --sp:#6b3bb8;
+  --sp-bg:#f4effc;
+  --par:#9b1111;
+  --thu:#c2410c;
+  --duk:#8a6300;
+  --ana:#157f3b;
+  --hl-r:#e6f4f1;
+  --hl-e:#e8f6ec;
+  --note:#4b5bb5;
+  --hl-s:#fff4dc;
+  --tagfg:#fff;
+  --fs:17px;
+}
+:root[data-theme=dark]{
+  --note:#a9b4ff;
+  color-scheme:dark;
+  --bg:#121212;
+  --bg2:#1b1a19;
+  --card:#1a1918;
+  --ink:#ecebe8;
+  --ink2:#a9a49e;
+  --line:#2e2c2a;
+  --brand:#f0a868;
+  --brand-bg:#2a1a10;
+  --pali:#f2b27a;
+  --canon:#7fb0f2;
+  --canon-bg:#15202f;
+  --kv:#5fd0c4;
+  --kv-bg:#10231f;
+  --sp:#c3a3f5;
+  --sp-bg:#1e172b;
+  --par:#ff8a80;
+  --thu:#ffab70;
+  --duk:#e8c25a;
+  --ana:#6fdc95;
+  --hl-r:#123029;
+  --hl-e:#13291b;
+  --hl-s:#2d2410;
+  --tagfg:#111;
+}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.8 "Noto Sans Sinhala",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+/* ── ශීර්ෂ තීරුව ── */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--brand-bg);color:#fff;min-height:60px}
+.top .mark{width:34px;height:34px;flex:none}
+.top h1{margin:0;font-size:19px;line-height:1.2;font-weight:700}
+.top h1 small{display:block;font-size:12.5px;font-weight:400;opacity:.85}
+.top .grow{flex:1}
+.tbtn{background:rgb(255 255 255/.12);border:1px solid rgb(255 255 255/.25);color:#fff;border-radius:8px;min-height:40px;min-width:40px;padding:0 10px;cursor:pointer;font-size:14px}
+.tbtn:hover{background:rgb(255 255 255/.22)}
+#menuBtn{display:none}
+
+/* ── පිරිසැලසුම ── */
+.wrap{display:grid;grid-template-columns:290px minmax(0,1fr);max-width:1240px;margin:0 auto}
+nav.side{position:sticky;top:60px;height:calc(100dvh - 60px);overflow:auto;padding:22px 14px 40px 18px;border-right:1px solid var(--line);font-size:15px;line-height:1.5}
+nav.side .grp{margin:18px 0 6px;font-size:13px;color:var(--ink2);font-weight:600}
+nav.side a{display:block;text-decoration:none;padding:7px 10px;border-radius:8px;color:var(--ink)}
+nav.side a:hover{background:var(--bg2)}
+nav.side a.on{background:var(--kv-bg);color:var(--kv);font-weight:700}
+nav.side a.off{color:var(--ink2)}
+nav.side a .soon{float:right;font-size:11.5px;color:var(--ink2);font-weight:400;border:1px solid var(--line);border-radius:20px;padding:0 7px;margin-top:2px}
+nav.side .sub a{padding-left:22px;font-size:14px}
+nav.side .toc{margin:4px 0 0 12px;border-left:2px solid var(--line);padding-left:6px}
+nav.side .toc a{font-size:13.5px;padding:4px 8px;color:var(--ink2)}
+nav.side .toc a.cur{color:var(--kv);font-weight:600}
+main{padding:28px clamp(16px,4vw,48px) 80px;max-width:860px}
+
+@media(max-width:960px){
+  .wrap{grid-template-columns:minmax(0,1fr)}
+  #menuBtn{display:inline-block}
+  nav.side{position:fixed;left:0;top:60px;width:min(320px,86vw);z-index:30;background:var(--bg);transform:translateX(-102%);transition:transform .2s;box-shadow:0 10px 30px rgb(0 0 0/.25)}
+  body.navopen nav.side{transform:none}
+  body.navopen .scrim{display:block}
+}
+.scrim{display:none;position:fixed;inset:60px 0 0;background:rgb(0 0 0/.35);z-index:25}
+
+/* ── මාතෘකා ධුරාවලිය ── */
+.eyebrow{font-size:14px;color:var(--ink2);margin:0 0 4px}
+h2.title+.tabs{margin-top:18px}
+h2.title{font-size:clamp(30px,4.6vw,42px);line-height:1.15;margin:0 0 6px;color:var(--ink)}
+.subtitle{font-size:18px;color:var(--ink2);margin:0 0 22px}
+h3.sec{display:flex;align-items:baseline;gap:12px;font-size:clamp(24px,3.2vw,29px);line-height:1.3;margin:64px 0 6px;padding-top:18px;border-top:3px solid var(--ink)}
+h3.sec .n{flex:none;font-size:15px;font-weight:700;color:#fff;background:var(--ink);border-radius:6px;padding:1px 9px;transform:translateY(-4px)}
+.secsrc{font-size:14px;color:var(--ink2);margin:0 0 22px}
+h4.sub{font-size:21px;line-height:1.4;margin:40px 0 10px;color:var(--ink)}
+h5.stage{font-size:17px;margin:26px 0 6px;color:var(--canon);display:flex;gap:8px;align-items:baseline}
+h5.stage b{flex:none;font-size:13px;border:1.5px solid currentColor;border-radius:50%;width:24px;height:24px;display:inline-grid;place-items:center}
+p{margin:0 0 12px}
+ul,ol{margin:4px 0 14px;padding-left:1.4em}
+li{margin:3px 0}
+li>ul,li>ol{margin:4px 0 6px}
+
+/* ── පාළි ── */
+.pk{color:var(--pali);font-weight:700}
+.pl{font-family:"Noto Serif Sinhala",serif;color:var(--pali);font-weight:600}
+.palibox{font-family:"Noto Serif Sinhala",serif;line-height:1.95;font-size:calc(var(--fs) + 0px);color:var(--pali)}
+.palibox b{color:var(--pali);font-weight:800}
+.verse{white-space:pre-line;font-style:normal;padding-left:1.2em;border-left:3px double var(--line)}
+
+/* ── ශික්ෂාපද කොටුව ── */
+.rule{border:2px solid var(--brand);border-radius:14px;padding:18px 22px;margin:10px 0 18px;background:var(--bg)}
+.rule .lab{font-size:13px;color:var(--brand);font-weight:700;margin-bottom:6px}
+.rule .p{font-family:"Noto Serif Sinhala",serif;font-weight:700;color:var(--pali);font-size:calc(var(--fs) + 2px);line-height:1.9}
+.rule .s{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 22px}
+.facts div{background:var(--bg);padding:10px 14px}
+.facts span{display:block;font-size:12.5px;color:var(--ink2)}
+.facts b{font-size:16px}
+
+/* ── වර්ණ කේත විස්තරය ── */
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13.5px;color:var(--ink2);margin:0 0 8px;padding:10px 14px;background:var(--bg2);border-radius:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* ── මූලාශ්‍ර කාඩ්පත් ── */
+.card{border:1px solid var(--line);border-radius:12px;margin:16px 0;background:var(--card);overflow:hidden}
+.card.kv{border-left:5px solid var(--kv)}
+.card .hd{display:flex;gap:10px;align-items:baseline;padding:12px 16px 4px}
+.card .num{flex:none;font-weight:700;font-size:14px;color:#fff;background:var(--kv);border-radius:6px;padding:0 8px}
+.card .hd h6{margin:0;font-size:17px;line-height:1.45}
+.card .bd{padding:4px 16px 8px}
+details.pali{border-top:1px solid var(--line);background:var(--bg2)}
+details.pali>summary{cursor:pointer;list-style:none;padding:9px 16px;font-size:14px;color:var(--pali);font-weight:600;display:flex;gap:8px;align-items:center;min-height:44px}
+details.pali>summary::-webkit-details-marker{display:none}
+details.pali>summary::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+details.pali[open]>summary::before{transform:rotate(45deg)}
+details.pali>summary small{color:var(--ink2);font-weight:400;margin-left:auto}
+details.pali .palibox{padding:2px 16px 14px}
+
+/* සමන්තපාසාදිකා — දම් වර්ණ කේතය (ස්ථිර) */
+.sp{border:1px solid color-mix(in srgb,var(--sp) 35%,transparent);border-left:5px solid var(--sp);background:var(--sp-bg);border-radius:12px;margin:16px 0;overflow:hidden}
+.sp .hd{padding:10px 16px 2px;font-size:13px;font-weight:700;color:var(--sp)}
+.sp .hd b{color:var(--ink);font-size:16px;display:block;margin-top:2px}
+.sp .bd{padding:2px 16px 8px}
+.sp details.pali{background:transparent;border-top-color:color-mix(in srgb,var(--sp) 25%,transparent)}
+.sp details.pali>summary{color:var(--sp)}
+.sp details.pali .palibox{color:var(--pali)}
+
+/* මූල පාළිය — නිල් */
+.canon{border-left:4px solid var(--canon);padding-left:16px;margin:8px 0 8px}
+
+/* ── ඉස්මතු කිරීම් ── */
+mark{color:inherit;border-radius:4px;padding:1px 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark.r{background:var(--hl-r)}
+mark.e{background:var(--hl-e)}
+mark.s{background:var(--hl-s)}
+
+/* ── වගු ── */
+.tbl{margin:14px 0 18px}
+.tbl .cap{font-size:14.5px;font-weight:700;margin:0 0 6px;color:var(--ink)}
+.tbl .cap span{color:var(--ink2);font-weight:400}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:calc(var(--fs) - 1.5px);line-height:1.65}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--bg2);font-size:13.5px;font-weight:700;color:var(--ink2)}
+td.no{width:2.6em;text-align:center;font-weight:700;color:var(--ink2)}
+td.pc{font-family:"Noto Serif Sinhala",serif;color:var(--pali);font-weight:600}
+tr.k-par td:first-child{box-shadow:inset 4px 0 0 var(--par)}
+tr.k-thu td:first-child{box-shadow:inset 4px 0 0 var(--thu)}
+tr.k-duk td:first-child{box-shadow:inset 4px 0 0 var(--duk)}
+tr.k-ana td:first-child{box-shadow:inset 4px 0 0 var(--ana)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;border-radius:20px;padding:0 9px;white-space:nowrap;color:#fff}
+.tag.par{background:var(--par)}.tag.thu{background:var(--thu)}.tag.duk{background:var(--duk)}.tag.ana{background:var(--ana)}
+.tag{color:var(--tagfg)}
+
+/* ආපත්ති / අනාපත්ති / අංග — පාළි සහ සිංහල දෙකම */
+.vara{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:18px 0 26px}
+.vara>.vh{padding:12px 16px;font-weight:700;font-size:18px;display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line)}
+.vara>.vh i{width:14px;height:14px;border-radius:4px;flex:none}
+.vrow{display:grid;grid-template-columns:2.4em minmax(0,1fr);border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:0}
+.vrow>div{padding:10px 12px}
+.vrow .no{font-weight:700;color:var(--ink2);text-align:center}
+.vrow .pc{font-family:"Noto Serif Sinhala",serif;color:var(--pali);font-weight:600;background:var(--bg2);line-height:1.85}
+.vrow .si .tag{margin-bottom:4px}
+.vrow .si details.pali.mini{margin-top:8px}
+.vhead{display:grid;grid-template-columns:2.4em minmax(0,1fr) minmax(0,1fr);font-size:12.5px;color:var(--ink2);font-weight:700;border-bottom:1px solid var(--line);background:var(--bg2)}
+.vhead div{padding:6px 12px}
+@media(max-width:640px){
+  .vrow,.vhead{grid-template-columns:2em minmax(0,1fr)}
+  .vrow .si{grid-column:2}
+  .vhead div:last-child{display:none}
+  .vhead div:nth-child(2)::after{content:" · සිංහල"}
+}
+
+/* සප්තදසාකාරය */
+.s17 td.ak{font-weight:700;white-space:nowrap}
+.s17 td.ak small{display:block;font-weight:600;color:var(--pali);font-family:"Noto Serif Sinhala",serif}
+.s17 tr.key td{background:color-mix(in srgb,var(--kv-bg) 70%,transparent)}
+
+/* ස්ථාන දරන පිටු */
+.placeholder{border:2px dashed var(--line);border-radius:14px;padding:22px;color:var(--ink2);margin:20px 0}
+.placeholder b{color:var(--ink)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:20px;padding:6px 14px;font-size:14px;cursor:pointer;min-height:40px}
+.chip:hover{background:var(--bg2)}
+.foot{margin-top:70px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink2)}
+.list4 a{display:flex;gap:12px;align-items:baseline;padding:14px 16px;border:1px solid var(--line);border-radius:12px;margin:10px 0;text-decoration:none}
+.list4 a:hover{background:var(--bg2)}
+.list4 a b{font-size:18px}
+.list4 a .pl{font-size:15px}
+.list4 a.off{opacity:.6;pointer-events:none}
+.list4 .n{flex:none;font-weight:700;color:var(--brand);font-size:18px}
+@media print{.top,nav.side,.toolbar{display:none}.wrap{display:block}details.pali .palibox{display:block}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start;width:auto!important}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;font-family:"Noto Sans Sinhala",sans-serif;font-size:12.5px;color:var(--ink2);font-weight:600}.stack td.no{text-align:start}.stack td:empty{display:none}}
+.pc,.palibox{overflow-wrap:anywhere}
+.tabs{position:sticky;top:var(--toph,60px);z-index:10;display:flex;gap:4px;background:var(--bg);border-bottom:2px solid var(--line);margin:18px 0 0;padding-top:6px}
+.tabbtn{flex:1 1 0;border:0;background:none;padding:12px 8px;min-height:48px;font-size:17px;font-weight:600;color:var(--ink2);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabbtn:hover{color:var(--ink)}
+.tabbtn[aria-selected=true]{color:var(--brand);border-bottom-color:var(--brand)}
+.tab>h3.sec:first-child{margin-top:28px}
+html{scroll-padding-top:130px}
+.s17 td p:last-of-type{margin-bottom:6px}
+.s17 td ul{margin-bottom:6px}
+details.pali.mini{background:none;border-top:1px dashed var(--line);margin-top:4px}
+details.pali.mini>summary{padding:6px 0;min-height:36px;font-size:13.5px}
+details.pali.mini .palibox{padding:2px 0 8px}
+@media(max-width:600px){.s17 td.ak{white-space:normal}}
+/* ඉස්මතු කිරීම් — සැහැල්ලු, ලිපියක් කියවන ස්වභාවයට */
+mark{padding:0 2px;border-radius:3px;box-shadow:none!important}
+mark.r{background:color-mix(in srgb,var(--kv) 10%,transparent)}
+mark.e{background:color-mix(in srgb,var(--ana) 10%,transparent)}
+mark.s{background:color-mix(in srgb,var(--duk) 12%,transparent)}
+.pada td.pc{width:28%}
+
+/* අනුපඤ්ඤත්තියෙන් එක් කළ කොටස් */
+mark.add{color:inherit;padding:1px 4px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+mark.add.a1{background:color-mix(in srgb,var(--kv) 18%,transparent)}
+mark.add.a2{background:color-mix(in srgb,var(--duk) 22%,transparent)}
+.addleg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13px;color:var(--ink2)}
+.addleg mark.add{display:inline-block;width:18px;padding:0}
+/* කිසිම තැනක underline නැත */
+a,a:hover,mark,ins,u,abbr{text-decoration:none!important}
+mark{box-shadow:none!important;border-bottom:0!important}
+
+/* ආපත්ති වර්ණ කේත — සෑම තැනම එක ලෙස */
+.ap{font-weight:700}
+.ap-par{color:var(--par)}.ap-thu{color:var(--thu)}.ap-duk{color:var(--duk)}.ap-ana{color:var(--ana)}
+mark.k-par{background:color-mix(in srgb,var(--par) 12%,transparent)}
+mark.k-thu{background:color-mix(in srgb,var(--thu) 12%,transparent)}
+mark.k-duk{background:color-mix(in srgb,var(--duk) 14%,transparent)}
+mark.k-ana{background:color-mix(in srgb,var(--ana) 12%,transparent)}
+mark[class^=k-]{color:inherit;padding:1px 3px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+.vsp{padding:4px 14px 6px 2.4em;border-bottom:1px solid var(--line)}
+.vsp aside.sp{margin:10px 0}
+@media(max-width:640px){.vsp{padding:4px 8px}}
+/* ආපත්ති වර්ණය වචනයට පමණි — වාක්‍යයට පසුබිමක් නැත */
+mark.k-par,mark.k-thu,mark.k-duk,mark.k-ana{background:none!important;padding:0}
+
+/* පාළියේ නැති, පැහැදිලි කිරීමට එක් කළ සටහන් (Claude) — වෙනම වර්ණ කේතය */
+mark.cl{background:color-mix(in srgb,var(--note) 10%,transparent);color:var(--note);font-style:italic;padding:1px 5px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+mark.cl::before{content:"✎ ";font-style:normal;font-size:.85em}
+
+/* කඞ්ඛාවිතරණී අර්ථය — දෘශ්‍ය ආකෘති */
+table.kvt td,table.kvt th{vertical-align:top}
+
+.ih{font-weight:700;color:var(--kv);margin:16px 0 6px;font-size:calc(var(--fs) - 0px)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 14px}
+.fstep{border:1px solid var(--kv);background:var(--kv-bg);border-radius:10px;padding:6px 12px;font-size:calc(var(--fs) - 1px)}
+.farr{color:var(--kv);font-weight:700}
+.callout{border-left:4px solid var(--kv);background:var(--kv-bg);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-weight:600}
+
+.kvt ol.cl{margin:0;padding-inline-start:1.3em}.kvt ol.cl li{margin:.15em 0}
+
+/* බාහිර නිදානය */
+.spx{border-left:4px solid var(--sp);padding-left:16px;margin:8px 0}
+.spx .ih{color:var(--sp)}
+.spx .callout{border-left-color:var(--sp);background:var(--sp-bg)}
+details.pali.spp>summary{color:var(--sp)}
+.tabs.bn{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:8px 0;border-bottom:1px solid var(--line);margin-top:14px}
+.tabs.bn .tabbtn{display:flex;align-items:center;justify-content:center;gap:6px;margin:0;min-height:40px;padding:4px 8px;font-size:14.5px;line-height:1.2;white-space:nowrap;overflow:hidden;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink2);transition:background .15s,border-color .15s,color .15s}
+.tabs.bn .tabbtn:hover{border-color:var(--brand);color:var(--ink)}
+.tabs.bn .tabbtn .tn{flex:none;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:12px;font-weight:700;background:var(--line);color:var(--ink)}
+.tabs.bn .tabbtn .ts{display:none}
+.tabs.bn .tabbtn[aria-selected=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.tabs.bn .tabbtn[aria-selected=true] .tn{background:#fff;color:var(--brand)}
+@media(max-width:1500px){.tabs.bn .tabbtn .tl{display:none}.tabs.bn .tabbtn .ts{display:inline}}
+@media(max-width:600px){.tabs.bn{gap:4px;padding:6px 0;grid-template-columns:1fr 1.4fr 1fr 1fr 1.15fr}.tabs.bn .tabbtn{flex-direction:column;gap:2px;min-height:46px;padding:3px 1px;font-size:12px;letter-spacing:-.2px;border-radius:10px}.tabs.bn .tabbtn .tn{width:18px;height:18px;font-size:11px}}
+
+/* නිදාන උද්දේසය */
+.palibox>p{margin:0 0 .7em}.palibox>p:last-child{margin-bottom:0}.palibox>p.pv{padding-left:1.2em;border-left:3px double var(--line)}
+.rule .s p{margin:0 0 .6em}.rule .s p:last-child{margin-bottom:0}
+
+/* පටුන: එක් කොටසක් පමණක් දිග හැරේ */
+nav.side .nrow{display:flex;align-items:center;gap:2px}
+nav.side .nrow>a{flex:1;min-width:0}
+nav.side .ntog{flex:none;display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:8px;background:none;color:var(--ink2);cursor:pointer}
+nav.side .ntog:hover{background:var(--bg2);color:var(--ink)}
+nav.side .ntog svg{transition:transform .15s}
+nav.side .nx.open>.nrow .ntog svg{transform:rotate(90deg)}
+#menuBtn{padding:0 6px}
+#menuBtn .mbicon{width:28px;height:28px;display:block}
+@media(max-width:960px){header.top>svg.mark{display:none}}
