@@ -30,12 +30,34 @@ const tocFor = id => PAGE_DATA[id] ? TOC(id.slice(-1)) : id === 'bahira-nidana' 
 // ───────── සලකුණු → HTML ─────────
 let tr = s => s, trPage = h => h;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const inline = s => esc(s)
+// ── පරිවර්තනය තුළ පාළි පද හඳුනාගැනීම (පාළි වර්ණයෙන් පෙන්වීමට) ──
+let PW = null; const PWC = new Map();
+const paliWords = () => {
+  if (PW) return PW;
+  const W = new Set(), add = t => String(t).replace(/\*\*|\[\[|\]\]/g, '').split(/[\s,.;:?!‘’“”"'()\[\]…–—\-=]+/).forEach(w => w && W.add(w.replace(/ේ/g, 'ෙ').replace(/ෝ/g, 'ො')));
+  const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') for (const k in o) { const v = o[k]; if (typeof v === 'string') { if (k === 'p' || k === 'pt' || /Pali$/.test(k)) add(v); } else walk(v); } };
+  ['BN', 'NID', 'P1', 'P2'].forEach(k => window[k] && walk(window[k]));
+  ['KV_N', 'KV_P1', 'KV_P2'].forEach(k => (window[k] || []).forEach(x => add(x.t || '')));
+  ['ජෙට්ඨමූල', 'කත්තික', 'ආසාළ්හ', 'ආභතං'].forEach(w => W.add(w));
+  return PW = { W, L: [...W] };
+};
+const inPW = w => {
+  w = w.replace(/ේ/g, 'ෙ').replace(/ෝ/g, 'ො'); if (PWC.has(w)) return PWC.get(w);
+  const { W, L } = paliWords(); let r = W.has(w) || W.has(w.replace(/ි$/, 'ී'));
+  if (!r) { const st = w.replace(/ං$/, 'න්'); r = w.length >= 4 && !/\d/.test(w) && !/ය$/.test(w) && L.some(p => p.startsWith(st)); }
+  PWC.set(w, r); return r;
+};
+const isPali = seg => { const ws = seg.replace(/<[^>]+>|&#39;|&quot;/g, ' ').split(/[\s,.;:?!‘’“”"'…–—]+/).filter(Boolean); return ws.length > 0 && ws.some(w => w.length >= 3) && ws.every(w => w === '…' || w === 'පෙ' || inPW(w)); };
+// වරහන් හෝ උද්ධෘත තුළ ඇති (තද නොකළ) පාළි පදද තද කරයි
+const markPali = h => h.split(/(\*\*.+?\*\*|\{\{.+?\}\}|\[\[.+?\]\])/).map(t => /^(\*\*|\{\{|\[\[)/.test(t) ? t : t
+  .replace(/\(([^()*\n]+?)\)/g, (m, x) => isPali(x) ? `(**${x}**)` : m)
+  .replace(/([“‘])([^“”‘’*\n]+?)([”’])/g, (m, a, x, b) => isPali(x) ? `${a}**${x}**${b}` : m)).join('');
+const inline = s => markPali(esc(s))
   .replace(/\{\{([res])\|(.+?)\}\}/g, (m, k, x) => `<mark class="${k}">${x}</mark>`)
   .replace(/\{\{(par|thu|duk|ana)\|(.+?)\}\}/g, (m, k, x) => `<mark class="k-${k}">${x}</mark>`)
   .replace(/\{\{c\|(.+?)\}\}/g, '<mark class="cl" title="මූල පාළියේ නැති, පැහැදිලි කිරීමට එක් කළ සටහන">$1</mark>')
   .replace(/\[\[(.+?)\]\]/g, '<span class="pl">$1</span>')
-  .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+  .replace(/\*\*(.+?)\*\*/g, (m, x) => isPali(x) ? `<strong class="pk">${x}</strong>` : `<strong>${x}</strong>`)
   .replace(/\*([^*\n]+?)\*/g, '<em>$1</em>');
 const paliInline = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 
