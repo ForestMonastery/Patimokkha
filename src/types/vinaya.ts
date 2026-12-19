@@ -69,7 +69,7 @@ export interface VinayaSection {
   id: string;
   shortLabel: string;
   numberLabel: string;
-  uddesaGroup?: 'nidana' | 'parajika';
+  uddesaGroup?: 'nidana' | 'parajika' | 'sanghadisesa';
   preceptNumber?: number;
   navSubtitle?: string;
   title: string;

@@ -6,21 +6,12 @@ import type {
   ImportantNote,
   SectionSubtitle,
 } from '../types/vinaya';
+import type { ParsedSourceSection } from '../utils/paliParser';
 
 export interface ParagraphTranslationEntry {
   id: string;
   numberLabel: string;
-  sourceGroup?:
-    | 'gantharambha'
-    | 'nidanuddesaMula'
-    | 'nidanavannana'
-    | 'parajikuddesaMula'
-    | 'parajikaIntro'
-    | 'parajika1'
-    | 'parajika2'
-    | 'parajika3'
-    | 'parajika4'
-    | 'parajikaConclusion';
+  sourceGroup?: keyof ParsedSourceSection;
   sourceIndex?: number;
   sourceType?: SourceProvenance;
   paliCitation?: string;

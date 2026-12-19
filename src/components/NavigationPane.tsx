@@ -37,6 +37,7 @@ export const NavigationPane: React.FC<NavigationPaneProps> = ({
   onCloseMobile,
 }) => {
   const [parajikaGroupOpen, setParajikaGroupOpen] = React.useState(true);
+  const [sanghadisesaGroupOpen, setSanghadisesaGroupOpen] = React.useState(false);
   const [futureGroupOpen, setFutureGroupOpen] = React.useState(false);
   const [expandedSubLists, setExpandedSubLists] = React.useState<Record<string, boolean>>({
     'parajika-1': true,
@@ -45,12 +46,20 @@ export const NavigationPane: React.FC<NavigationPaneProps> = ({
   React.useEffect(() => {
     if (activeSectionId) {
       setExpandedSubLists((prev) => ({ ...prev, [activeSectionId]: true }));
+      if (activeSectionId.startsWith('parajika-')) {
+        setParajikaGroupOpen(true);
+      } else if (activeSectionId.startsWith('sanghadisesa-')) {
+        setSanghadisesaGroupOpen(true);
+      }
     }
   }, [activeSectionId]);
 
   const nidanaSection = sections.find((s) => s.uddesaGroup === 'nidana' || s.id === 'nidana');
   const parajikaSections = sections.filter(
     (s) => s.uddesaGroup === 'parajika' || s.id.startsWith('parajika-')
+  );
+  const sanghadisesaSections = sections.filter(
+    (s) => s.uddesaGroup === 'sanghadisesa' || s.id.startsWith('sanghadisesa-')
   );
 
   const toggleSubList = (sectionId: string) => {
@@ -360,6 +369,104 @@ export const NavigationPane: React.FC<NavigationPaneProps> = ({
               </div>
             )}
           </div>
+
+          {/* Grouped Card: [13] සඞ්ඝාදිසෙසුද්දෙසො */}
+          {sanghadisesaSections.length > 0 && (
+            <div className="mt-3 border border-stone-200 dark:border-stone-800 bg-[#FBF9F5]/85 dark:bg-[#171411]">
+              <button
+                type="button"
+                onClick={() => setSanghadisesaGroupOpen((prev) => !prev)}
+                className="w-full flex items-center justify-between gap-2 p-2.5 text-left hover:bg-[#F3ECE1]/60 dark:hover:bg-[#1F1A15] transition-colors"
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <span className="w-7 h-7 flex items-center justify-center bg-[#8C2D19] dark:bg-[#D97757] text-white dark:text-[#12100E] font-mono text-xs font-bold tabular-nums shrink-0">
+                    {sanghadisesaSections.length}
+                  </span>
+                  <div className="min-w-0">
+                    <div className="text-[13.5px] font-semibold text-stone-950 dark:text-stone-50 leading-snug">
+                      සඞ්ඝාදිසෙසුද්දෙසො
+                    </div>
+                    <div className="text-[11px] text-stone-500 dark:text-stone-400 leading-snug">
+                      සංඝයා ඇසුරෙන් පිරිසිදු වන ඇවැත් 13
+                    </div>
+                  </div>
+                </div>
+                {sanghadisesaGroupOpen ? (
+                  <ChevronDown className="w-4 h-4 text-stone-500 shrink-0" />
+                ) : (
+                  <ChevronRight className="w-4 h-4 text-stone-500 shrink-0" />
+                )}
+              </button>
+
+              {sanghadisesaGroupOpen && (
+                <div className="border-t border-stone-200/80 dark:border-stone-800/80 p-2 space-y-1">
+                  {sanghadisesaSections.map((sec, idx) => {
+                    const isSecActive = !isOverviewMode && sec.id === activeSectionId;
+                    const isSubOpen = expandedSubLists[sec.id] ?? isSecActive;
+                    const num = sec.preceptNumber || idx + 1;
+
+                    return (
+                      <div
+                        key={sec.id}
+                        className={`transition-colors ${
+                          isSecActive
+                            ? 'bg-[#F3EAD9]/80 dark:bg-[#221C16] border border-[#8C2D19]/30 dark:border-[#D97757]/35'
+                            : 'border border-transparent hover:bg-stone-200/40 dark:hover:bg-stone-800/35'
+                        }`}
+                      >
+                        <div className="flex items-start justify-between gap-1 px-2 py-2">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              onSelectSection(sec.id);
+                              onCloseMobile();
+                            }}
+                            className="flex items-start gap-2.5 text-left flex-1 min-w-0"
+                          >
+                            <span
+                              className={`font-mono text-xs font-bold tabular-nums mt-0.5 w-5 shrink-0 ${
+                                isSecActive
+                                  ? 'text-[#8C2D19] dark:text-[#E58D6E]'
+                                  : 'text-[#8C2D19]/80 dark:text-[#D97757]/80'
+                              }`}
+                            >
+                              {num}
+                            </span>
+                            <div className="min-w-0 flex-1">
+                              <div
+                                className={`text-[12.5px] leading-snug ${
+                                  isSecActive
+                                    ? 'font-semibold text-stone-950 dark:text-stone-50'
+                                    : 'font-medium text-stone-800 dark:text-stone-200'
+                                }`}
+                              >
+                                {sec.title}
+                              </div>
+                            </div>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => toggleSubList(sec.id)}
+                            aria-label={`${sec.shortLabel} උප මාතෘකා`}
+                            className="p-0.5 text-stone-400 hover:text-stone-800 dark:hover:text-stone-200 shrink-0 mt-0.5"
+                          >
+                            {isSubOpen ? (
+                              <ChevronDown className="w-3.5 h-3.5" />
+                            ) : (
+                              <ChevronRight className="w-3.5 h-3.5" />
+                            )}
+                          </button>
+                        </div>
+
+                        {isSubOpen && <div className="pb-2 pr-2">{renderSubtitleList(sec)}</div>}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Upcoming Pātimokkha Sections (Collapsed Cleanly by Default) */}

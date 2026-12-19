@@ -10,6 +10,22 @@ export interface ParsedSourceSection {
   parajika3: string[];
   parajika4: string[];
   parajikaConclusion: string[];
+  sanghadisesuddesaMula: string[];
+  sanghadisesaIntro: string[];
+  sanghadisesa1: string[];
+  sanghadisesa2: string[];
+  sanghadisesa3: string[];
+  sanghadisesa4: string[];
+  sanghadisesa5: string[];
+  sanghadisesa6: string[];
+  sanghadisesa7: string[];
+  sanghadisesa8: string[];
+  sanghadisesa9: string[];
+  sanghadisesa10: string[];
+  sanghadisesa11: string[];
+  sanghadisesa12: string[];
+  sanghadisesa13: string[];
+  sanghadisesaConclusion: string[];
 }
 
 const CONSONANTS: Record<string, string> = {
@@ -251,6 +267,86 @@ export function parseKankhavitaraniMarkdown(md: string): ParsedSourceSection {
   const parajika4 = parajika4All.length > 1 ? parajika4All.slice(0, -1) : parajika4All;
   const parajikaConclusion = parajika4All.length > 1 ? parajika4All.slice(-1) : [];
 
+  const sanghadisesuddesaMula =
+    bhikkhuStart >= 0
+      ? sliceBetween(/^### සඞ්ඝාදිසෙසුද්දෙසො/, /^### අනියතුද්දෙසො/, bhikkhuStart)
+      : [];
+
+  const sanghadisesaIntro =
+    atthakathaStart >= 0
+      ? sliceBetween(/^## සඞ්ඝාදිසෙසකණ්ඩො/, /^### 1\. සුක්කවිස්සට්ඨිසික්ඛාපදවණ්ණනා/, atthakathaStart)
+      : [];
+
+  const sanghadisesa1 =
+    atthakathaStart >= 0
+      ? sliceBetween(/^### 1\. සුක්කවිස්සට්ඨිසික්ඛාපදවණ්ණනා/, /^### 2\. කායසංසග්ගසික්ඛාපදවණ්ණනා/, atthakathaStart)
+      : [];
+
+  const sanghadisesa2 =
+    atthakathaStart >= 0
+      ? sliceBetween(/^### 2\. කායසංසග්ගසික්ඛාපදවණ්ණනා/, /^### 3\. දුට්ඨුල්ලවාචාසික්ඛාපදවණ්ණනා/, atthakathaStart)
+      : [];
+
+  const sanghadisesa3 =
+    atthakathaStart >= 0
+      ? sliceBetween(/^### 3\. දුට්ඨුල්ලවාචාසික්ඛාපදවණ්ණනා/, /^### 4\. අත්තකාමසික්ඛාපදවණ්ණනා/, atthakathaStart)
+      : [];
+
+  const sanghadisesa4 =
+    atthakathaStart >= 0
+      ? sliceBetween(/^### 4\. අත්තකාමසික්ඛාපදවණ්ණනා/, /^### 5\. සඤ්චරිත්තසික්ඛාපදවණ්ණනා/, atthakathaStart)
+      : [];
+
+  const sanghadisesa5 =
+    atthakathaStart >= 0
+      ? sliceBetween(/^### 5\. සඤ්චරිත්තසික්ඛාපදවණ්ණනා/, /^### 6\. කුටිකාරසික්ඛාපදවණ්ණනා/, atthakathaStart)
+      : [];
+
+  const sanghadisesa6 =
+    atthakathaStart >= 0
+      ? sliceBetween(/^### 6\. කුටිකාරසික්ඛාපදවණ්ණනා/, /^### 7\. විහාරකාරසික්ඛාපදවණ්ණනා/, atthakathaStart)
+      : [];
+
+  const sanghadisesa7 =
+    atthakathaStart >= 0
+      ? sliceBetween(/^### 7\. විහාරකාරසික්ඛාපදවණ්ණනා/, /^### 8\. දුට්ඨදොසසික්ඛාපදවණ්ණනා/, atthakathaStart)
+      : [];
+
+  const sanghadisesa8 =
+    atthakathaStart >= 0
+      ? sliceBetween(/^### 8\. දුට්ඨදොසසික්ඛාපදවණ්ණනා/, /^### 9\. අඤ්ඤභාගියසික්ඛාපදවණ්ණනා/, atthakathaStart)
+      : [];
+
+  const sanghadisesa9 =
+    atthakathaStart >= 0
+      ? sliceBetween(/^### 9\. අඤ්ඤභාගියසික්ඛාපදවණ්ණනා/, /^### 10\. සඞ්ඝභෙදසික්ඛාපදවණ්ණනා/, atthakathaStart)
+      : [];
+
+  const sanghadisesa10 =
+    atthakathaStart >= 0
+      ? sliceBetween(/^### 10\. සඞ්ඝභෙදසික්ඛාපදවණ්ණනා/, /^### 11\. භෙදානුවත්තකසික්ඛාපදවණ්ණනා/, atthakathaStart)
+      : [];
+
+  const sanghadisesa11 =
+    atthakathaStart >= 0
+      ? sliceBetween(/^### 11\. භෙදානුවත්තකසික්ඛාපදවණ්ණනා/, /^### 12\. දුබ්බචසික්ඛාපදවණ්ණනා/, atthakathaStart)
+      : [];
+
+  const sanghadisesa12 =
+    atthakathaStart >= 0
+      ? sliceBetween(/^### 12\. දුබ්බචසික්ඛාපදවණ්ණනා/, /^### 13\. කුලදූසකසික්ඛාපදවණ්ණනා/, atthakathaStart)
+      : [];
+
+  const sanghadisesa13 =
+    atthakathaStart >= 0
+      ? sliceBetween(/^### 13\. කුලදූසකසික්ඛාපදවණ්ණනා/, /^### නිගමනවණ්ණනා/, atthakathaStart)
+      : [];
+
+  const sanghadisesaConclusion =
+    atthakathaStart >= 0
+      ? sliceBetween(/^### නිගමනවණ්ණනා/, /^## අනියතකණ්ඩො/, atthakathaStart)
+      : [];
+
   return {
     gantharambha,
     pubbakiccaMula,
@@ -263,5 +359,21 @@ export function parseKankhavitaraniMarkdown(md: string): ParsedSourceSection {
     parajika3,
     parajika4,
     parajikaConclusion,
+    sanghadisesuddesaMula,
+    sanghadisesaIntro,
+    sanghadisesa1,
+    sanghadisesa2,
+    sanghadisesa3,
+    sanghadisesa4,
+    sanghadisesa5,
+    sanghadisesa6,
+    sanghadisesa7,
+    sanghadisesa8,
+    sanghadisesa9,
+    sanghadisesa10,
+    sanghadisesa11,
+    sanghadisesa12,
+    sanghadisesa13,
+    sanghadisesaConclusion,
   };
 }

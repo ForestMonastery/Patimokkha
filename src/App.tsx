@@ -374,10 +374,10 @@ export default function App() {
             </button>
           </div>
 
-          {/* Zone 2: 5 Concise Section Links */}
+          {/* Zone 2: Concise Section Links */}
           <nav
             aria-label="ප්‍රධාන විනය කොටස්"
-            className="hidden md:flex items-center gap-1 lg:gap-2 overflow-x-auto"
+            className="hidden md:flex items-center gap-0.5 lg:gap-1 overflow-x-auto min-w-0"
           >
             {sections.map((sec) => {
               const active = !isOverviewMode && sec.id === activeSectionId;
@@ -386,7 +386,7 @@ export default function App() {
                   key={sec.id}
                   type="button"
                   onClick={() => handleSelectSection(sec.id)}
-                  className={`px-2.5 py-1.5 text-xs lg:text-sm whitespace-nowrap shrink-0 transition-colors border-b-2 ${
+                  className={`px-2 py-1.5 text-xs lg:text-[13px] whitespace-nowrap shrink-0 transition-colors border-b-2 ${
                     active
                       ? 'border-[#8C2D19] dark:border-[#D97757] text-[#8C2D19] dark:text-[#F5C7B8] font-medium'
                       : 'border-transparent text-stone-600 dark:text-stone-400 hover:text-stone-950 dark:hover:text-stone-100'
@@ -619,6 +619,80 @@ export default function App() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {sections
                     .filter((s) => s.id.startsWith('parajika-'))
+                    .map((sec) => (
+                      <div
+                        key={sec.id}
+                        className="border border-stone-300 dark:border-stone-700 bg-white/90 dark:bg-[#171411] p-4 flex flex-col justify-between gap-4"
+                      >
+                        <div className="space-y-2">
+                          <div className="flex items-center gap-2.5">
+                            <span className="w-7 h-7 flex items-center justify-center bg-[#8C2D19] dark:bg-[#D97757] text-white dark:text-[#12100E] font-mono text-xs font-bold tabular-nums shrink-0">
+                              {sec.preceptNumber}
+                            </span>
+                            <div className="min-w-0">
+                              <h3 className="font-display text-base font-semibold text-stone-950 dark:text-stone-50 leading-snug">
+                                {sec.title}
+                              </h3>
+                            </div>
+                          </div>
+                          <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed line-clamp-2">
+                            {sec.overview}
+                          </p>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-stone-200/70 dark:border-stone-800/70">
+                          {sec.saptadasakara ? (
+                            <>
+                              <button
+                                type="button"
+                                onClick={() => handleSelectSection(sec.id, 'pali')}
+                                className="px-2.5 py-1.5 bg-[#8C2D19] text-white dark:bg-[#D97757] dark:text-[#12100E] text-xs font-medium hover:opacity-90"
+                              >
+                                කථාවස්තුව
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleSelectSection(sec.id, 'kankha')}
+                                className="px-2.5 py-1.5 border border-stone-300 dark:border-stone-700 text-stone-800 dark:text-stone-200 text-xs font-medium hover:border-[#8C2D19]"
+                              >
+                                කඞ්ඛාවිතරණී
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleSelectSection(sec.id, 'saptadasakara')}
+                                className="px-2.5 py-1.5 border border-stone-300 dark:border-stone-700 text-stone-800 dark:text-stone-200 text-xs font-medium hover:border-[#8C2D19]"
+                              >
+                                සප්තදසාකාරය
+                              </button>
+                            </>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => handleSelectSection(sec.id)}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-stone-300 dark:border-stone-700 text-xs font-medium text-stone-800 dark:text-stone-200 hover:border-[#8C2D19] dark:hover:border-[#D97757]"
+                            >
+                              <span>කියවන්න</span>
+                              <ArrowRight className="w-3 h-3" />
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                </div>
+              </div>
+
+              {/* සඞ්ඝාදිසෙසුද්දෙසො */}
+              <div className="space-y-4">
+                <div className="flex items-baseline justify-between border-b border-stone-200 dark:border-stone-800 pb-2">
+                  <h2 className="font-display text-xl font-semibold text-stone-950 dark:text-stone-50">
+                    සඞ්ඝාදිසෙසුද්දෙසො — සංඝයා ඇසුරෙන් පිරිසිදු වන ඇවැත් 13
+                  </h2>
+                  <span className="font-mono text-xs text-stone-500">ශික්ෂාපද 1–13</span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {sections
+                    .filter((s) => s.id.startsWith('sanghadisesa-'))
                     .map((sec) => (
                       <div
                         key={sec.id}
@@ -974,7 +1048,7 @@ export default function App() {
                           </button>
                         ) : (
                           <div className="text-xs text-stone-500 dark:text-stone-400">
-                            පළමු කොටස (නිදානුද්දෙස හා සතර පාරාජිකා) අවසානයි · මීළඟට සඞ්ඝාදිසෙස කණ්ඩය
+                            නිදානුද්දෙස, සතර පාරාජිකා හා තෙළෙස් සඞ්ඝාදිසෙස කණ්ඩය අවසානයි · මීළඟට අනියත කණ්ඩය
                           </div>
                         )}
                       </div>

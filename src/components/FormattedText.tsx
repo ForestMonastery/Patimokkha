@@ -53,8 +53,10 @@ const PARAJIKA_SUFFIX_EXCLUDE =
   /^[\s\u00A0]*(?:\(|වස්තු|ශික්ෂාපද|සික්ඛාපද|ධර්ම|කථා|පාලි|පාළි|වණ්ණනා|සංග්‍රහ|සටහන|වග|සමුට්ඨාන|නිගමනය|නොව|නොවේ|නොවුණ|ඇවැතින්|\d)/;
 const PACITTIYA_SUFFIX_EXCLUDE =
   /^[\s\u00A0]*(?:\d|පොත|කණ්ඩ|සික්ඛාපද|ශික්ෂාපද|වන)/;
+const SANGHADISESA_PREFIX_EXCLUDE =
+  /(?:පළමු|පඨම|දෙවන|දුතිය|තෙවන|තුන්වන|තතිය|සිවුවන|චතුත්ථ|පස්වන|සයවන|සත්වන|අටවන|නවවන|දසවන|එකොළොස්වන|දොළොස්වන|තෙළෙස්වන|තෙළෙස්|යාවතතියක|සියලු|මුල්|\d+\s*(?:වන|වැනි)|වැනි|වන)\s*$/;
 const SANGHADISESA_SUFFIX_EXCLUDE =
-  /^[\s\u00A0]*(?:\d|කණ්ඩ|උද්දෙස|විභඞ්ග|සික්ඛාපද|ශික්ෂාපද)/;
+  /^[\s\u00A0]*(?:කණ්ඩ|උද්දෙස|විභඞ්ග|සික්ඛාපද|ශික්ෂාපද|ධර්ම(?:යෝ)?|නිගමනය|නොවේ|නොව|නොවුණ|ඇවැතින්|ආපන්නයන්ට|\d+\s*ක්\s*නොව)/;
 const ANAPATTI_SUFFIX_EXCLUDE = /^[\s\u00A0]*(?:සීමා|විනිශ්චය|ප්‍රභේද)/;
 
 function getApattiClass(
@@ -75,7 +77,13 @@ function getApattiClass(
     return 'hl-parajika';
   }
   if (matched.startsWith('සංඝාදිසේස') || matched.startsWith('සඞ්ඝාදිසෙස')) {
-    return SANGHADISESA_SUFFIX_EXCLUDE.test(after) ? null : 'hl-sanghadisesa';
+    if (
+      SANGHADISESA_PREFIX_EXCLUDE.test(before) ||
+      SANGHADISESA_SUFFIX_EXCLUDE.test(after)
+    ) {
+      return null;
+    }
+    return 'hl-sanghadisesa';
   }
   if (matched.startsWith('ථුල්ලච්චය')) {
     return 'hl-thullaccaya';
