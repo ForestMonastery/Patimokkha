@@ -198,9 +198,61 @@ function pageNid(N, KV) {
   return h + '</section>';
 }
 
+// ───────── මුල් පිටුව ─────────
+const UDDESA = [
+  ['පාරාජික', 4, 'parajika-uddesa', 2], ['සංඝාදිසේස', 13, 'sanghadisesa-uddesa', 0], ['අනියත', 2], ['නිස්සග්ගිය පාචිත්තිය', 30],
+  ['පාචිත්තිය', 92], ['පාටිදේසනීය', 4], ['සේඛිය', 75], ['අධිකරණසමථ', 7],
+];
+function pageHome() {
+  const en = lang === 'en', T = (si, e) => en ? e : si;
+  const done = UDDESA.reduce((a, u) => a + (u[3] || 0), 0), total = UDDESA.reduce((a, u) => a + u[1], 0);
+  const last = store.get('pm-last'), lastIt = last && NAV.flatMap(g => g.items.flatMap(it => [it, ...(it.kids || [])])).find(x => x.id === last && !x.soon);
+  const ico = {
+    book: '<svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+    wheel: '<svg viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="20" cy="20" r="17"/><circle cx="20" cy="20" r="9"/><path d="M20 3v34M3 20h34M8 8l24 24M32 8 8 32"/></g><circle cx="20" cy="20" r="4" fill="currentColor"/></svg>',
+    scroll: '<svg viewBox="0 0 24 24"><path d="M7 3h11a2 2 0 0 1 2 2v2h-4M7 3a2 2 0 0 0-2 2v12a2 2 0 0 1-2 2h11a2 2 0 0 0 2-2V5a2 2 0 0 1 2-2M9 8h4M9 12h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    arrow: '<svg viewBox="0 0 16 16" width="16" height="16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  };
+  const secH = (t, c) => `<h3 class="hm-h"><span class="hm-dot ${c}"></span>${t}</h3>`;
+  const feat = (id, t, d, ic) => `<a class="hm-feat" href="#${id}"><span class="hm-fi">${ico[ic]}</span><span class="hm-ft"><b>${t}</b><small>${d}</small></span><span class="hm-go">${ico.arrow}</span></a>`;
+  const rules = NAV[1].items[1].kids;
+  return `<div class="hm">
+  <section class="hm-hero">
+    <span class="hm-kick">${T('විනය පිටකය', 'Vinaya Piṭaka')}</span>
+    <h2>${T('පාතිමොක්ඛ අධ්‍යයනය', 'Pātimokkha Study')}</h2>
+    <p>${T('කඞ්ඛාවිතරණී අට්ඨකථාව ඇසුරෙන් භික්ඛු පාතිමොක්ඛයේ නිදානය සහ සික්ඛාපද, මූල පාළිය, අට්ඨකථා පාඨ සහ සිංහල පරිවර්තනය සමඟ අධ්‍යයනය කරන්න.', 'Study the Bhikkhu Pātimokkha with the Kaṅkhāvitaraṇī: the Pāḷi text, the commentary and a Sinhala translation.')}</p>
+    <div class="hm-cta"><a class="hm-btn" href="#bahira-nidana">${T('අධ්‍යයනය අරඹන්න', 'Start reading')} ${ico.arrow}</a>${lastIt ? `<a class="hm-btn ghost" href="#${lastIt.id}">${T('නැවත කියවන්න', 'Continue')}: ${esc(tr(lastIt.t))}</a>` : ''}</div>
+    <div class="hm-prog"><div class="hm-pt"><span>${T('සකස් කළ සික්ඛාපද', 'Rules prepared')}</span><b>${done} / ${total}</b></div><div class="hm-bar"><i style="width:${Math.max(2, done / total * 100)}%"></i></div></div>
+  </section>
+
+  ${secH(tr('හැඳින්වීම'), 'sp')}
+  ${feat('bahira-nidana', tr('බාහිර නිදානය'), T('සමන්තපාසාදිකාව අනුව සංගායනා තුන සහ ලංකාවට විනය පැමිණීම', 'The three councils and the arrival of the Vinaya in Lanka, per the Samantapāsādikā'), 'book')}
+
+  ${secH(tr('භික්ඛු පාතිමොක්ඛය'), 'kv')}
+  ${feat('nidana-uddesa', tr('නිදාන උද්දේසය'), T('නිදාන පාඨය සහ කඞ්ඛාවිතරණී නිදානවණ්ණනාව', 'The Nidāna text and the Kaṅkhāvitaraṇī commentary'), 'wheel')}
+  <div class="hm-grid">${UDDESA.map(([n, c, id, d]) => { const ready = d > 0, inner = `<span class="hm-n">${c}</span><b>${esc(n)}</b><small>${T('සික්ඛාපද', 'rules')} ${c}</small><span class="hm-st${ready ? ' on' : ''}">${ready ? `${d} / ${c} ${T('සූදානම්', 'ready')}` : tr('ළඟදී')}</span>`; return id ? `<a class="hm-c${ready ? '' : ' off'}" href="#${id}">${inner}</a>` : `<div class="hm-c off">${inner}</div>`; }).join('')}</div>
+
+  ${secH(tr('පාරාජික උද්දේසය'), 'par')}
+  <div class="hm-rules">${rules.map((k, i) => k.soon ? `<div class="hm-r off"><span class="hm-rn">${i + 1}</span><span><b>${esc(tr(k.t).replace(/^\d+\.\s*/, ''))}</b><small>${tr('ළඟදී')}</small></span></div>` : `<a class="hm-r" href="#${k.id}"><span class="hm-rn">${i + 1}</span><span><b>${esc(tr(k.t).replace(/^\d+\.\s*/, ''))}</b><span class="pl">${esc(k.pl)}</span></span><span class="hm-go">${ico.arrow}</span></a>`).join('')}</div>
+
+  ${secH(T('වර්ණ සංකේත', 'Colour key'), 'pali')}
+  <div class="hm-key">
+    <span><i style="background:var(--canon)"></i>${T('මූල පාළිය', 'Canonical Pāḷi')}</span>
+    <span><i style="background:var(--kv)"></i>${T('කඞ්ඛාවිතරණී අට්ඨකථාව', 'Kaṅkhāvitaraṇī')}</span>
+    <span><i style="background:var(--sp)"></i>${T('සමන්තපාසාදිකා අට්ඨකථාව', 'Samantapāsādikā')}</span>
+    <span><i style="background:var(--pali)"></i>${T('පාළි පද', 'Pāḷi terms')}</span>
+    <span><i style="background:var(--par)"></i>${T('පාරාජික', 'Pārājika')}</span>
+    <span><i style="background:var(--thu)"></i>${T('ථුල්ලච්චය', 'Thullaccaya')}</span>
+    <span><i style="background:var(--duk)"></i>${T('දුක්කට', 'Dukkaṭa')}</span>
+    <span><i style="background:var(--ana)"></i>${T('අනාපත්ති', 'No offence')}</span>
+  </div>
+</div>`;
+}
+
 // ───────── සෙසු පිටු ─────────
 const ph = (eyebrow, title, sub, body) => `<p class="eyebrow">${eyebrow}</p><h2 class="title">${title}</h2><p class="subtitle">${sub}</p><div class="placeholder">${body}</div>`;
 const PAGES = {
+  'home': pageHome,
   'bahira-nidana': () => pageBN(window.BN),
   'nidana-uddesa': () => pageNid(window.NID, window.KV_N),
   'sanghadisesa-uddesa': () => ph('භික්ඛු පාතිමොක්ඛය', 'සංඝාදිසේස උද්දේසය', 'ශික්ෂාපද 13', '<b>පසු ව එකතු වේ.</b>'),
@@ -226,12 +278,12 @@ function drawNav(cur) {
     const open = navOpen === it.id;
     return `<div class="nx${open ? ' open' : ''}"><div class="nrow">${link(it)}<button class="ntog" data-tog="${it.id}" aria-expanded="${open}" aria-label="${tr(open ? 'හකුළන්න' : 'දිග හරින්න')}"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>${open ? body : ''}</div>`;
   };
-  side.innerHTML = NAV.map(g => `<div class="grp">${tr(g.grp)}</div>${g.items.map(item).join('')}`).join('');
+  side.innerHTML = `<a href="#home" class="nhome ${cur === 'home' ? 'on' : ''}">${tr('මුල් පිටුව')}</a>` + NAV.map(g => `<div class="grp">${tr(g.grp)}</div>${g.items.map(item).join('')}`).join('');
 }
 
 let spy;
 function route() {
-  let id = location.hash.slice(1) || 'parajika-1';
+  let id = location.hash.slice(1) || 'home';
   let anchor = null;
   if (!PAGES[id]) { anchor = id; id = 'parajika-1'; }
   if (!anchor && pendingToc) { anchor = pendingToc; pendingToc = null; }
@@ -239,6 +291,7 @@ function route() {
     navOpen = topOf(id);
     main.innerHTML = trPage(PAGES[id]());
     main.dataset.page = id;
+    if (id !== 'home') store.set('pm-last', id);
     bindPage();
     if (!anchor) window.scrollTo(0, 0);
   }
@@ -299,7 +352,7 @@ const EN = {
   'පාරාජික උද්දේසය': 'Pārājika Uddesa', 'සංඝාදිසේස උද්දේසය': 'Saṅghādisesa Uddesa',
   '1. මෙථුනධම්ම සික්ඛාපදය': '1. Methunadhamma Sikkhāpada', '2. අදින්නාදාන සික්ඛාපදය': '2. Adinnādāna Sikkhāpada',
   '3. මනුස්සවිග්ගහ සික්ඛාපදය': '3. Manussaviggaha Sikkhāpada', '4. උත්තරිමනුස්සධම්ම සික්ඛාපදය': '4. Uttarimanussadhamma Sikkhāpada',
-  'ළඟදී': 'Soon', 'කථා වස්තුව': 'Origin story', 'පද භාජනීය': 'Word analysis', 'විනීතවත්ථු': 'Case rulings',
+  'ළඟදී': 'Soon', 'මුල් පිටුව': 'Home', 'කථා වස්තුව': 'Origin story', 'පද භාජනීය': 'Word analysis', 'විනීතවත්ථු': 'Case rulings',
   'කඞ්ඛාවිතරණී වර්ණනාව': 'Kaṅkhāvitaraṇī commentary', 'කඞ්ඛාවිතරණී': 'Kaṅkhāvitaraṇī', 'සප්තදසාකාරය': 'Seventeen aspects',
   'නිදාන පාඨය': 'Nidāna text', '1. නිදාන පාඨය': '1. Nidāna text',
   'මූලාශ්‍රය:': 'Source:', 'කඞ්ඛාවිතරණී පාළි පාඨය': 'Kaṅkhāvitaraṇī Pāḷi text', 'සමන්තපාසාදිකා පාළි පාඨය': 'Samantapāsādikā Pāḷi text',
