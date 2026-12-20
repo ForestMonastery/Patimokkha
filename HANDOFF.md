@@ -178,3 +178,8 @@ The Sinhala text itself is written by hand (by Claude) for each rule, following 
 - A clean approach is to add parallel English data, either as `s_en` fields or as `data/en/parajikaN.js` overriding `s`, `h`, `t`, `b`. Render it when `lang === 'en'` and keep the same Pāḷi.
 - Keep the same rules where they apply: no additions beyond the sources, Pāḷi terms in bold parentheses, honorific register (“the Blessed One”, “Venerable …”), at most 3 table columns, and Sp notes that do not repeat.
 - Wait for the user’s prompt for the exact requirements.
+
+## English mode notes (added)
+- English text lives in separate files: `data/bahira-nidana-en.js` (window.BN_EN), `data/nidana-en.js` (window.NID_EN), matched to the Sinhala data by index. Translation scripts: `/mnt/project-files/patimokkha-app/pipeline/en/`.
+- In English mode all Pāḷi passed through `paliInline()` / `pTxt()` is converted automatically from Sinhala script to Roman (IAST) by `roman()` in app.js. Keep the Pāḷi data in Sinhala script; do not add separate Roman copies.
+- English typography: bundled Noto Sans ("PM Latin", fonts/noto-sans-latin*.woff2). The bundled Sinhala font's Latin subset misplaces diacritics, so never use it for IAST.

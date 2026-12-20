@@ -500,3 +500,7 @@ html[lang="en"] .card .bd li{margin:.45em 0}
 html[lang="en"] .card .bd strong,html[lang="en"] .rule .s strong{font-weight:650}
 html[lang="en"] .card .hd h6{line-height:1.35}
 @media(max-width:600px){html[lang="en"] .card .bd,html[lang="en"] .rule .s{font-size:var(--fs);line-height:1.68}}
+/* English mode: Pāḷi is shown in Roman script, so use the Latin font with full diacritics */
+html[lang="en"] .palibox,html[lang="en"] .pl,html[lang="en"] .rule .p,html[lang="en"] td.pc,html[lang="en"] .vrow .pc,html[lang="en"] .s17 td.ak small,html[lang="en"] .hs-res .hs-s.pl{font-family:"PM Latin","Segoe UI",Roboto,Arial,"Noto Serif Sinhala",serif}
+html[lang="en"] .palibox{line-height:1.75}
+html[lang="en"] .rule .p{line-height:1.6}

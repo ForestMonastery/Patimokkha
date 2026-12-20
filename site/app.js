@@ -59,7 +59,25 @@ const inline = s => markPali(esc(s))
   .replace(/\[\[(.+?)\]\]/g, '<span class="pl">$1</span>')
   .replace(/\*\*(.+?)\*\*/g, (m, x) => isPali(x) ? `<strong class="pk">${x}</strong>` : `<strong>${x}</strong>`)
   .replace(/\*([^*\n]+?)\*/g, '<em>$1</em>');
-const paliInline = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+// Sinhala-script Pāḷi → Roman (IAST). Used for Pāḷi in English mode only.
+const SI_C = { 'ක': 'k', 'ඛ': 'kh', 'ග': 'g', 'ඝ': 'gh', 'ඞ': 'ṅ', 'ච': 'c', 'ඡ': 'ch', 'ජ': 'j', 'ඣ': 'jh', 'ඤ': 'ñ', 'ඥ': 'jñ', 'ට': 'ṭ', 'ඨ': 'ṭh', 'ඩ': 'ḍ', 'ඪ': 'ḍh', 'ණ': 'ṇ', 'ත': 't', 'ථ': 'th', 'ද': 'd', 'ධ': 'dh', 'න': 'n', 'ප': 'p', 'ඵ': 'ph', 'බ': 'b', 'භ': 'bh', 'ම': 'm', 'ය': 'y', 'ර': 'r', 'ල': 'l', 'ළ': 'ḷ', 'ව': 'v', 'ස': 's', 'හ': 'h', 'ශ': 'ś', 'ෂ': 'ṣ', 'ෆ': 'f', 'ඟ': 'ṅg', 'ඬ': 'ṇḍ', 'ඳ': 'nd', 'ඹ': 'mb' };
+const SI_V = { 'අ': 'a', 'ආ': 'ā', 'ඇ': 'æ', 'ඈ': 'ǣ', 'ඉ': 'i', 'ඊ': 'ī', 'උ': 'u', 'ඌ': 'ū', 'ඍ': 'ṛ', 'එ': 'e', 'ඒ': 'e', 'ඓ': 'ai', 'ඔ': 'o', 'ඕ': 'o', 'ඖ': 'au' };
+const SI_S = { 'ා': 'ā', 'ැ': 'æ', 'ෑ': 'ǣ', 'ි': 'i', 'ී': 'ī', 'ු': 'u', 'ූ': 'ū', 'ෘ': 'ṛ', 'ෲ': 'ṝ', 'ෙ': 'e', 'ේ': 'e', 'ෛ': 'ai', 'ො': 'o', 'ෝ': 'o', 'ෞ': 'au', '්': '' };
+const roman = t => {
+  let o = '';
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (SI_C[c]) { const n = t[i + 1]; if (n in SI_S) { o += SI_C[c] + SI_S[n]; i++; } else o += SI_C[c] + 'a'; }
+    else if (SI_V[c]) o += SI_V[c];
+    else if (c === 'ං') o += 'ṃ';
+    else if (c === 'ඃ') o += 'ḥ';
+    else if (c === '\u200D' || c === '\u200C') { }
+    else o += c;
+  }
+  return o;
+};
+const pTxt = s => lang === 'en' ? roman(s) : s;
+const paliInline = s => esc(pTxt(s)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 
 const AP_RE = /(පාරාජික[^\s<,.;:)“”]*|ථුල්ලච්චය[^\s<,.;:)“”]*|දුක්කට[^\s<,.;:)“”]*|අනාපත්ති[^\s<,.;:)“”]*)/g;
 const apTerms = h => h.split(/(<[^>]+>)/).map(t => t.startsWith('<') ? t : t.replace(AP_RE, w => `<span class="ap ap-${w.startsWith('පාරාජික') ? 'par' : w.startsWith('ථුල්ල') ? 'thu' : w.startsWith('දුක්') ? 'duk' : 'ana'}">${w}</span>`)).join('');
@@ -172,7 +190,7 @@ function pageRule(P, KV) {
 function pageBN(B) {
   // English pilot: text from window.BN_EN (same indexes as BN); Pāḷi boxes stay as they are.
   const E = lang === 'en' && window.BN_EN, eT = (ti, si) => E && E.tabs[ti] && (si == null ? E.tabs[ti] : E.tabs[ti].secs[si]);
-  const spP = p => p ? `<details class="pali spp"><summary>${E ? 'Samantapāsādikā Pāḷi text' : 'සමන්තපාසාදිකා පාළි පාඨය'}<small>බාහිරනිදානකථා</small></summary><div class="palibox">${paliInline(p)}</div></details>` : '';
+  const spP = p => p ? `<details class="pali spp"><summary>${E ? 'Samantapāsādikā Pāḷi text' : 'සමන්තපාසාදිකා පාළි පාඨය'}<small>${pTxt('බාහිරනිදානකථා')}</small></summary><div class="palibox">${paliInline(p)}</div></details>` : '';
   let h = `<p class="eyebrow">${E ? 'Introduction' : 'හැඳින්වීම'}</p><h2 class="title">${E ? esc(E.title) : 'බාහිර නිදානය'}</h2>
   <p class="secsrc">${E ? 'Source' : 'මූලාශ්‍රය'}: <span style="color:var(--sp);font-weight:700">${E ? 'Samantapāsādikā Commentary · Bāhiranidānakathā' : 'සමන්තපාසාදිකා අට්ඨකථා · බාහිරනිදානකථා'}</span></p>
   <div class="spx">${blocks(E ? E.intro.b : B.intro.b)}</div>${spP(B.intro.p)}`;
