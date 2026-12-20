@@ -98,7 +98,7 @@ const AP_RE = /(පාරාජික[^\s<,.;:)“”]*|ථුල්ලච්ච
 const apTermsSi = h => h.split(/(<[^>]+>)/).map(t => t.startsWith('<') ? t : t.replace(AP_RE, w => `<span class="ap ap-${w.startsWith('පාරාජික') ? 'par' : w.startsWith('ථුල්ල') ? 'thu' : w.startsWith('දුක්') ? 'duk' : 'ana'}">${w}</span>`)).join('');
 const apTerms = h => lang === 'en' ? apTermsEn(h) : apTermsSi(h);
 // English mode: the same offence colours for the Roman words (pārājika, thullaccaya, dukkaṭa, anāpatti)
-const AP_RE_EN = /\b(pārājik[a-zāīūṃ]*|Pārājik[a-zāīūṃ]*|thullaccay[a-zāīūṃ]*|dukkaṭ[a-zāīūṃ]*|anāpatt[a-zāīūṃ]*)/g;
+const AP_RE_EN = /\b([pP]ārājik[a-zāīūṃ]*|[tT]hullaccay[a-zāīūṃ]*|[dD]ukkaṭ[a-zāīūṃ]*|[aA]nāpatt[a-zāīūṃ]*)/g;
 const apTermsEn = h => h.split(/(<[^>]+>)/).map(t => t.startsWith('<') ? t : t.replace(AP_RE_EN, w => { const l = w.toLowerCase(); return `<span class="ap ap-${l.startsWith('pār') ? 'par' : l.startsWith('thu') ? 'thu' : l.startsWith('duk') ? 'duk' : 'ana'}">${w}</span>`; })).join('');
 function blocks(src) {
   const lines = src.split('\n');
@@ -116,7 +116,7 @@ function blocks(src) {
     const m = raw.match(/^(\s*)(- |\d+(?:–\d+)?\. )(.*)$/);
     if (m) {
       const d = Math.floor(m[1].length / 2) + 1, tag = m[2] === '- ' ? 'ul' : 'ol';
-      if (stack.length < d) { out += `<${tag}><li>`; stack.push(tag); }
+      if (stack.length < d) { const st = tag === 'ol' ? parseInt(m[2]) : 1; out += `<${tag}${st > 1 ? ` start="${st}"` : ''}><li>`; stack.push(tag); }
       else { close(d); out += '</li><li>'; }
       const num = tag === 'ol' && /–/.test(m[2]) ? `<b>${m[2].trim()}</b> ` : '';
       out += num + apTerms(inline(m[3]));
@@ -130,11 +130,14 @@ const tableHTML = (t, cls = '') => `<div class="tbl">${t.cap ? `<p class="cap">$
 
 const paliDetails = (txt, label, ref, open, verse) => `<details class="pali"${open ? ' open' : ''}><summary>${esc(label)}${ref ? `<small>${esc(ref)}</small>` : ''}</summary><div class="palibox${verse ? ' verse' : ''}">${paliInline(txt)}</div></details>`;
 
-const spCard = n => `<aside class="sp"><div class="hd">සමන්තපාසාදිකා අට්ඨකථා විනිශ්චය<b>${inline(n.t)}</b></div><div class="bd">${blocks(n.s)}</div>${paliDetails(n.p, 'සමන්තපාසාදිකා පාළි පාඨය', 'පාරාජිකකණ්ඩ-අට්ඨකථා', false)}</aside>`;
+const spCard = n => `<aside class="sp"><div class="hd">සමන්තපාසාදිකා අට්ඨකථා විනිශ්චය<b>${inline(n.t)}</b></div><div class="bd">${blocks(n.s)}</div>${paliDetails(n.p, 'සමන්තපාසාදිකා පාළි පාඨය', pTxt('පාරාජිකකණ්ඩ-අට්ඨකථා'), false)}</aside>`;
 
+// English: lay the English data (window.PN_EN, same indexes) over the Sinhala data; keys it lacks (Pāḷi) stay.
+const enOver = (a, e) => e == null ? a : typeof e === 'string' ? e : Array.isArray(a) ? a.map((x, i) => enOver(x, e[i])) : a && typeof a === 'object' ? Object.fromEntries(Object.keys(a).map(k => [k, enOver(a[k], e[k])])) : a;
 const addMarks = h => h.replace(/\{\{a([12])\|(.+?)\}\}/g, '<mark class="add a$1">$2</mark>');
-const ruleBox = r => {
-  const leg = /\{\{a/.test(r.p) ? `<div class="addleg">${/\{\{a1/.test(r.p) ? `<span><mark class="add a1">&nbsp;</mark> ${/\{\{a2/.test(r.p) ? 'පළමු ' : ''}අනුපඤ්ඤත්තියෙන් එක් කළ කොටස</span>` : ''}${/\{\{a2/.test(r.p) ? '<span><mark class="add a2">&nbsp;</mark> දෙවන අනුපඤ්ඤත්තියෙන් එක් කළ කොටස</span>' : ''}</div>` : '';
+const ruleBox = (r, en) => {
+  const a2 = /\{\{a2/.test(r.p), L = n => en ? `Part added by the ${n ? n + ' ' : ''}supplementary rule` : `${n ? (n === 'first' ? 'පළමු ' : 'දෙවන ') : ''}අනුපඤ්ඤත්තියෙන් එක් කළ කොටස`;
+  const leg = /\{\{a/.test(r.p) ? `<div class="addleg">${/\{\{a1/.test(r.p) ? `<span><mark class="add a1">&nbsp;</mark> ${L(a2 ? 'first' : '')}</span>` : ''}${a2 ? `<span><mark class="add a2">&nbsp;</mark> ${L('second')}</span>` : ''}</div>` : '';
   return `<div class="rule"><div class="lab">${esc(r.lab)}</div><div class="p">${addMarks(paliInline(r.p))}</div><div class="s">${addMarks(inline(r.s))}</div>${leg}</div>`;
 };
 
@@ -154,36 +157,41 @@ const KIND = { par: 'පාරාජිකා', thu: 'ථුල්ලච්ච�
 // ───────── පළමු පාරාජිකය ─────────
 function pageRule(P, KV) {
   const x = 'p' + P.no;
-  let h = `<p class="eyebrow">පාරාජික උද්දේසය · ${P.title} (ශික්ෂාපද ${P.no} / 4)</p>
-  <h2 class="title">${P.name}</h2>`;
+  // English: text from window.PN_EN (same indexes as PN); Pāḷi stays as it is. Rules without it stay Sinhala.
+  const E = lang === 'en' && window[`P${P.no}_EN`], T = (si, en) => E ? en : si;
+  if (E) P = enOver(P, E);
+  const SRC = (c, si, en) => `<p class="secsrc">${T('මූලාශ්‍රය', 'Source')}: <span style="color:var(--${c});font-weight:700">${T(si, en)}</span></p>`;
+  const CANON = SRC('canon', 'පාරාජිකපාළි', 'Pārājikapāḷi (canonical text)'), KVSRC = SRC('kv', 'කඞ්ඛාවිතරණී අට්ඨකථා', 'Kaṅkhāvitaraṇī Commentary');
+  let h = `<p class="eyebrow">${T(`පාරාජික උද්දේසය · ${P.title} (ශික්ෂාපද ${P.no} / 4)`, `Pārājika Uddesa · ${P.title} (training rule ${P.no} of 4)`)}</p>
+  <h2 class="title">${esc(P.name)}</h2>`;
 
   // ── පටිති 3 ──
   h += `<div class="tabs" role="tablist">${TABS.map(([k, t], i) => `<button role="tab" class="tabbtn" data-t="${k}" aria-selected="${i === 0}">${tr(t)}</button>`).join('')}</div><section class="tab" data-tab="story">`;
   // 1. කථා වස්තුව
-  const SS = (window.STORY_SHORT || {})[P.id];
-  h += `<h3 class="sec" id="${x}-story"><span class="n">1</span><span class="tt">කථා වස්තුව</span>${SS ? '<button type="button" class="stmode" role="switch" aria-checked="true" aria-label="කෙටි කතා"><span class="o">කෙටි</span><span class="o">සම්පූර්ණ</span></button>' : ''}</h3><p class="secsrc">මූලාශ්‍රය: <span style="color:var(--canon);font-weight:700">පාරාජිකපාළි</span></p>`;
+  const SS = E && E.short || (window.STORY_SHORT || {})[P.id];
+  h += `<h3 class="sec" id="${x}-story"><span class="n">1</span><span class="tt">${tr('කථා වස්තුව')}</span>${SS ? `<button type="button" class="stmode" role="switch" aria-checked="true" aria-label="${T('කෙටි කතා', 'Short story')}"><span class="o">${T('කෙටි', 'Short')}</span><span class="o">${T('සම්පූර්ණ', 'Full')}</span></button>` : ''}</h3>${CANON}`;
   P.stories.forEach((st, si) => {
     h += `<h4 class="sub" id="${x}-st-${st.id}">1.${si + 1} ${st.title} <span style="font-weight:400;color:var(--ink2);font-size:15px">— ${st.tag}</span></h4>`;
     if (SS && SS[si]) h += `<div class="canon st-short">${blocks(SS[si])}</div>`;
     h += `<div class="canon${SS ? ' st-full' : ''}">`;
     st.stages.forEach((sg, k) => { h += `<h5 class="stage"><b>${k + 1}</b>${sg.h}</h5>${blocks(sg.b)}`; });
-    h += `</div>${ruleBox(st.rule)}${SS ? '<div class="st-full">' : ''}${(st.sp || []).map(spCard).join('')}${SS ? '</div>' : ''}`;
+    h += `</div>${ruleBox(st.rule, E)}${SS ? '<div class="st-full">' : ''}${(st.sp || []).map(spCard).join('')}${SS ? '</div>' : ''}`;
   });
 
   // 2. පද භාජනීය
-  h += `<h3 class="sec" id="${x}-pada"><span class="n">2</span>පද භාජනීය</h3><p class="secsrc">මූලාශ්‍රය: <span style="color:var(--canon);font-weight:700">පාරාජිකපාළි</span></p>
-  <div class="tbl"><table class="pada"><thead><tr><th>#</th><th>පදය</th><th>තේරුම</th></tr></thead><tbody>
-  ${P.pada.map((r, i) => `<tr><td class="no">${i + 1}</td><td class="pc">${esc(r.w)}</td><td>${inline(r.s)}<details class="pali mini"><summary>පාළි පාඨය<small>පදභාජනීය</small></summary><div class="palibox">${paliInline(r.p)}</div></details></td></tr>`).join('')}
+  h += `<h3 class="sec" id="${x}-pada"><span class="n">2</span>${tr('පද භාජනීය')}</h3>${CANON}
+  <div class="tbl"><table class="pada"><thead><tr><th>#</th><th>${T('පදය', 'Word')}</th><th>${T('තේරුම', 'Meaning')}</th></tr></thead><tbody>
+  ${P.pada.map((r, i) => `<tr><td class="no">${i + 1}</td><td class="pc">${esc(pTxt(r.w))}</td><td>${inline(r.s)}<details class="pali mini"><summary>පාළි පාඨය<small>${pTxt('පදභාජනීය')}</small></summary><div class="palibox">${paliInline(r.p)}</div></details></td></tr>`).join('')}
   </tbody></table></div>${P.padaSp.map(spCard).join('')}`;
 
   // 3. විනීතවත්ථු
-  h += `<h3 class="sec" id="${x}-vinita"><span class="n">3</span>විනීතවත්ථු</h3><p class="secsrc">මූලාශ්‍රය: <span style="color:var(--canon);font-weight:700">පාරාජිකපාළි</span></p>`;
+  h += `<h3 class="sec" id="${x}-vinita"><span class="n">3</span>${tr('විනීතවත්ථු')}</h3>${CANON}`;
   (P.vinita || []).forEach((g, gi) => { h += `<h4 class="sub" id="${x}-vv-${gi + 1}">3.${gi + 1} ${g.h}</h4>${blocks(g.b)}${(g.sp || []).map(spCard).join('')}`; });
 
   h += `</section><section class="tab" data-tab="kv" hidden>`;
   // 3. කඞ්ඛාවිතරණී
   let n = 0;
-  h += `<h3 class="sec" id="${x}-kv"><span class="n">1</span>කඞ්ඛාවිතරණී වර්ණනාව</h3><p class="secsrc">මූලාශ්‍රය: <span style="color:var(--kv);font-weight:700">කඞ්ඛාවිතරණී අට්ඨකථා</span></p>`;
+  h += `<h3 class="sec" id="${x}-kv"><span class="n">1</span>${tr('කඞ්ඛාවිතරණී වර්ණනාව')}</h3>${KVSRC}`;
   P.kvGroups.forEach((g, gi) => {
     h += `<h4 class="sub" id="${x}-kv-${gi + 1}">1.${gi + 1} ${g.h}</h4>`;
     g.items.forEach(it => {
@@ -194,13 +202,13 @@ function pageRule(P, KV) {
   });
 
   const rest = (P.kvSp || []).filter(x => x.kv === -1);
-  if (rest.length) h += `<h4 class="sub" id="${x}-kv-sp">සමන්තපාසාදිකාවෙන් අමතර විනිශ්චය</h4>${rest.map(spCard).join('')}`;
+  if (rest.length) h += `<h4 class="sub" id="${x}-kv-sp">${T('සමන්තපාසාදිකාවෙන් අමතර විනිශ්චය', 'Further rulings from the Samantapāsādikā')}</h4>${rest.map(spCard).join('')}`;
 
   h += `</section><section class="tab" data-tab="s17" hidden>`;
   // 5. සප්තදසාකාරය
-  h += `<h3 class="sec" id="${x}-s17">සප්තදසාකාරය</h3><p class="secsrc">මූලාශ්‍රය: <span style="color:var(--kv);font-weight:700">කඞ්ඛාවිතරණී අට්ඨකථා</span></p>
-  <div class="tbl"><table class="s17"><thead><tr><th>#</th><th>ආකාරය</th><th>විස්තරය</th></tr></thead><tbody>
-  ${P.s17.map((r, i) => `<tr><td class="no">${i + 1}</td><td class="ak">${esc(r.t)}</td><td>${blocks(r.s)}${(P.s17pali || [5, 6, 8]).includes(i) ? `<details class="pali mini"><summary>පාළි පාඨය<small>${esc(r.pt)}</small></summary><div class="palibox">${paliInline(r.p)}</div></details>` : ''}</td></tr>`).join('')}
+  h += `<h3 class="sec" id="${x}-s17">${tr('සප්තදසාකාරය')}</h3>${KVSRC}
+  <div class="tbl"><table class="s17"><thead><tr><th>#</th><th>${T('ආකාරය', 'Aspect')}</th><th>${T('විස්තරය', 'Details')}</th></tr></thead><tbody>
+  ${P.s17.map((r, i) => `<tr><td class="no">${i + 1}</td><td class="ak">${esc(r.t)}</td><td>${blocks(r.s)}${(P.s17pali || [5, 6, 8]).includes(i) ? `<details class="pali mini"><summary>පාළි පාඨය<small>${esc(pTxt(r.pt))}</small></summary><div class="palibox">${paliInline(r.p)}</div></details>` : ''}</td></tr>`).join('')}
   </tbody></table></div>`;
   return h + '</section>';
 }
