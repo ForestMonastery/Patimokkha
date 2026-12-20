@@ -461,3 +461,7 @@ nav.side a.nhome{font-weight:600;margin-bottom:4px}
 .hm-key span{display:inline-flex;align-items:center;gap:7px}
 .hm-key i{width:14px;height:14px;border-radius:4px;flex:none}
 @media(max-width:520px){.hm-grid{grid-template-columns:1fr 1fr}.hm-hero{border-radius:16px}}
+.stmode{display:inline-flex;gap:0;margin:4px 0 14px;border:1px solid var(--line,#d9cfc0);border-radius:999px;overflow:hidden}
+.stmode button{font:inherit;font-size:14px;padding:6px 16px;border:0;background:transparent;color:var(--ink2,#555);cursor:pointer}
+.stmode button[aria-pressed="true"]{background:var(--canon,#7a3b12);color:#fff;font-weight:700}
+.st-full{display:none}body.story-full .st-full{display:block}body.story-full .st-short{display:none}

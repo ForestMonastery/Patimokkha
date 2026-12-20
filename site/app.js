@@ -124,10 +124,14 @@ function pageRule(P, KV) {
   h += `<div class="tabs" role="tablist">${TABS.map(([k, t], i) => `<button role="tab" class="tabbtn" data-t="${k}" aria-selected="${i === 0}">${tr(t)}</button>`).join('')}</div><section class="tab" data-tab="story">`;
   // 1. කථා වස්තුව
   h += `<h3 class="sec" id="${x}-story"><span class="n">1</span>කථා වස්තුව</h3><p class="secsrc">මූලාශ්‍රය: <span style="color:var(--canon);font-weight:700">පාරාජිකපාළි</span></p>`;
+  const SS = (window.STORY_SHORT || {})[P.id];
+  if (SS) h += `<div class="stmode" role="group" aria-label="කථා වස්තුවේ දිග"><button type="button" data-m="short">කෙටි</button><button type="button" data-m="full">සම්පූර්ණ</button></div>`;
   P.stories.forEach((st, si) => {
-    h += `<h4 class="sub" id="${x}-st-${st.id}">1.${si + 1} ${st.title} <span style="font-weight:400;color:var(--ink2);font-size:15px">— ${st.tag}</span></h4><div class="canon">`;
+    h += `<h4 class="sub" id="${x}-st-${st.id}">1.${si + 1} ${st.title} <span style="font-weight:400;color:var(--ink2);font-size:15px">— ${st.tag}</span></h4>`;
+    if (SS && SS[si]) h += `<div class="canon st-short">${blocks(SS[si])}</div>`;
+    h += `<div class="canon${SS ? ' st-full' : ''}">`;
     st.stages.forEach((sg, k) => { h += `<h5 class="stage"><b>${k + 1}</b>${sg.h}</h5>${blocks(sg.b)}`; });
-    h += `</div>${ruleBox(st.rule)}${(st.sp || []).map(spCard).join('')}`;
+    h += `</div>${ruleBox(st.rule)}${SS ? '<div class="st-full">' : ''}${(st.sp || []).map(spCard).join('')}${SS ? '</div>' : ''}`;
   });
 
   // 2. පද භාජනීය
@@ -313,6 +317,8 @@ function reveal(id) {
 }
 function bindPage() {
   main.querySelectorAll('.tabbtn').forEach(b => b.addEventListener('click', () => { showTab(b.dataset.t); main.querySelector('.tabs').scrollIntoView(); }));
+  const setMode = m => { document.body.classList.toggle('story-full', m === 'full'); main.querySelectorAll('.stmode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m)); };
+  if (main.querySelector('.stmode')) { setMode(store.get('storyMode') || 'short'); main.querySelectorAll('.stmode button').forEach(b => b.addEventListener('click', () => { store.set('storyMode', b.dataset.m); setMode(b.dataset.m); })); }
   for (const c of main.querySelectorAll('.stack td')) { let i = 0, q = c; while (q = q.previousElementSibling) i++; c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || ''; }
   document.getElementById('openAll')?.addEventListener('click', () => main.querySelectorAll('details.pali').forEach(d => d.open = true));
   document.getElementById('closeAll')?.addEventListener('click', () => main.querySelectorAll('details.pali').forEach(d => d.open = false));
