@@ -460,9 +460,3 @@ nav.side a.nhome{font-weight:600;margin-bottom:4px}
 .hm-key span{display:inline-flex;align-items:center;gap:7px}
 .hm-key i{width:14px;height:14px;border-radius:4px;flex:none}
 @media(max-width:520px){.hm-grid{grid-template-columns:1fr 1fr}.hm-hero{border-radius:16px}}
-/* පාළි මාතෘකා */
-.ptt{display:block;font-family:"Noto Serif Sinhala",serif;color:var(--pali);font-weight:600;font-size:.72em;line-height:1.5;margin-top:3px;letter-spacing:0}
-h2.title .ptt{font-size:.42em;margin-top:6px}
-h3.sec .ptt{font-size:.62em}
-.card .hd h6 .ptt{font-size:.84em;margin-top:2px}
-.hm-r .ptt{display:none}
