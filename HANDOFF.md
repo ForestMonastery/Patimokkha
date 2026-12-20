@@ -126,7 +126,7 @@ The s17 rows, in order: නිදාන, පුග්ගල, වත්ථු, �
 11. **No Pāḷi subtitles under headings.** This was tried and removed at the user’s request.
 12. **Vinītavatthu** go in short ruling tables (`| අවස්ථාව | තීන්දුව |`, or 3 columns), with an optional `!!` callout for the principle. **Every group gets a short Sp note.** The note must **not repeat** what the Pāḷi or the table already makes clear; add only what Sp adds.
 13. Rulings must be **precise and complete**, including permissions and their conditions.
-14. **Samantapāsādikā everywhere it adds something**, kept concise; do not repeat things already explained in an earlier rule.
+14. **Samantapāsādikā everywhere it adds something**, kept concise; do not repeat things already explained in an earlier rule. In the **KV tab**, do not add Sp cards where KV already points elsewhere (e.g. “samuṭṭhāna as in adinnādāna”) or where the සප්තදසාකාරය tab already covers it. The user removed such cards in P4.
 15. **Story tab:** give both a **short version** that focuses on the incident causing the āpatti, as a numbered md list in `story-short.js`, and the full version. The short/full switch is a single segmented pill at the right of the කථා වස්තුව heading. Short is the default; the choice is stored as `storyMode`. Sp cards show only in full mode.
 16. The full translation must convey the full meaning; nothing may be dropped. The user caught an omission once.
 
