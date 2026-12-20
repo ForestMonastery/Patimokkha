@@ -1,0 +1,180 @@
+# Pātimokkha Study App — Handoff (2026-12-20)
+
+Read this first in any new chat that continues the work. It covers what has been done, where everything lives, how the data is structured, the content rules agreed with the user (NS), and the build and deploy steps.
+
+---
+
+## 1. What the app is
+
+The app is a static, offline-capable (PWA) **Sinhala study app for the Bhikkhu Pātimokkha**, based on the **Kaṅkhāvitaraṇī (KV)**. It also draws on the **Pārājikapāḷi (mūla)** and the **Samantapāsādikā (Sp)**.
+
+| Item | Where |
+|---|---|
+| GitHub repo | `ForestMonastery/Patimokkha` (branch `main`). The app is in `site/`. `tools/build.py` builds `version.json` and the offline zip. |
+| Live site | https://forestmonastery.github.io/Patimokkha/ (GitHub Pages, deployed from `.github/workflows/deploy.yml` on push) |
+| Claude artifact | https://claude.ai/artifact/P27f4JWFJNsry1zZXYEavB (slug `b250e573-490b-4901-bd5a-124074da41e8`; last version `1797737174-90a2`) |
+| Project-files copy | `/mnt/project-files/patimokkha-app/web/` (mirror of `site/`) |
+| Build scripts (Python) | `/mnt/project-files/patimokkha-app/pipeline/p3/`, `pipeline/p4/` (see §6) |
+| Last commit | `fa31e40` |
+
+### Done so far
+- Home page, search (Sinhala and English letters), settings (font size, theme), Sinhala/English **UI labels** (only labels; the content is Sinhala), and an offline zip.
+- **Bāhira nidāna** (Sp introduction) and the **Nidāna uddesa**.
+- **Pārājika uddesa: complete (4 / 4).**
+  - P1 Methunadhamma, P2 Adinnādāna, P3 Manussaviggaha, P4 Uttarimanussadhamma.
+  - The uddesa page has the opening text (“තත්‍රිමෙ චත්තාරො…”), a KV card, the list of the four rules, and the closing section: “උද්දිට්ඨා ඛො ආයස්මන්තො…”, with a Sinhala translation, a KV card (the 24 pārājikas, saṃvāsa, kacci), and an Sp card (abhabba persons, anuloma-pārājikas).
+  - The KV closing passage is also P4’s KV § 3.
+
+### Next (not started)
+- Saṅghādisesa uddesa (13): NAV entry `sanghadisesa-uddesa` is still `soon: true`.
+- The user plans an **English translation** and will give a separate prompt for it.
+
+---
+
+## 2. Sources (uploaded by the user)
+
+These are the VRI CST4 texts in Sinhala script, in `/mnt/project-files/uploads/hearth/`:
+
+| File | Content |
+|---|---|
+| `9af96ff6-…` | Kaṅkhāvitaraṇī (whole). P4 commentary is at about lines 4043 and 4046; the pārājika closing is at 4052; Saṅghādisesa starts at 4062 (`## සඞ්ඝාදිසෙසකණ්ඩො`). |
+| `b19c95bb-…` | Pārājikapāḷi (Vinaya mūla). P4 is at about lines 1542–2283. |
+| `d10e1d21-…` | Pārājikakaṇḍa-aṭṭhakathā (Samantapāsādikā). P4 is at about lines 5171–5544. |
+
+**Note:** The Saṅghādisesa mūla and Sp (Vinaya vol. 1, part 2) are not in these uploads. Ask the user for them before starting Saṅghādisesa.
+
+### Cleaning the source text
+- Remove page markers such as `|ප්0.0033|`, `|ම්0.0124|`, `|ව්0.0127|`. Regex: `\|[^|\s]*\d\.\d+\|`
+- Fix the broken `ඖ` glyph: `්ඖ` → `ු` usually. Exceptions: `ගත්ඖභතො` → `ගතඋභතො`, `සීතල්ඖදකො` → `සීතලොදකො`, `ස්ඖපාදාන` → `සඋපාදාන`. Assert that no `ඖ` remains.
+- Strip `<em>`, `<p align>`, and paragraph numbers `**123.**`.
+
+---
+
+## 3. App structure (`site/`)
+
+```
+index.html   loads data/*.js (window globals) and then app.js
+app.js       NAV, PAGES, PAGE_DATA, renderers (pageRule, pageBN, uddesa pages), search, settings
+app.css      styles (CSS variables --canon, --kv, --sp, --pali, --par, --thu, --duk, --ana)
+sw.js        service worker; reads version.json
+data/
+  kv-pN-pali.js   window.KV_PN = [{v:bool(verse), t:"KV Pāḷi paragraph"}]   (all KV paragraphs, in order)
+  parajikaN.js    window.PN = {...}   (see below)
+  story-short.js  window.STORY_SHORT = {'parajika-N': [md, md, ...]}   (one short story per story)
+  nidana.js, kv-nidana-pali.js, bahira-nidana.js
+```
+
+### Adding a rule page (what P4 needed)
+1. NAV: give the kid `pl: 'යො පන භික්ඛු … Pāḷi opening …'` and remove `soon: true`.
+2. `PAGE_DATA['parajika-N'] = () => [window.PN, window.KV_PN]` (used by search and the TOC).
+3. `PAGES['parajika-N'] = () => pageRule(window.PN, window.KV_PN)`.
+4. UDDESA counter: `['පාරාජික', 4, 'parajika-uddesa', <done count>]`.
+5. Add `<script src="data/kv-pN-pali.js">` and `<script src="data/parajikaN.js">` to `index.html`, before `story-short.js`.
+6. Add the short stories to `story-short.js`.
+
+For a new uddesa (Saṅghādisesa), `pageRule` prints “පාරාජික උද්දේසය · … (ශික්ෂාපද N / 4)” in its eyebrow. Generalise that line, and the `x = 'p' + P.no` id prefix, before reusing `pageRule`; otherwise the ids will clash.
+
+### Rule data object (`window.PN`)
+```js
+{ id:'parajika-4', no:4, title:'සිව්වන පාරාජිකය', name:'උත්තරිමනුස්සධම්ම සික්ඛාපදය',
+  stories:[ { id, title, tag:'මූලපඤ්ඤත්තිය'|'අනුපඤ්ඤත්තිය',
+              stages:[{h, b(md)}],
+              rule:{lab, p(Pāḷi, may contain {{a1|…}}), s(Sinhala md)},
+              sp:[{t, s(md), p(Sp Pāḷi)}] } ],
+  pada:[ {w(word), p(mūla Pāḷi), s(Sinhala; lists are flattened inline)} ],
+  padaSp:[ {t, s, p} ],                       // Sp cards after the pada table
+  vinita:[ {h, b(md: callout + table), sp:[{t,s,p}]} ],
+  kvGroups:[ {h, items:[{i:<KV index>, t, s(md)}]} ],
+  kvSp:[ {kv:<KV index or -1>, t, s, p} ],     // Sp cards under a KV card (-1 = "rest" section)
+  s17pali:[5,6,8],                             // s17 rows whose Pāḷi is shown
+  s17:[ {pt(Pāḷi term), t(Sinhala), p, s} ] }  // 17 rows; order below
+```
+The s17 rows, in order: නිදාන, පුග්ගල, වත්ථු, පඤ්ඤත්තිවිධි, ආණත්ති, ආපත්ති, අනාපත්ති, විපත්ති, අඞ්ග, සමුට්ඨාන, කිරියා, සඤ්ඤා, චිත්ත, වජ්ජ, කම්ම, කුසලත්තික, වෙදනාත්තික.
+
+### Markdown used in data strings (`blocks()` / `inline()` in app.js)
+- `**bold**` (no single-`*` italics)
+- `### heading`
+- `!! callout`
+- `- ` and `1. ` lists; nest by indenting 2 spaces
+- `| a | b |` tables
+- `=> a → b` flow
+- `{{a1|…}}`: anupaññatti highlight; `{{r|…}}`, `{{e|…}}`, `{{s|…}}`: emphasis marks
+
+**Pitfall:** a `1.` list followed by a `- ` list at the same depth merges into one list, even across a blank line. Put a `### heading` or a plain paragraph between them. `pipeline/p4/chk.py` detects this.
+
+Āpatti words (පාරාජික, ථුල්ලච්චය, දුක්කට, අනාපත්ති…) are **auto-coloured** by `apTerms()`. Do not bold them for colour.
+
+### Tabs on a rule page
+1. **කථා වස්තුව**: stories (short or full switch), pada bhājanīya, vinītavatthu
+2. **කඞ්ඛාවිතරණී**: KV cards plus attached Sp cards
+3. **සප්තදසාකාරය**: the 17-row table
+
+---
+
+## 4. Content rules agreed with the user (must follow)
+
+1. **Add nothing that is not in the Pāḷi or aṭṭhakathā.** No outside opinions or modern examples.
+2. Every section shows its source with a “මූලාශ්‍රය:” line; the renderer does this.
+3. No underlines. Do not bold āpatti words (they are auto-coloured).
+4. Pāḷi is always available but **collapsible** (“පාළි පාඨය” details).
+5. Write **natural modern Sinhala** but keep Theravāda terms (ධ්‍යානය, අධිමානය, සංවාසය…).
+6. Lists or tables have **at most 3 columns**.
+7. Use honorifics everywhere: භාග්‍යවතුන් වහන්සේ, බුදුරජාණන් වහන්සේ, භික්ෂූන් වහන්සේලා, තෙරුන් වහන්සේ, ආනන්ද තෙරුන් වහන්සේ, “… සේක”. Wrongdoing monks in the story may be “භික්ෂූහු”.
+8. **Pāḷi terms inside a translation are bold**, in parentheses after the Sinhala: e.g. `නොදැන ම (**අනභිජානං**)`.
+9. Spell **බ්‍යඤ්ජන**, not ව්‍යඤ්ජන. One old “ව්‍යඤ්ජනය (අකුරු)” in `parajika1.js` is still unconfirmed with the user.
+10. Give the Pāḷi name in parentheses for list items.
+11. **No Pāḷi subtitles under headings.** This was tried and removed at the user’s request.
+12. **Vinītavatthu** go in short ruling tables (`| අවස්ථාව | තීන්දුව |`, or 3 columns), with an optional `!!` callout for the principle. **Every group gets a short Sp note.** The note must **not repeat** what the Pāḷi or the table already makes clear; add only what Sp adds.
+13. Rulings must be **precise and complete**, including permissions and their conditions.
+14. **Samantapāsādikā everywhere it adds something**, kept concise; do not repeat things already explained in an earlier rule.
+15. **Story tab:** give both a **short version** that focuses on the incident causing the āpatti, as a numbered md list in `story-short.js`, and the full version. The short/full switch is a single segmented pill at the right of the කථා වස්තුව heading. Short is the default; the choice is stored as `storyMode`. Sp cards show only in full mode.
+16. The full translation must convey the full meaning; nothing may be dropped. The user caught an omission once.
+
+### Communication with the user
+- The user writes Sinhala or Singlish and reads Sinhala replies.
+- The user comments on the artifact. Answer in the comment thread **and** in the chat thread.
+- Say “updated the artifact”; never say “published”.
+
+---
+
+## 5. Build, test, deploy
+
+```bash
+# 1. edit site files (working copy was /home/user/app = same layout as repo site/)
+python3 tools/build.py .           # bumps version.json (hashes) + offline zip
+# 2. local test
+python3 -m http.server 8765        # then run Playwright checks (pipeline/test-p4.js):
+#    no page errors; counts of stories/pada/vinita/sp/kv/s17; scrollWidth at 360px (baseline 370 is normal)
+# 3. copy changed files to repo site/ and /mnt/project-files/patimokkha-app/web/
+git -c user.name="santakovida-21" -c user.email="santakovida-21@users.noreply.github.com" commit -m "…
+
+Co-Authored-By: …"  &&  git push origin main          # Pages deploys automatically
+# 4. artifact: publish_files (mode patch) with base_version = last version,
+#    listing changed files + version.json + sw.js
+```
+`site/version.json` is git-ignored because CI builds it.
+
+---
+
+## 6. Content pipeline (Python, in `pipeline/pN/`)
+
+- `h.py`: loads the cleaned mūla (`mula.clean.txt`, paragraphs split on blank lines) and the Sp text (`sp.txt`, split on `\n\n`), and provides these helpers:
+  - `M(prefix)`: the mūla paragraph that starts with the prefix
+  - `MC(sub)`: the paragraph that contains `sub`
+  - `clean()`
+  - `S(i, …)`: cleaned Sp paragraphs
+- `p1.py` stories, `p2.py` pada (+padaSp), `p3.py` vinita, `p4.py` kvGroups / kvSp / s17.
+- `build.py` assembles `data/parajikaN.js` and flattens the pada lists.
+- The KV Pāḷi file is generated straight from the KV source lines, with markers removed.
+- The `/tmp/work/pN/mula.clean.txt` and `sp.txt` extracts are not kept. Regenerate them from the uploads by line range: cut the rule’s section, then strip markers and tags.
+
+The Sinhala text itself is written by hand (by Claude) for each rule, following §4. The scripts only take care of the Pāḷi and the assembly.
+
+---
+
+## 7. Notes for an English translation (user’s next plan)
+
+- The UI already has an `EN` label map with `tr()` / `T(si, en)` and the `pm-lang` setting, but **only UI labels** are translated; all content strings are Sinhala.
+- A clean approach is to add parallel English data, either as `s_en` fields or as `data/en/parajikaN.js` overriding `s`, `h`, `t`, `b`. Render it when `lang === 'en'` and keep the same Pāḷi.
+- Keep the same rules where they apply: no additions beyond the sources, Pāḷi terms in bold parentheses, honorific register (“the Blessed One”, “Venerable …”), at most 3 table columns, and Sp notes that do not repeat.
+- Wait for the user’s prompt for the exact requirements.
