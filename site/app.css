@@ -493,3 +493,10 @@ html[lang="en"] h3.sec,html[lang="en"] h4.sub{line-height:1.3;letter-spacing:-.0
 html[lang="en"] h4.sub{font-size:20px;font-weight:650}
 html[lang="en"] .tabs.bn .tabbtn{font-size:14px;letter-spacing:0}
 @media(max-width:600px){html[lang="en"] .spx{font-size:var(--fs);line-height:1.68;padding-left:13px}}
+html[lang="en"] .card .bd,html[lang="en"] .rule .s{font-size:calc(var(--fs) + 1px);line-height:1.72}
+html[lang="en"] .card .bd p,html[lang="en"] .rule .s p{margin:0 0 1em;max-width:68ch}
+html[lang="en"] .card .bd ul,html[lang="en"] .card .bd ol{margin:.35em 0 1.1em;padding-left:1.5em}
+html[lang="en"] .card .bd li{margin:.45em 0}
+html[lang="en"] .card .bd strong,html[lang="en"] .rule .s strong{font-weight:650}
+html[lang="en"] .card .hd h6{line-height:1.35}
+@media(max-width:600px){html[lang="en"] .card .bd,html[lang="en"] .rule .s{font-size:var(--fs);line-height:1.68}}

@@ -25,7 +25,7 @@ const TOC = n => [
 ];
 const PAGE_DATA = { 'parajika-1': () => [window.P1, window.KV_P1], 'parajika-2': () => [window.P2, window.KV_P2], 'parajika-3': () => [window.P3, window.KV_P3], 'parajika-4': () => [window.P4, window.KV_P4] };
 const tocFor = id => PAGE_DATA[id] ? TOC(id.slice(-1)) : id === 'bahira-nidana' && window.BN ? window.BN.tabs.map((t, i) => [`bn-${t.k}`, `${i + 1}. ${(lang === 'en' && window.BN_EN ? window.BN_EN.tabs[i] : t).t}`])
-  : id === 'nidana-uddesa' && window.NID ? [['nid-text', '1. නිදාන පාඨය'], ...window.NID.kvGroups.map((g, i) => [`nid-kv-${i + 1}`, `2.${i + 1} ${g.h}`])] : null;
+  : id === 'nidana-uddesa' && window.NID ? [['nid-text', '1. නිදාන පාඨය'], ...window.NID.kvGroups.map((g, i) => [`nid-kv-${i + 1}`, `2.${i + 1} ${(lang === 'en' && window.NID_EN ? window.NID_EN.kvGroups[i] : g).h}`])] : null;
 
 // ───────── සලකුණු → HTML ─────────
 let tr = s => s, trPage = h => h;
@@ -187,17 +187,21 @@ function pageBN(B) {
 
 // ───────── නිදාන උද්දේසය ─────────
 function pageNid(N, KV) {
+  // English: text from window.NID_EN (same indexes as NID); Pāḷi stays as it is.
+  const E = lang === 'en' && window.NID_EN;
   const rng = a => a.length > 1 ? `§ ${a[0] + 1}–${a[a.length - 1] + 1}` : `§ ${a[0] + 1}`;
-  let h = `<p class="eyebrow">භික්ඛු පාතිමොක්ඛය</p><h2 class="title">නිදාන උද්දේසය</h2>
+  let h = `<p class="eyebrow">${E ? 'Bhikkhu Pātimokkha' : 'භික්ඛු පාතිමොක්ඛය'}</p><h2 class="title">${E ? esc(E.title) : 'නිදාන උද්දේසය'}</h2>
   <div class="tabs" role="tablist"><button role="tab" class="tabbtn" data-t="text" aria-selected="true">${tr('නිදාන පාඨය')}</button><button role="tab" class="tabbtn" data-t="kv" aria-selected="false">${tr('කඞ්ඛාවිතරණී')}</button></div>
-  <section class="tab" data-tab="text"><h3 class="sec" id="nid-text"><span class="n">1</span>නිදාන පාඨය</h3><p class="secsrc">මූලාශ්‍රය: <span style="color:var(--canon);font-weight:700">භික්ඛු පාතිමොක්ඛ පාළිය · නිදානුද්දෙසො</span></p>
-  ${N.text.map(t => `<div class="rule"><div class="lab">${esc(t.lab)}</div><div class="p">${paliInline(t.p).replace(/\n/g, '<br>')}</div><div class="s">${blocks(t.s)}</div></div>`).join('')}</section>
-  <section class="tab" data-tab="kv" hidden><h3 class="sec" id="nid-kv"><span class="n">2</span>කඞ්ඛාවිතරණී වර්ණනාව</h3><p class="secsrc">මූලාශ්‍රය: <span style="color:var(--kv);font-weight:700">කඞ්ඛාවිතරණී අට්ඨකථා · නිදානවණ්ණනා</span></p>`;
+  <section class="tab" data-tab="text"><h3 class="sec" id="nid-text"><span class="n">1</span>${E ? 'The Nidāna text' : 'නිදාන පාඨය'}</h3><p class="secsrc">${E ? 'Source' : 'මූලාශ්‍රය'}: <span style="color:var(--canon);font-weight:700">${E ? 'Bhikkhu Pātimokkha Pāḷi · Nidānuddeso' : 'භික්ඛු පාතිමොක්ඛ පාළිය · නිදානුද්දෙසො'}</span></p>
+  ${N.text.map((t, i) => { const y = E && E.text[i] || t; return `<div class="rule"><div class="lab">${esc(y.lab)}</div><div class="p">${paliInline(t.p).replace(/\n/g, '<br>')}</div><div class="s">${blocks(y.s)}</div></div>`; }).join('')}</section>
+  <section class="tab" data-tab="kv" hidden><h3 class="sec" id="nid-kv"><span class="n">2</span>${E ? 'Kaṅkhāvitaraṇī commentary' : 'කඞ්ඛාවිතරණී වර්ණනාව'}</h3><p class="secsrc">${E ? 'Source' : 'මූලාශ්‍රය'}: <span style="color:var(--kv);font-weight:700">${E ? 'Kaṅkhāvitaraṇī Commentary · Nidānavaṇṇanā' : 'කඞ්ඛාවිතරණී අට්ඨකථා · නිදානවණ්ණනා'}</span></p>`;
   N.kvGroups.forEach((g, gi) => {
-    h += `<h4 class="sub" id="nid-kv-${gi + 1}">2.${gi + 1} ${esc(g.h)}</h4>`;
-    g.items.forEach(it => {
+    const eg = E && E.kvGroups[gi];
+    h += `<h4 class="sub" id="nid-kv-${gi + 1}">2.${gi + 1} ${esc((eg || g).h)}</h4>`;
+    g.items.forEach((it, ii) => {
+      const y = eg && eg.items[ii] || it;
       const src = it.i.map(i => KV[i]), verse = it.i.length === 1 && src[0].v;
-      h += `<article class="card kv" id="kv-${it.i[0] + 1}"><div class="hd"><span class="num">${rng(it.i)}</span><h6>${inline(it.t)}</h6></div><div class="bd${verse ? ' verse' : ''}">${blocks(it.s)}</div><details class="pali"><summary>කඞ්ඛාවිතරණී පාළි පාඨය<small>${rng(it.i)}</small></summary><div class="palibox${verse ? ' verse' : ''}">${src.map(x => `<p class="${x.v && !verse ? 'pv' : ''}">${paliInline(x.t).replace(/\n/g, '<br>')}</p>`).join('')}</div></details></article>`;
+      h += `<article class="card kv" id="kv-${it.i[0] + 1}"><div class="hd"><span class="num">${rng(it.i)}</span><h6>${inline(y.t)}</h6></div><div class="bd${verse ? ' verse' : ''}">${blocks(y.s)}</div><details class="pali"><summary>${E ? 'Kaṅkhāvitaraṇī Pāḷi text' : 'කඞ්ඛාවිතරණී පාළි පාඨය'}<small>${rng(it.i)}</small></summary><div class="palibox${verse ? ' verse' : ''}">${src.map(x => `<p class="${x.v && !verse ? 'pv' : ''}">${paliInline(x.t).replace(/\n/g, '<br>')}</p>`).join('')}</div></details></article>`;
     });
   });
   return h + '</section>';
