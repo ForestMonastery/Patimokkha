@@ -24,7 +24,7 @@ const TOC = n => [
   [`p${n}-s17`, 'සප්තදසාකාරය'],
 ];
 const PAGE_DATA = { 'parajika-1': () => [window.P1, window.KV_P1], 'parajika-2': () => [window.P2, window.KV_P2], 'parajika-3': () => [window.P3, window.KV_P3], 'parajika-4': () => [window.P4, window.KV_P4] };
-const tocFor = id => PAGE_DATA[id] ? TOC(id.slice(-1)) : id === 'bahira-nidana' && window.BN ? window.BN.tabs.map((t, i) => [`bn-${t.k}`, `${i + 1}. ${t.t}`])
+const tocFor = id => PAGE_DATA[id] ? TOC(id.slice(-1)) : id === 'bahira-nidana' && window.BN ? window.BN.tabs.map((t, i) => [`bn-${t.k}`, `${i + 1}. ${(lang === 'en' && window.BN_EN ? window.BN_EN.tabs[i] : t).t}`])
   : id === 'nidana-uddesa' && window.NID ? [['nid-text', '1. නිදාන පාඨය'], ...window.NID.kvGroups.map((g, i) => [`nid-kv-${i + 1}`, `2.${i + 1} ${g.h}`])] : null;
 
 // ───────── සලකුණු → HTML ─────────
@@ -170,14 +170,16 @@ function pageRule(P, KV) {
 
 // ───────── බාහිර නිදානය ─────────
 function pageBN(B) {
-  const spP = p => p ? `<details class="pali spp"><summary>සමන්තපාසාදිකා පාළි පාඨය<small>බාහිරනිදානකථා</small></summary><div class="palibox">${paliInline(p)}</div></details>` : '';
-  let h = `<p class="eyebrow">හැඳින්වීම</p><h2 class="title">බාහිර නිදානය</h2>
-  <p class="secsrc">මූලාශ්‍රය: <span style="color:var(--sp);font-weight:700">සමන්තපාසාදිකා අට්ඨකථා · බාහිරනිදානකථා</span></p>
-  <div class="spx">${blocks(B.intro.b)}</div>${spP(B.intro.p)}`;
-  h += `<div class="tabs bn" role="tablist">${B.tabs.map((t, i) => `<button role="tab" class="tabbtn" data-t="${t.k}" title="${esc(t.t)}" aria-selected="${i === 0}"><span class="tn">${i + 1}</span><span class="tl">${esc(t.st || t.t)}</span><span class="ts">${esc(t.ss || t.st || t.t)}</span></button>`).join('')}</div>`;
+  // English pilot: text from window.BN_EN (same indexes as BN); Pāḷi boxes stay as they are.
+  const E = lang === 'en' && window.BN_EN, eT = (ti, si) => E && E.tabs[ti] && (si == null ? E.tabs[ti] : E.tabs[ti].secs[si]);
+  const spP = p => p ? `<details class="pali spp"><summary>${E ? 'Samantapāsādikā Pāḷi text' : 'සමන්තපාසාදිකා පාළි පාඨය'}<small>බාහිරනිදානකථා</small></summary><div class="palibox">${paliInline(p)}</div></details>` : '';
+  let h = `<p class="eyebrow">${E ? 'Introduction' : 'හැඳින්වීම'}</p><h2 class="title">${E ? esc(E.title) : 'බාහිර නිදානය'}</h2>
+  <p class="secsrc">${E ? 'Source' : 'මූලාශ්‍රය'}: <span style="color:var(--sp);font-weight:700">${E ? 'Samantapāsādikā Commentary · Bāhiranidānakathā' : 'සමන්තපාසාදිකා අට්ඨකථා · බාහිරනිදානකථා'}</span></p>
+  <div class="spx">${blocks(E ? E.intro.b : B.intro.b)}</div>${spP(B.intro.p)}`;
+  h += `<div class="tabs bn" role="tablist">${B.tabs.map((t0, i) => { const t = eT(i) || t0; return `<button role="tab" class="tabbtn" data-t="${t0.k}" title="${esc(t.t)}" aria-selected="${i === 0}"><span class="tn">${i + 1}</span><span class="tl">${esc(t.st || t.t)}</span><span class="ts">${esc(t.ss || t.st || t.t)}</span></button>`; }).join('')}</div>`;
   B.tabs.forEach((t, ti) => {
-    h += `<section class="tab" data-tab="${t.k}"${ti ? ' hidden' : ''}><h3 class="sec" id="bn-${t.k}"><span class="n">${ti + 1}</span>${esc(t.t)}</h3>`;
-    t.secs.forEach((x, si) => { h += `<h4 class="sub" id="bn-${t.k}-${si + 1}">${ti + 1}.${si + 1} ${esc(x.h)}</h4><div class="spx">${blocks(x.b)}</div>${spP(x.p)}`; });
+    h += `<section class="tab" data-tab="${t.k}"${ti ? ' hidden' : ''}><h3 class="sec" id="bn-${t.k}"><span class="n">${ti + 1}</span>${esc((eT(ti) || t).t)}</h3>`;
+    t.secs.forEach((x, si) => { const y = eT(ti, si) || x; h += `<h4 class="sub" id="bn-${t.k}-${si + 1}">${ti + 1}.${si + 1} ${esc(y.h)}</h4><div class="spx">${blocks(y.b)}</div>${spP(x.p)}`; });
     h += '</section>';
   });
   return h;

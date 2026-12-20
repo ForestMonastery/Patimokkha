@@ -473,3 +473,6 @@ h3.sec .tt{white-space:nowrap}
 @media(max-width:520px){.stmode{font-size:12.5px}.stmode .o{padding:7px 10px}}
 @media(prefers-reduced-motion:reduce){.stmode::before,.stmode .o{transition:none}}
 .st-full{display:none}body.story-full .st-full{display:block}body.story-full .st-short{display:none}
+/* English mode: Latin system fonts render IAST diacritics (ā ṭ ñ) correctly; the bundled Sinhala font subset misplaces them */
+html[lang="en"] body,html[lang="en"] .stack td::before{font-family:system-ui,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,"Noto Sans Sinhala",sans-serif}
+html[lang="en"] .spx{line-height:1.7}
