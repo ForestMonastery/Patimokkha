@@ -181,6 +181,15 @@ main{padding:28px clamp(16px,4vw,48px) 80px;max-width:860px}
   body.navopen nav.side{transform:none}
   body.navopen .scrim{display:block}
 }
+/* desktop: පටුන හකුළීම */
+@media(min-width:961px){
+  nav.side{transition:opacity .15s}
+  body.navhide .wrap{grid-template-columns:minmax(0,1fr)}
+  body.navhide nav.side{display:none}
+  body.navhide main{margin:0 auto}
+  body.navhide #menuBtn{background:rgb(255 255 255/.05)}
+}
+@media(min-width:1400px){.wrap{max-width:1320px}main{max-width:900px}}
 .scrim{display:none;position:fixed;inset:var(--toph,64px) 0 0;background:rgb(0 0 0/.35);z-index:25}
 
 /* ── මාතෘකා ධුරාවලිය ── */
@@ -398,7 +407,7 @@ nav.side .ntog{flex:none;display:grid;place-items:center;width:32px;height:32px;
 nav.side .ntog:hover{background:var(--bg2);color:var(--ink)}
 nav.side .ntog svg{transition:transform .15s}
 nav.side .nx.open>.nrow .ntog svg{transform:rotate(90deg)}
-@media(max-width:960px){.brand .mark{display:none}}
+
 
 /* ── මුල් පිටුව ── */
 nav.side a.nhome{font-weight:600;margin-bottom:4px}

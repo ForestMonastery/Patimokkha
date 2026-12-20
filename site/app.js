@@ -398,7 +398,16 @@ setBtn.addEventListener('click', e => { e.stopPropagation(); openSet(setPanel.hi
 document.addEventListener('click', e => { if (!setPanel.hidden && !setPanel.contains(e.target)) openSet(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { openSet(false); closeSearch(); $('installModal').hidden = true; } });
 
-$('menuBtn').addEventListener('click', () => document.body.classList.toggle('navopen'));
+// පටුන: desktop හි හකුළයි / දිග හරියි (මතක තබා ගනී), කුඩා තිරවල ලිස්සා එයි
+const isDesk = () => matchMedia('(min-width:961px)').matches;
+const syncNavBtn = () => $('menuBtn').setAttribute('aria-expanded', isDesk() ? !document.body.classList.contains('navhide') : document.body.classList.contains('navopen'));
+if (store.get('pm-nav') === 'hide') document.body.classList.add('navhide');
+$('menuBtn').addEventListener('click', () => {
+  if (isDesk()) store.set('pm-nav', document.body.classList.toggle('navhide') ? 'hide' : 'show');
+  else document.body.classList.toggle('navopen');
+  syncNavBtn();
+});
+syncNavBtn(); matchMedia('(min-width:961px)').addEventListener('change', syncNavBtn);
 $('scrim').addEventListener('click', () => document.body.classList.remove('navopen'));
 
 // ───────── ටෝස්ට් ─────────
@@ -450,6 +459,8 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     const ask = () => sw()?.postMessage({ type: 'check' });
     navigator.serviceWorker.addEventListener('message', ({ data }) => {
       if (data.type === 'status') updStatus((lang === 'en' ? 'Offline ready · version ' : 'Offline භාවිතයට සූදානම් · අනුවාදය ') + data.v + (data.t ? ` · ${fmtDate(data.t)}` : ''));
+      // පිටුව විවෘත කළ විගසම යාවත්කාලීනයක් ලැබුණොත් ස්වයංක්‍රීයව නැවුම් කරයි; පසුව නම් බොත්තමක් පෙන්වයි
+      if (data.type === 'updated' && performance.now() < 10000 && !sessionStorage.getItem('pm-reloaded')) { sessionStorage.setItem('pm-reloaded', '1'); location.reload(); return; }
       if (data.type === 'updated') toast(lang === 'en' ? `Update downloaded (${data.files.length} part${data.files.length > 1 ? 's' : ''}).` : `නව යාවත්කාලීනයක් ලැබුණා (කොටස් ${data.files.length}).`, lang === 'en' ? 'Reload' : 'නැවුම් කරන්න', () => location.reload());
       if (data.type === 'uptodate' && data.manual) toast(lang === 'en' ? 'Already up to date.' : 'යෙදුම යාවත්කාලීනයි.');
       if (data.type === 'offline' && data.manual) toast(lang === 'en' ? 'Offline: could not check for updates.' : 'අන්තර්ජාලය නැත. යාවත්කාලීන පරීක්ෂා කළ නොහැක.');
