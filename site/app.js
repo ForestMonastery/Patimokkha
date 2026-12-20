@@ -52,12 +52,27 @@ const isPali = seg => { const ws = seg.replace(/<[^>]+>|&#39;|&quot;/g, ' ').spl
 const markPali = h => h.split(/(\*\*.+?\*\*|\{\{.+?\}\}|\[\[.+?\]\])/).map(t => /^(\*\*|\{\{|\[\[)/.test(t) ? t : t
   .replace(/\(([^()*\n]+?)\)/g, (m, x) => isPali(x) ? `(**${x}**)` : m)
   .replace(/([“‘])([^“”‘’*\n]+?)([”’])/g, (m, a, x, b) => isPali(x) ? `${a}**${x}**${b}` : m)).join('');
+// English mode: Roman Pāḷi words (built from the same Pāḷi data) so bold Pāḷi terms get the Pāḷi colour
+// English mode: decide whether a bold segment is Pāḷi, so it gets the same Pāḷi colour as in Sinhala mode.
+// A word counts as Pāḷi if it is in the (romanised) Pāḷi data, has IAST marks, or never appears as an ordinary English word.
+let RPW = null, ENW = null;
+const DIAC = /[āīūṃṅñṭḍṇḷ]/i;
+const enWords = t => t.toLowerCase().split(/[^a-zāīūṃṅñṭḍṇḷ’']+/).filter(Boolean).map(w => w.replace(/[’']s?$/, ''));
+const isPaliEn = seg => {
+  if (!RPW) {
+    RPW = new Set(); paliWords().W.forEach(w => RPW.add(roman(w).toLowerCase()));
+    ENW = new Set(); Object.keys(window).filter(k => /_EN$/.test(k)).forEach(k => enWords(JSON.stringify(window[k]).replace(/\*\*.+?\*\*/g, ' ')).forEach(w => !DIAC.test(w) && !RPW.has(w) && ENW.add(w)));
+  }
+  const ws = enWords(seg.replace(/<[^>]+>|&#39;|&quot;/g, ' '));
+  return ws.length > 0 && ws.every(w => RPW.has(w) || DIAC.test(w) || !ENW.has(w));
+};
 const inline = s => markPali(esc(s))
   .replace(/\{\{([res])\|(.+?)\}\}/g, (m, k, x) => `<mark class="${k}">${x}</mark>`)
   .replace(/\{\{(par|thu|duk|ana)\|(.+?)\}\}/g, (m, k, x) => `<mark class="k-${k}">${x}</mark>`)
   .replace(/\{\{c\|(.+?)\}\}/g, '<mark class="cl" title="මූල පාළියේ නැති, පැහැදිලි කිරීමට එක් කළ සටහන">$1</mark>')
   .replace(/\[\[(.+?)\]\]/g, '<span class="pl">$1</span>')
-  .replace(/\*\*(.+?)\*\*/g, (m, x) => isPali(x) ? `<strong class="pk">${x}</strong>` : `<strong>${x}</strong>`)
+  .replace(/\(\*\*([^*]+?)\*\*\)/g, (m, x) => lang === 'en' && /[a-zāīūṃṅñṭḍṇḷ]/i.test(x) ? `(<strong class="pk">${x}</strong>)` : m)
+  .replace(/\*\*(.+?)\*\*/g, (m, x) => (lang === 'en' ? isPaliEn(x) : isPali(x)) ? `<strong class="pk">${x}</strong>` : `<strong>${lang === 'en' ? x.replace(/\(([^()<>]+)\)/g, (q, y) => isPaliEn(y) ? `(<span class="pk">${y}</span>)` : q) : x}</strong>`)
   .replace(/\*([^*\n]+?)\*/g, '<em>$1</em>');
 // Sinhala-script Pāḷi → Roman (IAST). Used for Pāḷi in English mode only.
 const SI_C = { 'ක': 'k', 'ඛ': 'kh', 'ග': 'g', 'ඝ': 'gh', 'ඞ': 'ṅ', 'ච': 'c', 'ඡ': 'ch', 'ජ': 'j', 'ඣ': 'jh', 'ඤ': 'ñ', 'ඥ': 'jñ', 'ට': 'ṭ', 'ඨ': 'ṭh', 'ඩ': 'ḍ', 'ඪ': 'ḍh', 'ණ': 'ṇ', 'ත': 't', 'ථ': 'th', 'ද': 'd', 'ධ': 'dh', 'න': 'n', 'ප': 'p', 'ඵ': 'ph', 'බ': 'b', 'භ': 'bh', 'ම': 'm', 'ය': 'y', 'ර': 'r', 'ල': 'l', 'ළ': 'ḷ', 'ව': 'v', 'ස': 's', 'හ': 'h', 'ශ': 'ś', 'ෂ': 'ṣ', 'ෆ': 'f', 'ඟ': 'ṅg', 'ඬ': 'ṇḍ', 'ඳ': 'nd', 'ඹ': 'mb' };
@@ -80,7 +95,11 @@ const pTxt = s => lang === 'en' ? roman(s) : s;
 const paliInline = s => esc(pTxt(s)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 
 const AP_RE = /(පාරාජික[^\s<,.;:)“”]*|ථුල්ලච්චය[^\s<,.;:)“”]*|දුක්කට[^\s<,.;:)“”]*|අනාපත්ති[^\s<,.;:)“”]*)/g;
-const apTerms = h => h.split(/(<[^>]+>)/).map(t => t.startsWith('<') ? t : t.replace(AP_RE, w => `<span class="ap ap-${w.startsWith('පාරාජික') ? 'par' : w.startsWith('ථුල්ල') ? 'thu' : w.startsWith('දුක්') ? 'duk' : 'ana'}">${w}</span>`)).join('');
+const apTermsSi = h => h.split(/(<[^>]+>)/).map(t => t.startsWith('<') ? t : t.replace(AP_RE, w => `<span class="ap ap-${w.startsWith('පාරාජික') ? 'par' : w.startsWith('ථුල්ල') ? 'thu' : w.startsWith('දුක්') ? 'duk' : 'ana'}">${w}</span>`)).join('');
+const apTerms = h => lang === 'en' ? apTermsEn(h) : apTermsSi(h);
+// English mode: the same offence colours for the Roman words (pārājika, thullaccaya, dukkaṭa, anāpatti)
+const AP_RE_EN = /\b(pārājik[a-zāīūṃ]*|Pārājik[a-zāīūṃ]*|thullaccay[a-zāīūṃ]*|dukkaṭ[a-zāīūṃ]*|anāpatt[a-zāīūṃ]*)/g;
+const apTermsEn = h => h.split(/(<[^>]+>)/).map(t => t.startsWith('<') ? t : t.replace(AP_RE_EN, w => { const l = w.toLowerCase(); return `<span class="ap ap-${l.startsWith('pār') ? 'par' : l.startsWith('thu') ? 'thu' : l.startsWith('duk') ? 'duk' : 'ana'}">${w}</span>`; })).join('');
 function blocks(src) {
   const lines = src.split('\n');
   let out = '', stack = [];
