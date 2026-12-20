@@ -9,7 +9,7 @@ const NAV = [
     { id: 'parajika-uddesa', t: 'පාරාජික උද්දේසය', kids: [
       { id: 'parajika-1', t: '1. මෙථුනධම්ම සික්ඛාපදය', pl: 'යො පන භික්ඛු … මෙථුනං ධම්මං පටිසෙවෙය්‍ය …' },
       { id: 'parajika-2', t: '2. අදින්නාදාන සික්ඛාපදය', pl: 'යො පන භික්ඛු ගාමා වා අරඤ්ඤා වා අදින්නං ථෙය්‍යසඞ්ඛාතං ආදියෙය්‍ය …' },
-      { id: 'parajika-3', t: '3. මනුස්සවිග්ගහ සික්ඛාපදය', soon: true },
+      { id: 'parajika-3', t: '3. මනුස්සවිග්ගහ සික්ඛාපදය', pl: 'යො පන භික්ඛු සඤ්චිච්ච මනුස්සවිග්ගහං ජීවිතා වොරොපෙය්‍ය …' },
       { id: 'parajika-4', t: '4. උත්තරිමනුස්සධම්ම සික්ඛාපදය', soon: true },
     ]},
     { id: 'sanghadisesa-uddesa', t: 'සංඝාදිසේස උද්දේසය', soon: true },
@@ -23,7 +23,7 @@ const TOC = n => [
   [`p${n}-kv`, 'කඞ්ඛාවිතරණී වර්ණනාව'],
   [`p${n}-s17`, 'සප්තදසාකාරය'],
 ];
-const PAGE_DATA = { 'parajika-1': () => [window.P1, window.KV_P1], 'parajika-2': () => [window.P2, window.KV_P2] };
+const PAGE_DATA = { 'parajika-1': () => [window.P1, window.KV_P1], 'parajika-2': () => [window.P2, window.KV_P2], 'parajika-3': () => [window.P3, window.KV_P3] };
 const tocFor = id => PAGE_DATA[id] ? TOC(id.slice(-1)) : id === 'bahira-nidana' && window.BN ? window.BN.tabs.map((t, i) => [`bn-${t.k}`, `${i + 1}. ${t.t}`])
   : id === 'nidana-uddesa' && window.NID ? [['nid-text', '1. නිදාන පාඨය'], ...window.NID.kvGroups.map((g, i) => [`nid-kv-${i + 1}`, `2.${i + 1} ${g.h}`])] : null;
 
@@ -200,7 +200,7 @@ function pageNid(N, KV) {
 
 // ───────── මුල් පිටුව ─────────
 const UDDESA = [
-  ['පාරාජික', 4, 'parajika-uddesa', 2], ['සංඝාදිසේස', 13, 'sanghadisesa-uddesa', 0], ['අනියත', 2], ['නිස්සග්ගිය පාචිත්තිය', 30],
+  ['පාරාජික', 4, 'parajika-uddesa', 3], ['සංඝාදිසේස', 13, 'sanghadisesa-uddesa', 0], ['අනියත', 2], ['නිස්සග්ගිය පාචිත්තිය', 30],
   ['පාචිත්තිය', 92], ['පාටිදේසනීය', 4], ['සේඛිය', 75], ['අධිකරණසමථ', 7],
 ];
 function pageHome() {
@@ -262,8 +262,9 @@ const PAGES = {
     <div class="list4">${NAV[1].items[1].kids.map((k, i) => `<a href="#${k.id}" class="${k.soon ? 'off' : ''}"><span class="n">${i + 1}</span><span><b>${esc(k.t.replace(/^\d+\.\s*/, ''))}</b>${k.soon ? '<br><small style="color:var(--ink2)">ළඟදී</small>' : `<br><span class="pl">${esc(k.pl)}</span>`}</span></a>`).join('')}</div>`,
   'parajika-1': () => pageRule(window.P1, window.KV_P1),
   'parajika-2': () => pageRule(window.P2, window.KV_P2),
+  'parajika-3': () => pageRule(window.P3, window.KV_P3),
 };
-for (const n of [3, 4]) PAGES['parajika-' + n] = () => ph('පාරාජික උද්දේසය', `${['', '', 'දෙවන', 'තෙවන', 'සිව්වන'][n]} පාරාජිකය`, 'ශික්ෂාපදය', '<b>පළමු පාරාජිකයේ ආකෘතිය අනුමත වූ පසු එකතු වේ.</b>');
+for (const n of [4]) PAGES['parajika-' + n] = () => ph('පාරාජික උද්දේසය', `${['', '', 'දෙවන', 'තෙවන', 'සිව්වන'][n]} පාරාජිකය`, 'ශික්ෂාපදය', '<b>පළමු පාරාජිකයේ ආකෘතිය අනුමත වූ පසු එකතු වේ.</b>');
 
 // ───────── පටුන ─────────
 const side = document.getElementById('side'), main = document.getElementById('main');

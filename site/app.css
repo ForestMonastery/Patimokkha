@@ -334,6 +334,7 @@ details.pali.mini{background:none;border-top:1px dashed var(--line);margin-top:4
 details.pali.mini>summary{padding:6px 0;min-height:36px;font-size:13.5px}
 details.pali.mini .palibox{padding:2px 0 8px}
 @media(max-width:600px){.s17 td.ak{white-space:normal}}
+.s17 td:last-child,.kvt td{overflow-wrap:anywhere}
 /* ඉස්මතු කිරීම් — සැහැල්ලු, ලිපියක් කියවන ස්වභාවයට */
 mark{padding:0 2px;border-radius:3px;box-shadow:none!important}
 mark.r{background:color-mix(in srgb,var(--kv) 10%,transparent)}
