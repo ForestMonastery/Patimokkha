@@ -186,3 +186,11 @@ The Sinhala text itself is written by hand (by Claude) for each rule, following 
 
 - **All four Pārājikas** in English: `data/parajika1-en.js` … `data/parajika4-en.js` (window.P1_EN … P4_EN) hold only the translated text fields (title, name, stories, pada `s` and padaSp `t/s` (plus pada `w` where the original word label is partly Sinhala), vinita, kvGroups incl. tables, kvSp `t/s`, s17 `t/s`, and `short` = the short stories). `pageRule()` overlays it on P1 with `enOver()` when `lang === 'en'` and a `window.P<n>_EN` exists; rules without one stay Sinhala. Source scripts: `pipeline/en/p1/`, `pipeline/en/p2/`, `pipeline/en/p3/` and `pipeline/en/p4/` (`mkp1.py` … `mkp4.py` build the JS). In EN mode `.pada td` may wrap anywhere so long romanised Pāḷi words don't widen the page on phones; `h2.title` may break long words for the same reason. `cmp.js` there checks that every English field has the same markdown block shape (tables, lists, callouts, marks) as the Sinhala.
 - In English, bold text counts as Pāḷi (coloured) only if every word is Pāḷi-like; an English word that only ever appears in bold gets coloured by mistake. Check `main .pk` elements without diacritics after adding a file.
+
+## Chinese (中文) mode notes (added 2026-12-20)
+- Third language `zh` (stored as `pm-lang = 'zh'`, `<html lang="zh-Hans">`). Header button cycles සිං → EN → 中.
+- Chinese content so far: **Bāhira Nidāna only**, `data/bahira-nidana-zh.js` (window.BN_ZH, same indexes and markdown shape as BN_EN; NS supplied the translation). Nidāna Uddesa and the Pārājikas are not yet in Chinese; in zh mode they show the English data with a note (`zhNote()`).
+- zh shares everything that English mode does for Pāḷi (`lang !== 'si'`): Roman (IAST) Pāḷi, `isPaliEn` colouring (bold segments containing Chinese characters are never Pāḷi), Roman offence colours.
+- UI labels: `ZH` map (same keys as `EN`, falls back to `EN`); home page: `ZH_EN` map keyed by the English text.
+- CSS: English-mode rules use `html:not([lang="si"])` so they also apply to zh; zh-only rules at the end of app.css. Chinese glyphs use system fonts (PingFang SC, Microsoft YaHei, Noto Sans CJK SC …); nothing extra is bundled.
+- To add Chinese for another page: add `data/<page>-zh.js` (e.g. window.NID_ZH / window.P1_ZH) and pick it in `pageNid` / `pageRule` the way `pageBN` picks BN_ZH.
