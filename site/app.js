@@ -124,7 +124,7 @@ function pageRule(P, KV) {
   h += `<div class="tabs" role="tablist">${TABS.map(([k, t], i) => `<button role="tab" class="tabbtn" data-t="${k}" aria-selected="${i === 0}">${tr(t)}</button>`).join('')}</div><section class="tab" data-tab="story">`;
   // 1. කථා වස්තුව
   const SS = (window.STORY_SHORT || {})[P.id];
-  h += `<h3 class="sec" id="${x}-story"><span class="n">1</span>කථා වස්තුව${SS ? '<button type="button" class="stmode" role="switch" aria-checked="true" title="කෙටි / සම්පූර්ණ"><span class="lb">කෙටි</span><span class="sw"></span></button>' : ''}</h3><p class="secsrc">මූලාශ්‍රය: <span style="color:var(--canon);font-weight:700">පාරාජිකපාළි</span></p>`;
+  h += `<h3 class="sec" id="${x}-story"><span class="n">1</span><span class="tt">කථා වස්තුව</span>${SS ? '<button type="button" class="stmode" role="switch" aria-checked="true" aria-label="කෙටි කතා"><span class="o">කෙටි</span><span class="o">සම්පූර්ණ</span></button>' : ''}</h3><p class="secsrc">මූලාශ්‍රය: <span style="color:var(--canon);font-weight:700">පාරාජිකපාළි</span></p>`;
   P.stories.forEach((st, si) => {
     h += `<h4 class="sub" id="${x}-st-${st.id}">1.${si + 1} ${st.title} <span style="font-weight:400;color:var(--ink2);font-size:15px">— ${st.tag}</span></h4>`;
     if (SS && SS[si]) h += `<div class="canon st-short">${blocks(SS[si])}</div>`;
