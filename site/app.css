@@ -342,6 +342,7 @@ mark.e{background:color-mix(in srgb,var(--ana) 10%,transparent)}
 mark.s{background:color-mix(in srgb,var(--duk) 12%,transparent)}
 .pada td.pc{width:28%}
 html[lang="en"] .pada td{overflow-wrap:anywhere}
+html[lang="en"] h2.title{overflow-wrap:break-word}
 
 /* අනුපඤ්ඤත්තියෙන් එක් කළ කොටස් */
 mark.add{color:inherit;padding:1px 4px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
