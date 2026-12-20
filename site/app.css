@@ -341,8 +341,8 @@ mark.r{background:color-mix(in srgb,var(--kv) 10%,transparent)}
 mark.e{background:color-mix(in srgb,var(--ana) 10%,transparent)}
 mark.s{background:color-mix(in srgb,var(--duk) 12%,transparent)}
 .pada td.pc{width:28%}
-html[lang="en"] .pada td{overflow-wrap:anywhere}
-html[lang="en"] h2.title{overflow-wrap:break-word}
+html:not([lang="si"]) .pada td{overflow-wrap:anywhere}
+html:not([lang="si"]) h2.title{overflow-wrap:break-word}
 
 /* අනුපඤ්ඤත්තියෙන් එක් කළ කොටස් */
 mark.add{color:inherit;padding:1px 4px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
@@ -478,31 +478,45 @@ h3.sec .tt{white-space:nowrap}
 /* ───────── English mode typography (Sinhala mode unchanged) ───────── */
 @font-face{font-family:"PM Latin";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/noto-sans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"PM Latin";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/noto-sans-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-html[lang="en"] body,html[lang="en"] .stack td::before{font-family:"PM Latin","Segoe UI",Roboto,Arial,"Noto Sans Sinhala",sans-serif}
-html[lang="en"] body{letter-spacing:.003em;word-spacing:.02em;font-kerning:normal;text-rendering:optimizeLegibility}
-html[lang="en"] .spx{font-size:calc(var(--fs) + 1px);line-height:1.72;color:var(--ink)}
-html[lang="en"] .spx>*,html[lang="en"] .spx p{max-width:68ch}
-html[lang="en"] .spx p{margin:0 0 1em}
-html[lang="en"] .spx ul,html[lang="en"] .spx ol{margin:.35em 0 1.1em;padding-left:1.5em}
-html[lang="en"] .spx li{margin:.45em 0;padding-left:.15em}
-html[lang="en"] .spx li>ul,html[lang="en"] .spx li>ol{margin:.35em 0 .5em}
-html[lang="en"] .spx strong,html[lang="en"] .spx b{font-weight:650}
-html[lang="en"] .spx h5,html[lang="en"] .spx h4,html[lang="en"] .spx h3{line-height:1.35;margin:1.5em 0 .5em}
-html[lang="en"] .spx .callout{line-height:1.65}
-html[lang="en"] .spx table{line-height:1.5}
-html[lang="en"] h2.title{line-height:1.2;letter-spacing:-.01em}
-html[lang="en"] h3.sec,html[lang="en"] h4.sub{line-height:1.3;letter-spacing:-.005em}
-html[lang="en"] h4.sub{font-size:20px;font-weight:650}
-html[lang="en"] .tabs.bn .tabbtn{font-size:14px;letter-spacing:0}
-@media(max-width:600px){html[lang="en"] .spx{font-size:var(--fs);line-height:1.68;padding-left:13px}}
-html[lang="en"] .card .bd,html[lang="en"] .rule .s{font-size:calc(var(--fs) + 1px);line-height:1.72}
-html[lang="en"] .card .bd p,html[lang="en"] .rule .s p{margin:0 0 1em;max-width:68ch}
-html[lang="en"] .card .bd ul,html[lang="en"] .card .bd ol{margin:.35em 0 1.1em;padding-left:1.5em}
-html[lang="en"] .card .bd li{margin:.45em 0}
-html[lang="en"] .card .bd strong,html[lang="en"] .rule .s strong{font-weight:650}
-html[lang="en"] .card .hd h6{line-height:1.35}
-@media(max-width:600px){html[lang="en"] .card .bd,html[lang="en"] .rule .s{font-size:var(--fs);line-height:1.68}}
+html:not([lang="si"]) body,html:not([lang="si"]) .stack td::before{font-family:"PM Latin","Segoe UI",Roboto,Arial,"Noto Sans Sinhala",sans-serif}
+html:not([lang="si"]) body{letter-spacing:.003em;word-spacing:.02em;font-kerning:normal;text-rendering:optimizeLegibility}
+html:not([lang="si"]) .spx{font-size:calc(var(--fs) + 1px);line-height:1.72;color:var(--ink)}
+html:not([lang="si"]) .spx>*,html:not([lang="si"]) .spx p{max-width:68ch}
+html:not([lang="si"]) .spx p{margin:0 0 1em}
+html:not([lang="si"]) .spx ul,html:not([lang="si"]) .spx ol{margin:.35em 0 1.1em;padding-left:1.5em}
+html:not([lang="si"]) .spx li{margin:.45em 0;padding-left:.15em}
+html:not([lang="si"]) .spx li>ul,html:not([lang="si"]) .spx li>ol{margin:.35em 0 .5em}
+html:not([lang="si"]) .spx strong,html:not([lang="si"]) .spx b{font-weight:650}
+html:not([lang="si"]) .spx h5,html:not([lang="si"]) .spx h4,html:not([lang="si"]) .spx h3{line-height:1.35;margin:1.5em 0 .5em}
+html:not([lang="si"]) .spx .callout{line-height:1.65}
+html:not([lang="si"]) .spx table{line-height:1.5}
+html:not([lang="si"]) h2.title{line-height:1.2;letter-spacing:-.01em}
+html:not([lang="si"]) h3.sec,html:not([lang="si"]) h4.sub{line-height:1.3;letter-spacing:-.005em}
+html:not([lang="si"]) h4.sub{font-size:20px;font-weight:650}
+html:not([lang="si"]) .tabs.bn .tabbtn{font-size:14px;letter-spacing:0}
+@media(max-width:600px){html:not([lang="si"]) .spx{font-size:var(--fs);line-height:1.68;padding-left:13px}}
+html:not([lang="si"]) .card .bd,html:not([lang="si"]) .rule .s{font-size:calc(var(--fs) + 1px);line-height:1.72}
+html:not([lang="si"]) .card .bd p,html:not([lang="si"]) .rule .s p{margin:0 0 1em;max-width:68ch}
+html:not([lang="si"]) .card .bd ul,html:not([lang="si"]) .card .bd ol{margin:.35em 0 1.1em;padding-left:1.5em}
+html:not([lang="si"]) .card .bd li{margin:.45em 0}
+html:not([lang="si"]) .card .bd strong,html:not([lang="si"]) .rule .s strong{font-weight:650}
+html:not([lang="si"]) .card .hd h6{line-height:1.35}
+@media(max-width:600px){html:not([lang="si"]) .card .bd,html:not([lang="si"]) .rule .s{font-size:var(--fs);line-height:1.68}}
 /* English mode: Pāḷi is shown in Roman script, so use the Latin font with full diacritics */
-html[lang="en"] .palibox,html[lang="en"] .pl,html[lang="en"] .rule .p,html[lang="en"] td.pc,html[lang="en"] .vrow .pc,html[lang="en"] .s17 td.ak small,html[lang="en"] .hs-res .hs-s.pl{font-family:"PM Latin","Segoe UI",Roboto,Arial,"Noto Serif Sinhala",serif}
-html[lang="en"] .palibox{line-height:1.75}
-html[lang="en"] .rule .p{line-height:1.6}
+html:not([lang="si"]) .palibox,html:not([lang="si"]) .pl,html:not([lang="si"]) .rule .p,html:not([lang="si"]) td.pc,html:not([lang="si"]) .vrow .pc,html:not([lang="si"]) .s17 td.ak small,html:not([lang="si"]) .hs-res .hs-s.pl{font-family:"PM Latin","Segoe UI",Roboto,Arial,"Noto Serif Sinhala",serif}
+html:not([lang="si"]) .palibox{line-height:1.75}
+html:not([lang="si"]) .rule .p{line-height:1.6}
+/* ───────── 简体中文 mode (Sinhala and English modes unchanged) ─────────
+   Chinese glyphs come from the device's own Simplified Chinese font (PingFang SC, Microsoft YaHei,
+   Noto Sans CJK SC …), so nothing extra is downloaded; Roman Pāḷi keeps the bundled "PM Latin". */
+html[lang="zh-Hans"] body,html[lang="zh-Hans"] .stack td::before{font-family:"PM Latin","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC","Source Han Sans SC","Source Han Sans CN","WenQuanYi Micro Hei",sans-serif;letter-spacing:.02em;word-spacing:0;line-break:strict}
+html[lang="zh-Hans"] .spx,html[lang="zh-Hans"] .card .bd,html[lang="zh-Hans"] .rule .s{line-height:1.9}
+html[lang="zh-Hans"] .spx>*,html[lang="zh-Hans"] .spx p{max-width:40em}
+html[lang="zh-Hans"] .spx li{margin:.5em 0}
+html[lang="zh-Hans"] .spx strong,html[lang="zh-Hans"] .spx b,html[lang="zh-Hans"] .card .bd strong{font-weight:700}
+html[lang="zh-Hans"] .spx table,html[lang="zh-Hans"] .spx td,html[lang="zh-Hans"] .spx th{text-align:left;line-height:1.65}
+html[lang="zh-Hans"] h2.title,html[lang="zh-Hans"] h3.sec,html[lang="zh-Hans"] h4.sub{letter-spacing:.03em;line-height:1.4}
+html[lang="zh-Hans"] h4.sub{font-weight:700}
+html[lang="zh-Hans"] .tabs.bn .tabbtn{letter-spacing:.04em}
+@media(max-width:600px){html[lang="zh-Hans"] .spx,html[lang="zh-Hans"] .card .bd,html[lang="zh-Hans"] .rule .s{line-height:1.85}}
+.zhnote{margin:0 0 14px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink2);font-size:14px}
