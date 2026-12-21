@@ -23,6 +23,7 @@
   --sp:#6b3bb8;
   --sp-bg:#f4effc;
   --par:#9b1111;
+  --sd:#a3155f;
   --thu:#c2410c;
   --duk:#8a6300;
   --ana:#157f3b;
@@ -52,6 +53,7 @@
   --sp:#c3a3f5;
   --sp-bg:#1e172b;
   --par:#ff8a80;
+  --sd:#f48fb1;
   --thu:#ffab70;
   --duk:#e8c25a;
   --ana:#6fdc95;
@@ -356,7 +358,7 @@ mark{box-shadow:none!important;border-bottom:0!important}
 
 /* ආපත්ති වර්ණ කේත — සෑම තැනම එක ලෙස */
 .ap{font-weight:700}
-.ap-par{color:var(--par)}.ap-thu{color:var(--thu)}.ap-duk{color:var(--duk)}.ap-ana{color:var(--ana)}
+.ap-par{color:var(--par)}.ap-sd{color:var(--sd)}.ap-thu{color:var(--thu)}.ap-duk{color:var(--duk)}.ap-ana{color:var(--ana)}
 mark.k-par{background:color-mix(in srgb,var(--par) 12%,transparent)}
 mark.k-thu{background:color-mix(in srgb,var(--thu) 12%,transparent)}
 mark.k-duk{background:color-mix(in srgb,var(--duk) 14%,transparent)}
@@ -432,7 +434,7 @@ nav.side a.nhome{font-weight:600;margin-bottom:4px}
 .hm-h{display:flex;align-items:center;gap:10px;font-size:19px;margin:34px 0 12px}
 .hm-h::after{content:"";flex:1;height:1px;background:var(--line)}
 .hm-dot{width:12px;height:12px;border-radius:4px;flex:none}
-.hm-dot.sp{background:var(--sp)}.hm-dot.kv{background:var(--kv)}.hm-dot.par{background:var(--par)}.hm-dot.pali{background:var(--pali)}
+.hm-dot.sp{background:var(--sp)}.hm-dot.kv{background:var(--kv)}.hm-dot.par{background:var(--par)}.hm-dot.sd{background:var(--sd)}.hm-dot.pali{background:var(--pali)}
 .hm-feat{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-decoration:none;color:var(--ink);transition:border-color .15s,box-shadow .15s,transform .1s}
 .hm-feat:hover,.hm-r:hover,a.hm-c:not(.off):hover{border-color:var(--brand);box-shadow:0 8px 22px -14px rgb(0 0 0/.5)}
 .hm-feat:active,.hm-r:active{transform:scale(.99)}
@@ -529,3 +531,7 @@ html[lang="hi"] .palibox{line-height:1.9}
 html[lang="hi"] .rule .p{line-height:1.8}
 html[lang="hi"] .zhnote,html[lang="hi"] .hm-hero p,html[lang="hi"] .setpanel{line-height:1.65}
 .seg button[lang="hi"]{font-family:"PM Deva","Nirmala UI","Kohinoor Devanagari","Noto Sans Devanagari",sans-serif}
+
+/* සංඝාදිසේස */
+.hm-rules.sd .hm-rn{background:var(--sd)}
+.list4.sd .n{color:var(--sd)}
