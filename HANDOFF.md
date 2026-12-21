@@ -189,7 +189,7 @@ The Sinhala text itself is written by hand (by Claude) for each rule, following 
 
 ## Chinese (中文) mode notes (added 2026-12-20)
 - Third language `zh` (stored as `pm-lang = 'zh'`, `<html lang="zh-Hans">`). Header button cycles සිං → EN → 中.
-- Chinese content so far: **Bāhira Nidāna** (`data/bahira-nidana-zh.js`, `window.BN_ZH`), **Nidāna Uddesa** (`data/nidana-zh.js`, `window.NID_ZH`), **Pārājika 1** (`data/parajika1-zh.js`, `window.P1_ZH`), and **Pārājika 2** (`data/parajika2-zh.js`, `window.P2_ZH`), same indexes and markdown shape as the EN files. Pārājikas 3–4 are not yet in Chinese; in zh mode they show the English data with a note (`zhNote()`).
+- Chinese content so far: **Bāhira Nidāna** (`data/bahira-nidana-zh.js`, `window.BN_ZH`), **Nidāna Uddesa** (`data/nidana-zh.js`, `window.NID_ZH`), **Pārājika 1** (`data/parajika1-zh.js`, `window.P1_ZH`), **Pārājika 2** (`data/parajika2-zh.js`, `window.P2_ZH`), and **Pārājika 3** (`data/parajika3-zh.js`, `window.P3_ZH`), same indexes and markdown shape as the EN files. Pārājika 4 is not yet in Chinese; in zh mode it shows the English data with a note (`zhNote()`).
 - zh shares everything that English mode does for Pāḷi (`lang !== 'si'`): Roman (IAST) Pāḷi, `isPaliEn` colouring (bold segments containing Chinese characters are never Pāḷi), Roman offence colours.
 - UI labels: `ZH` map (same keys as `EN`, falls back to `EN`); home page: `ZH_EN` map keyed by the English text.
 - CSS: English-mode rules use `html:not([lang="si"])` so they also apply to zh; zh-only rules at the end of app.css. Chinese glyphs use system fonts (PingFang SC, Microsoft YaHei, Noto Sans CJK SC …); nothing extra is bundled.
