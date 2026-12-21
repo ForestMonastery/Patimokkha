@@ -304,6 +304,7 @@ function pageNid(N, KV) {
 }
 
 // ───────── මුල් පිටුව ─────────
+const UDN = { 'පාරාජික': 'Pārājika', 'සංඝාදිසේස': 'Saṅghādisesa', 'අනියත': 'Aniyata', 'නිස්සග්ගිය පාචිත්තිය': 'Nissaggiya Pācittiya', 'පාචිත්තිය': 'Pācittiya', 'පාටිදේසනීය': 'Pāṭidesanīya', 'සේඛිය': 'Sekhiya', 'අධිකරණසමථ': 'Adhikaraṇasamatha' };
 const UDDESA = [
   ['පාරාජික', 4, 'parajika-uddesa', 4], ['සංඝාදිසේස', 13, 'sanghadisesa-uddesa', 13], ['අනියත', 2], ['නිස්සග්ගිය පාචිත්තිය', 30],
   ['පාචිත්තිය', 92], ['පාටිදේසනීය', 4], ['සේඛිය', 75], ['අධිකරණසමථ', 7],
@@ -325,7 +326,7 @@ function pageHome() {
   <section class="hm-hero">
     <span class="hm-kick">${T('විනය පිටකය', 'Vinaya Piṭaka')}</span>
     <h2>${T('පාතිමොක්ඛ අධ්‍යයනය', 'Pātimokkha Study')}</h2>
-    <p>${T('කඞ්ඛාවිතරණී අට්ඨකථාව ඇසුරෙන් භික්ඛු පාතිමොක්ඛයේ නිදානය සහ සික්ඛාපද, මූල පාළිය, අට්ඨකථා පාඨ සහ සිංහල පරිවර්තනය සමඟ අධ්‍යයනය කරන්න.', 'Study the Bhikkhu Pātimokkha with the Kaṅkhāvitaraṇī: the Pāḷi text, the commentary and a Sinhala translation.')}</p>
+    <p>${T('කඞ්ඛාවිතරණී අට්ඨකථාව ඇසුරෙන් භික්ඛු පාතිමොක්ඛයේ නිදානය සහ සික්ඛාපද, මූල පාළිය, අට්ඨකථා පාඨ සහ සිංහල පරිවර්තනය සමඟ අධ්‍යයනය කරන්න.', 'Study the Bhikkhu Pātimokkha with the Kaṅkhāvitaraṇī: the Pāḷi text, the commentary and a translation.')}</p>
     <div class="hm-cta"><a class="hm-btn" href="#bahira-nidana">${T('අධ්‍යයනය අරඹන්න', 'Start reading')} ${ico.arrow}</a>${lastIt ? `<a class="hm-btn ghost" href="#${lastIt.id}">${T('නැවත කියවන්න', 'Continue')}: ${esc(tr(lastIt.t))}</a>` : ''}</div>
     <div class="hm-prog"><div class="hm-pt"><span>${T('සකස් කළ සික්ඛාපද', 'Rules prepared')}</span><b>${done} / ${total}</b></div><div class="hm-bar"><i style="width:${Math.max(2, done / total * 100)}%"></i></div></div>
   </section>
@@ -335,7 +336,7 @@ function pageHome() {
 
   ${secH(tr('භික්ඛු පාතිමොක්ඛය'), 'kv')}
   ${feat('nidana-uddesa', tr('නිදාන උද්දේසය'), T('නිදාන පාඨය සහ කඞ්ඛාවිතරණී නිදානවණ්ණනාව', 'The Nidāna text and the Kaṅkhāvitaraṇī commentary'), 'wheel')}
-  <div class="hm-grid">${UDDESA.filter(u => u[2] !== 'sanghadisesa-uddesa' || sdRules.length).map(([n, c, id, d]) => { const ready = d > 0, inner = `<span class="hm-n">${c}</span><b>${esc(n)}</b><small>${T('සික්ඛාපද', 'rules')} ${c}</small><span class="hm-st${ready ? ' on' : ''}">${ready ? `${d} / ${c} ${T('සූදානම්', 'ready')}` : tr('ළඟදී')}</span>`; return id ? `<a class="hm-c${ready ? '' : ' off'}" href="#${id}">${inner}</a>` : `<div class="hm-c off">${inner}</div>`; }).join('')}</div>
+  <div class="hm-grid">${UDDESA.filter(u => u[2] !== 'sanghadisesa-uddesa' || sdRules.length).map(([n, c, id, d]) => { const ready = d > 0, inner = `<span class="hm-n">${c}</span><b>${esc(T(n, UDN[n] || n))}</b><small>${T('සික්ඛාපද', 'rules')} ${c}</small><span class="hm-st${ready ? ' on' : ''}">${ready ? `${d} / ${c} ${T('සූදානම්', 'ready')}` : tr('ළඟදී')}</span>`; return id ? `<a class="hm-c${ready ? '' : ' off'}" href="#${id}">${inner}</a>` : `<div class="hm-c off">${inner}</div>`; }).join('')}</div>
 
   ${secH(tr('පාරාජික උද්දේසය'), 'par')}
   <div class="hm-rules">${rules.map((k, i) => k.soon ? `<div class="hm-r off"><span class="hm-rn">${i + 1}</span><span><b>${esc(tr(k.t).replace(/^\d+\.\s*/, ''))}</b><small>${tr('ළඟදී')}</small></span></div>` : `<a class="hm-r" href="#${k.id}"><span class="hm-rn">${i + 1}</span><span><b>${esc(tr(k.t).replace(/^\d+\.\s*/, ''))}</b><span class="pl">${esc(pTxt(k.pl))}</span></span><span class="hm-go">${ico.arrow}</span></a>`).join('')}</div>
@@ -552,7 +553,7 @@ const ZH = {
 // Home page in Chinese, keyed by the English text that pageHome passes to T().
 const ZH_EN = {
   'Vinaya Piṭaka': '律藏（Vinaya Piṭaka）', 'Pātimokkha Study': '波罗提木叉研习',
-  'Study the Bhikkhu Pātimokkha with the Kaṅkhāvitaraṇī: the Pāḷi text, the commentary and a Sinhala translation.': '依据《疑惑度脱》（Kaṅkhāvitaraṇī）注疏研习比丘波罗提木叉（Bhikkhu Pātimokkha）：巴利原文、注疏与译文。',
+  'Study the Bhikkhu Pātimokkha with the Kaṅkhāvitaraṇī: the Pāḷi text, the commentary and a translation.': '依据《疑惑度脱》（Kaṅkhāvitaraṇī）注疏研习比丘波罗提木叉（Bhikkhu Pātimokkha）：巴利原文、注疏与译文。',
   'Start reading': '开始阅读', 'Continue': '继续阅读', 'Rules prepared': '已完成的学处',
   'The three councils and the arrival of the Vinaya in Lanka, per the Samantapāsādikā': '依《普端严》（Samantapāsādikā）：三次结集与律藏传入兰卡',
   'The Nidāna text and the Kaṅkhāvitaraṇī commentary': '因缘诵原文与《疑惑度脱》（Kaṅkhāvitaraṇī）注疏',
@@ -590,7 +591,7 @@ const HI = {
 // Home page in Hindi, keyed by the English text that pageHome passes to T().
 const HI_EN = {
   'Vinaya Piṭaka': 'विनय पिटक (Vinaya Piṭaka)', 'Pātimokkha Study': 'पातिमोक्ख अध्ययन',
-  'Study the Bhikkhu Pātimokkha with the Kaṅkhāvitaraṇī: the Pāḷi text, the commentary and a Sinhala translation.': 'कङ्खावितरणी के साथ भिक्खु पातिमोक्ख का अध्ययन: देवनागरी पालि पाठ, अट्ठकथा और हिन्दी अनुवाद।',
+  'Study the Bhikkhu Pātimokkha with the Kaṅkhāvitaraṇī: the Pāḷi text, the commentary and a translation.': 'कङ्खावितरणी के साथ भिक्खु पातिमोक्ख का अध्ययन: देवनागरी पालि पाठ, अट्ठकथा और हिन्दी अनुवाद।',
   'Start reading': 'पढ़ना शुरू करें', 'Continue': 'आगे पढ़ें', 'Rules prepared': 'तैयार सिक्खापद',
   'The three councils and the arrival of the Vinaya in Lanka, per the Samantapāsādikā': 'समन्तपासादिका के अनुसार तीन संगीतियाँ और लंका में विनय का आगमन',
   'The Nidāna text and the Kaṅkhāvitaraṇī commentary': 'निदान पाठ और कङ्खावितरणी अट्ठकथा',
@@ -628,7 +629,7 @@ const LX = {
       'Source:': 'Nguồn:', 'Source': 'Nguồn', 'Kaṅkhāvitaraṇī Pāḷi text': 'Văn Pāḷi Kaṅkhāvitaraṇī', 'Samantapāsādikā Pāḷi text': 'Văn Pāḷi Samantapāsādikā',
       'Pāḷi text': 'Văn Pāḷi', 'Samantapāsādikā ruling': 'Phán quyết của Samantapāsādikā', 'Collapse': 'Thu gọn', 'Expand': 'Mở rộng', 'Close': 'Đóng',
       'Vinaya Piṭaka': 'Tạng Luật (Vinaya Piṭaka)',
-      'Study the Bhikkhu Pātimokkha with the Kaṅkhāvitaraṇī: the Pāḷi text, the commentary and a Sinhala translation.': 'Học Giới bổn Tỳ-khưu (Bhikkhu Pātimokkha) theo chú giải Kaṅkhāvitaraṇī: văn Pāḷi, chú giải, cùng bản dịch tiếng Sinhala và tiếng Anh.',
+      'Study the Bhikkhu Pātimokkha with the Kaṅkhāvitaraṇī: the Pāḷi text, the commentary and a translation.': 'Học Giới bổn Tỳ-khưu (Bhikkhu Pātimokkha) theo chú giải Kaṅkhāvitaraṇī: văn Pāḷi, chú giải, cùng bản dịch.',
       'Start reading': 'Bắt đầu đọc', 'Continue': 'Đọc tiếp', 'Rules prepared': 'Học giới đã soạn',
       'The three councils and the arrival of the Vinaya in Lanka, per the Samantapāsādikā': 'Ba kỳ kết tập và Luật truyền đến Laṅkā, theo Samantapāsādikā',
       'The Nidāna text and the Kaṅkhāvitaraṇī commentary': 'Văn Duyên khởi và chú giải Kaṅkhāvitaraṇī',
@@ -676,7 +677,7 @@ const LX = {
       'Source:': '出典：', 'Source': '出典', 'Kaṅkhāvitaraṇī Pāḷi text': '『カンカーヴィタラニー』パーリ原文', 'Samantapāsādikā Pāḷi text': '『サマンタパーサーディカー』パーリ原文',
       'Pāḷi text': 'パーリ原文', 'Samantapāsādikā ruling': '『サマンタパーサーディカー』の判定', 'Collapse': '折りたたむ', 'Expand': '展開する', 'Close': '閉じる',
       'Vinaya Piṭaka': '律蔵（Vinaya Piṭaka）',
-      'Study the Bhikkhu Pātimokkha with the Kaṅkhāvitaraṇī: the Pāḷi text, the commentary and a Sinhala translation.': '注釈書『カンカーヴィタラニー』とともに比丘波羅提木叉を学ぶ：パーリ原文、注釈、シンハラ語訳と英訳。',
+      'Study the Bhikkhu Pātimokkha with the Kaṅkhāvitaraṇī: the Pāḷi text, the commentary and a translation.': '注釈書『カンカーヴィタラニー』とともに比丘波羅提木叉を学ぶ：パーリ原文、注釈、日本語訳。',
       'Start reading': '読み始める', 'Continue': '続きを読む', 'Rules prepared': '準備済みの学処',
       'The three councils and the arrival of the Vinaya in Lanka, per the Samantapāsādikā': '『サマンタパーサーディカー』による三回の結集とランカーへの律の伝来',
       'The Nidāna text and the Kaṅkhāvitaraṇī commentary': '序の本文と『カンカーヴィタラニー』注',
@@ -724,7 +725,7 @@ const LX = {
       'Source:': 'Sumber:', 'Source': 'Sumber', 'Kaṅkhāvitaraṇī Pāḷi text': 'Teks Pāḷi Kaṅkhāvitaraṇī', 'Samantapāsādikā Pāḷi text': 'Teks Pāḷi Samantapāsādikā',
       'Pāḷi text': 'Teks Pāḷi', 'Samantapāsādikā ruling': 'Putusan Samantapāsādikā', 'Collapse': 'Ciutkan', 'Expand': 'Bentangkan', 'Close': 'Tutup',
       'Vinaya Piṭaka': 'Vinaya Piṭaka',
-      'Study the Bhikkhu Pātimokkha with the Kaṅkhāvitaraṇī: the Pāḷi text, the commentary and a Sinhala translation.': 'Pelajari Bhikkhu Pātimokkha bersama Kaṅkhāvitaraṇī: teks Pāḷi, kitab komentar, serta terjemahan Sinhala dan Inggris.',
+      'Study the Bhikkhu Pātimokkha with the Kaṅkhāvitaraṇī: the Pāḷi text, the commentary and a translation.': 'Pelajari Bhikkhu Pātimokkha bersama Kaṅkhāvitaraṇī: teks Pāḷi, kitab komentar, serta terjemahan bahasa Indonesia.',
       'Start reading': 'Mulai membaca', 'Continue': 'Lanjutkan', 'Rules prepared': 'Aturan yang sudah siap',
       'The three councils and the arrival of the Vinaya in Lanka, per the Samantapāsādikā': 'Tiga konsili dan tibanya Vinaya di Laṅkā, menurut Samantapāsādikā',
       'The Nidāna text and the Kaṅkhāvitaraṇī commentary': 'Teks Nidāna dan komentar Kaṅkhāvitaraṇī',
@@ -772,7 +773,7 @@ const LX = {
       'Source:': 'Источник:', 'Source': 'Источник', 'Kaṅkhāvitaraṇī Pāḷi text': 'Текст Kaṅkhāvitaraṇī на пали', 'Samantapāsādikā Pāḷi text': 'Текст Samantapāsādikā на пали',
       'Pāḷi text': 'Текст на пали', 'Samantapāsādikā ruling': 'Решение Samantapāsādikā', 'Collapse': 'Свернуть', 'Expand': 'Развернуть', 'Close': 'Закрыть',
       'Vinaya Piṭaka': 'Виная-питака (Vinaya Piṭaka)',
-      'Study the Bhikkhu Pātimokkha with the Kaṅkhāvitaraṇī: the Pāḷi text, the commentary and a Sinhala translation.': 'Изучайте Бхиккху-патимоккху по комментарию Kaṅkhāvitaraṇī: текст на пали, комментарий, а также переводы на сингальский и английский.',
+      'Study the Bhikkhu Pātimokkha with the Kaṅkhāvitaraṇī: the Pāḷi text, the commentary and a translation.': 'Изучайте Бхиккху-патимоккху по комментарию Kaṅkhāvitaraṇī: текст на пали, комментарий, а также перевод на русский.',
       'Start reading': 'Начать чтение', 'Continue': 'Продолжить', 'Rules prepared': 'Готовые правила',
       'The three councils and the arrival of the Vinaya in Lanka, per the Samantapāsādikā': 'Три собора и приход Винаи на Ланку, по Samantapāsādikā',
       'The Nidāna text and the Kaṅkhāvitaraṇī commentary': 'Текст вступления и комментарий Kaṅkhāvitaraṇī',
