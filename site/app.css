@@ -535,3 +535,20 @@ html[lang="hi"] .zhnote,html[lang="hi"] .hm-hero p,html[lang="hi"] .setpanel{lin
 /* සංඝාදිසේස */
 .hm-rules.sd .hm-rn{background:var(--sd)}
 .list4.sd .n{color:var(--sd)}
+
+/* ───────── Tiếng Việt · 日本語 · Bahasa Indonesia · Русский (UI only; content falls back to English) ─────────
+   They share every English-mode rule (html:not([lang="si"])). "PM Latin" gains the Vietnamese and Cyrillic
+   Noto Sans subsets; Japanese UI text uses "PM JP", a small Noto Sans JP subset holding only the characters
+   the Japanese UI uses (rebuild with tools/jp-font.py), then the device's own Japanese fonts. */
+@font-face{font-family:"PM Latin";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/noto-sans-vietnamese.woff2) format("woff2");unicode-range:U+1EA0-1EF1,U+20AB}
+@font-face{font-family:"PM Latin";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/noto-sans-cyrillic.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"PM JP";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/noto-sans-jp-ui.woff2) format("woff2");unicode-range:U+3000-30FF,U+4E00-9FFF,U+FE0E,U+FF00-FFEF}
+html[lang="ja"] body,html[lang="ja"] .stack td::before{font-family:"PM Latin","PM JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo","Noto Sans JP","Noto Sans CJK JP",sans-serif;line-break:strict}
+html[lang="ja"] .zhnote,html[lang="ja"] .hm-hero p,html[lang="ja"] .setpanel{line-height:1.7}
+html:is([lang="vi"],[lang="ja"],[lang="id"],[lang="ru"]) h3.sec{flex-wrap:wrap;row-gap:6px}
+html:is([lang="vi"],[lang="ja"],[lang="id"],[lang="ru"]) h3.sec .tt{white-space:normal}
+.seg button[lang="ja"]{font-family:"PM JP","Hiragino Sans","Yu Gothic UI","Meiryo","Noto Sans JP",sans-serif}
+.seg button[lang="vi"],.seg button[lang="id"],.seg button[lang="ru"]{font-family:"PM Latin","Segoe UI",Roboto,Arial,sans-serif}
+#langSeg{grid-auto-flow:row;grid-template-columns:repeat(4,1fr)}
+#langSeg button{padding:8px 2px;font-size:13.5px;line-height:1.25;overflow-wrap:anywhere}
+@media(max-width:520px){html:is([lang="vi"],[lang="ja"],[lang="id"],[lang="ru"]) .tabs:not(.bn) .tabbtn{flex:1 1 auto;font-size:14px;padding-inline:3px;letter-spacing:0}}

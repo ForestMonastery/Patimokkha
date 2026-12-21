@@ -10,7 +10,7 @@
 window.BN_ZH = {
   "title": "外因缘（Bāhira Nidāna）",
   "intro": {
-    "b": "由于《一切善见律注》（Samantapāsādikā）开篇说道：“我将解释 Vinaya（律）”，因此注疏家首先确立此处 Vinaya 的含义：**此处的 Vinaya 指整部 Vinaya Piṭaka（律藏）。** 在详细解说之前，他先列出一份 **mātikā**（纲目），提出六个应当回答的问题。\n\n1. **由谁所说？**（**vuttaṃ yena**）—— Vinaya Piṭaka 的开篇之语“**tena samayena buddho bhagavā verañjāyaṃ viharati…**”（“尔时，佛陀世尊住在 Verañjā……”），并非佛陀亲口所说，而是由 **Upāli 尊者**所说。\n2. **何时所说？**（**yadā**）—— 在**第一次大结集**（**saṅgīti**）之时。\n3. **为何而说？**（**yasmā**）—— 因为在结集会上，**Mahākassapa 尊者询问其因缘**（**nidāna**），Upāli 尊者便从头开始解说这一因缘。\n4. **由谁受持？**（**dhāritaṃ yena**）—— 最初，Upāli 尊者在佛陀面前亲自受持。佛陀在世时，许多数以千计的比丘——其中包括具足六通（**chaḷabhiññā**）者——向 Upāli 尊者学习并受持之。佛陀般涅槃（**parinibbāna**）后，以 Mahākassapa 尊者为首的结集长老们受持之。\n5. **由谁传承而来？**（**ābhataṃ**）—— 在印度（**Jambudīpa**），直至第三次结集为止，由始自 Upāli 尊者的师资传承（**ācariya** 传承）相传而来。其后，Mahinda 尊者等人将其传入此岛（斯里兰卡）。向他们学习的 Ariṭṭha 尊者等人，以及其后的弟子传承，一直将其传承至今。\n6. **安立于何处？**（**yattha patiṭṭhitaṃ**）—— 安立于那些能将 Vinaya 的巴利原文（**pāḷi**）与义理完整受持、如倒入宝石容器中的油般丝毫不漏漏失的人心中。（详情见 **5. Vinaya 传入兰卡** 一节之末尾。）"
+    "b": "由于《普端严》（Samantapāsādikā）开篇说道：“我将解释 Vinaya（律）”，因此注疏家首先确立此处 Vinaya 的含义：**此处的 Vinaya 指整部 Vinaya Piṭaka（律藏）。** 在详细解说之前，他先列出一份 **mātikā**（纲目），提出六个应当回答的问题。\n\n1. **由谁所说？**（**vuttaṃ yena**）—— Vinaya Piṭaka 的开篇之语“**tena samayena buddho bhagavā verañjāyaṃ viharati…**”（“尔时，佛陀世尊住在 Verañjā……”），并非佛陀亲口所说，而是由 **Upāli 尊者**所说。\n2. **何时所说？**（**yadā**）—— 在**第一次大结集**（**saṅgīti**）之时。\n3. **为何而说？**（**yasmā**）—— 因为在结集会上，**Mahākassapa 尊者询问其因缘**（**nidāna**），Upāli 尊者便从头开始解说这一因缘。\n4. **由谁受持？**（**dhāritaṃ yena**）—— 最初，Upāli 尊者在佛陀面前亲自受持。佛陀在世时，许多数以千计的比丘——其中包括具足六通（**chaḷabhiññā**）者——向 Upāli 尊者学习并受持之。佛陀般涅槃（**parinibbāna**）后，以 Mahākassapa 尊者为首的结集长老们受持之。\n5. **由谁传承而来？**（**ābhataṃ**）—— 在印度（**Jambudīpa**），直至第三次结集为止，由始自 Upāli 尊者的师资传承（**ācariya** 传承）相传而来。其后，Mahinda 尊者等人将其传入此岛（斯里兰卡）。向他们学习的 Ariṭṭha 尊者等人，以及其后的弟子传承，一直将其传承至今。\n6. **安立于何处？**（**yattha patiṭṭhitaṃ**）—— 安立于那些能将 Vinaya 的巴利原文（**pāḷi**）与义理完整受持、如倒入宝石容器中的油般丝毫不漏漏失的人心中。（详情见 **5. Vinaya 传入兰卡** 一节之末尾。）"
   },
   "tabs": [
     {
@@ -27,8 +27,8 @@ window.BN_ZH = {
           "b": "诸比丘说：“尊者，请长老亲自挑选比丘吧。”于是长老挑选了**四百九十九位**阿罗汉。他们通达整部 Tipiṭaka（三藏），证得无碍解（**paṭisambhidā**），其中多数曾被佛陀授为某一方面最胜第一（**etadagga**），并具足三明（**tevijjā**）等功德。\n\n他们为 **Ānanda 尊者**保留了一个座位。原因如下：\n\n1. 当时 Ānanda 尊者仍是**sekha**（有学，尚未证阿罗汉果），因此与他一同结集并不妥当。\n2. 然而，他亲自在佛陀面前所学的经（sutta）、应颂（geyya）等法，若没有他则无法结集。\n3. 为了避免有人批评说：“他是因为与 Ānanda 交好才挑选他的”，长老没有亲自挑选 Ānanda，而是留待诸比丘主动请求。\n\n诸比丘请求道：“Ānanda 尊者虽为 **sekha**，但他不会因欲、嗔、痴、怖而行偏邪（**agati**）。”于是长老也挑选了他。如此便凑足了**五百位**。"
         },
         {
-          "h": "Rājagaha 与筹备工作",
-          "b": "1. **选定地点：** 由于 Rājagaha 托钵饮食与住处皆十分充裕，他们选定了 Rājagaha。僧团通过**白二羯磨**（**ñattidutiya kamma**）作出决议：除参与结集的五百位比丘外，其余比丘不得在该地安居（**vassa**）。\n2. **行程：** 佛陀般涅槃后，举行葬仪庆典耗去七日，供养舍利又耗去七日，共过去了半个月。Mahākassapa 尊者率领一半比丘从一条路前往 Rājagaha，Anuruddha 尊者率领另一半比丘从另一条路前往。\n3. **Ānanda 尊者前往 Sāvatthī：** Ānanda 尊者携带着佛陀的钵与袈裟前往 Sāvatthī，清扫了香室（**gandhakuṭi**）。因身体虚弱，次日他服用了乳泻药。第三日，他向婆罗门青年 Subha 宣说了 **《Subha Sutta》**。将 Jetavana 修缮完毕后，他便前往 Rājagaha。\n4. **第一个月：** Rājagaha 周围的十八座大寺院全部遭到废弃。因为佛陀曾赞叹修缮破旧房舍之举，同时也为了避免外道（**titthiya**）的讥嫌，他们用第一个月修缮这些寺院。**Ajātasattu 王**为此提供了工匠。\n5. **结集堂：** Ajātasattu 王在 Vebhāra 山麓的 **Sattapaṇṇi 石窟**入口处建造了一座大厅。厅内为五百位比丘安设了五百个座位，南侧面向北方安设上座长老座（**therāsana**），中央面向东方安设法座（**dhammāsana**）。"
+          "h": "王舍城（Rājagaha） 与筹备工作",
+          "b": "1. **选定地点：** 由于王舍城托钵饮食与住处皆十分充裕，他们选定了王舍城。僧团通过**白二羯磨**（**ñattidutiya kamma**）作出决议：除参与结集的五百位比丘外，其余比丘不得在该地安居（**vassa**）。\n2. **行程：** 佛陀般涅槃后，举行葬仪庆典耗去七日，供养舍利又耗去七日，共过去了半个月。Mahākassapa 尊者率领一半比丘从一条路前往王舍城，Anuruddha 尊者率领另一半比丘从另一条路前往。\n3. **Ānanda 尊者前往舍卫城（Sāvatthī）：** Ānanda 尊者携带着佛陀的钵与袈裟前往舍卫城，清扫了香室（**gandhakuṭi**）。因身体虚弱，次日他服用了乳泻药。第三日，他向婆罗门青年 Subha 宣说了 **《Subha Sutta》**。将 Jetavana 修缮完毕后，他便前往王舍城。\n4. **第一个月：** 王舍城周围的十八座大寺院全部遭到废弃。因为佛陀曾赞叹修缮破旧房舍之举，同时也为了避免外道（**titthiya**）的讥嫌，他们用第一个月修缮这些寺院。**Ajātasattu 王**为此提供了工匠。\n5. **结集堂：** Ajātasattu 王在 Vebhāra 山麓的 **Sattapaṇṇi 石窟**入口处建造了一座大厅。厅内为五百位比丘安设了五百个座位，南侧面向北方安设上座长老座（**therāsana**），中央面向东方安设法座（**dhammāsana**）。"
         },
         {
           "h": "Ānanda 尊者证得阿罗汉果",
@@ -36,11 +36,11 @@ window.BN_ZH = {
         },
         {
           "h": "Vinaya 结集",
-          "b": "诸比丘商议道：“我们首先结集什么呢？”他们说：**“Vinaya 是佛陀 sāsana 的寿命；只要 Vinaya 存续，sāsana 便存续”**，于是决定首先结集 Vinaya。为此，他们推选了在通达律藏者（**vinayadhara**）中被授为第一的 **Upāli 尊者**。\n\n1. Mahākassapa 尊者获得僧团的同意（**sammuti**），由他亲自就 Vinaya 发问；Upāli 尊者也获得同意，由他亲自作答。\n2. Upāli 尊者手执象牙扇，升上法座就坐。\n3. Mahākassapa 尊者问道：“Upāli 贤友，第一条 **pārājika** 是在何处制定的？——在 Vesālī。因何人而制？——因 Sudinna Kalandaputta。因何事而制？——因行淫（**methunadhamma**）。”等等。\n4. 他如此就全部四条 **pārājika** 一一询问了**事缘（vatthu）、因缘（nidāna）、人物（puggala）、制定（paññatti）、随制（anupaññatti）、犯戒（āpatti）与无犯（anāpatti）**。\n5. Upāli 尊者每答一句，五百位比丘便一同诵念（**sajjhāyana**）。\n\n### 结集的顺序\n| 戒罪类别 | 比丘 Vibhaṅga | 比丘尼 Vibhaṅga |\n|---|---|---|\n| Pārājika | 4 | 8 |\n| Saṅghādisesa | 13 | 17 |\n| Aniyata | 2 | — |\n| Nissaggiya | 30 | 30 |\n| Pācittiya | 92 | 166 |\n| Pāṭidesanīya | 4 | 8 |\n| Sekhiya | 75 | 75 |\n| Adhikaraṇa-samatha | 7 | 7 |\n|  | **227** | **311** |\n\n此后，他们以同样的方式结集了《犍度》（Khandhaka）与《附随》（Parivāra）。这就是 **Vinaya Piṭaka**（律藏）。"
+          "b": "诸比丘商议道：“我们首先结集什么呢？”他们说：**“Vinaya 是佛陀 sāsana 的寿命；只要 Vinaya 存续，sāsana 便存续”**，于是决定首先结集 Vinaya。为此，他们推选了在通达律藏者（**vinayadhara**）中被授为第一的 **Upāli 尊者**。\n\n1. Mahākassapa 尊者获得僧团的同意（**sammuti**），由他亲自就 Vinaya 发问；Upāli 尊者也获得同意，由他亲自作答。\n2. Upāli 尊者手执象牙扇，升上法座就坐。\n3. Mahākassapa 尊者问道：“Upāli 贤友，第一条 **波罗夷**（pārājika） 是在何处制定的？——在毗舍离（Vesālī）。因何人而制？——因 Sudinna Kalandaputta。因何事而制？——因行淫（**methunadhamma**）。”等等。\n4. 他如此就全部四条 **波罗夷** 一一询问了**事缘（vatthu）、因缘（nidāna）、人物（puggala）、制定（paññatti）、随制（anupaññatti）、犯戒（āpatti）与无犯（anāpatti）**。\n5. Upāli 尊者每答一句，五百位比丘便一同诵念（**sajjhāyana**）。\n\n### 结集的顺序\n| 戒罪类别 | 比丘 Vibhaṅga | 比丘尼 Vibhaṅga |\n|---|---|---|\n| 波罗夷 | 4 | 8 |\n| 僧残（saṅghādisesa） | 13 | 17 |\n| Aniyata | 2 | — |\n| Nissaggiya | 30 | 30 |\n| 波逸提（pācittiya） | 92 | 166 |\n| Pāṭidesanīya | 4 | 8 |\n| Sekhiya | 75 | 75 |\n| Adhikaraṇa-samatha | 7 | 7 |\n|  | **227** | **311** |\n\n此后，他们以同样的方式结集了《犍度》（Khandhaka）与《附随》（Parivāra）。这就是 **Vinaya Piṭaka**（律藏）。"
         },
         {
           "h": "法之结集",
-          "b": "随后，他们推选 **Ānanda 尊者**结集法。由 Mahākassapa 尊者提问，Ānanda 尊者作答。\n\n1. **《Brahmajāla Sutta》（梵网经）：** 在何处宣说？——在 Rājagaha 与 Nāḷandā 之间的 Ambalaṭṭhikā 王家行馆。因何人而说？——因游行者（**paribbājaka**）Suppiya 与婆罗门青年 Brahmadatta。\n2. **《Sāmaññaphala Sutta》（沙门果经）：** 在何处？——在 Rājagaha 城 Jīvaka 的芒果园。向谁宣说？——向 Ajātasattu 王。\n3. 他以同样的方式询问了全部**五部 Nikāya**。\n\n!! Upāli 尊者回答了 Vinaya；Ānanda 尊者回答了 Dīgha、Majjhima、Saṃyutta、Aṅguttara 四部 Nikāya 以及其余的 Khuddaka Nikāya。它们就这样被结集了下来。\n\n如此结集的佛语（**buddhavacana**）是如何分类的，详见 **2. 佛语的分类** 一节。"
+          "b": "随后，他们推选 **Ānanda 尊者**结集法。由 Mahākassapa 尊者提问，Ānanda 尊者作答。\n\n1. **《Brahmajāla Sutta》（梵网经）：** 在何处宣说？——在王舍城与 Nāḷandā 之间的 Ambalaṭṭhikā 王家行馆。因何人而说？——因游行者（**paribbājaka**）Suppiya 与婆罗门青年 Brahmadatta。\n2. **《Sāmaññaphala Sutta》（沙门果经）：** 在何处？——在王舍城 Jīvaka 的芒果园。向谁宣说？——向 Ajātasattu 王。\n3. 他以同样的方式询问了全部**五部 Nikāya**。\n\n!! Upāli 尊者回答了 Vinaya；Ānanda 尊者回答了 Dīgha、Majjhima、Saṃyutta、Aṅguttara 四部 Nikāya 以及其余的 Khuddaka Nikāya。它们就这样被结集了下来。\n\n如此结集的佛语（**buddhavacana**）是如何分类的，详见 **2. 佛语的分类** 一节。"
         },
         {
           "h": "结集的圆满",
@@ -87,7 +87,7 @@ window.BN_ZH = {
         },
         {
           "h": "九分教（aṅga）",
-          "b": "1. **Sutta（经）** —— 两部律分别（**ubhato vibhaṅga**）、《Niddesa》、《Khandhaka》、《Parivāra》、《Suttanipāta》中的《Maṅgala》、《Ratana》、《Nālaka》、《Tuvaṭaka》诸经，以及其他名为“sutta”的佛语。\n2. **Geyya（应颂）** —— 所有带有偈颂的经典；尤其是《Saṃyutta Nikāya》中的《Sagāthaka Vagga》（有偈品）。\n3. **Veyyākaraṇa（记说）** —— 整部 Abhidhamma Piṭaka、无偈颂之经，以及不属于其余八分教的佛语。\n4. **Gāthā（偈颂）** —— 《Dhammapada》、《Theragāthā》、《Therīgāthā》，以及《Suttanipāta》中不称作“sutta”的纯偈颂。\n5. **Udāna（自说／感兴语）** —— 由喜俱智所流露、带有偈颂的 82 部经。\n6. **Itivuttaka（如是语）** —— 以“**Vuttañhetaṃ bhagavatā**”（“此乃世尊所说”）开头的 110 部经。\n7. **Jātaka（本生）** —— 以《Apaṇṇaka Jātaka》为首的 550 则本生故事。\n8. **Abbhutadhamma（未曾有法）** —— 讲述希有功德的经典，例如“诸比丘，Ānanda 身上有这四种希有未曾有之法”。\n9. **Vedalla（毗陀罗／问答）** —— 如《Cūḷavedalla》、《Mahāvedalla》、《Sammādiṭṭhi》、《Sakkapañha》、《Saṅkhārabhājaniya》、《Mahāpuṇṇama》等问答经，提问者每听一答便获得智慧与法喜。"
+          "b": "1. **Sutta（经）** —— 两部律分别（**ubhato vibhaṅga**）、《Niddesa》、《Khandhaka》、《附随》（Parivāra）、《Suttanipāta》中的《Maṅgala》、《Ratana》、《Nālaka》、《Tuvaṭaka》诸经，以及其他名为“sutta”的佛语。\n2. **Geyya（应颂）** —— 所有带有偈颂的经典；尤其是《Saṃyutta Nikāya》中的《Sagāthaka Vagga》（有偈品）。\n3. **Veyyākaraṇa（记说）** —— 整部 Abhidhamma Piṭaka、无偈颂之经，以及不属于其余八分教的佛语。\n4. **Gāthā（偈颂）** —— 《Dhammapada》、《Theragāthā》、《Therīgāthā》，以及《Suttanipāta》中不称作“sutta”的纯偈颂。\n5. **Udāna（自说／感兴语）** —— 由喜俱智所流露、带有偈颂的 82 部经。\n6. **Itivuttaka（如是语）** —— 以“**Vuttañhetaṃ bhagavatā**”（“此乃世尊所说”）开头的 110 部经。\n7. **Jātaka（本生）** —— 以《Apaṇṇaka Jātaka》为首的 550 则本生故事。\n8. **Abbhutadhamma（未曾有法）** —— 讲述希有功德的经典，例如“诸比丘，Ānanda 身上有这四种希有未曾有之法”。\n9. **Vedalla（毗陀罗／问答）** —— 如《Cūḷavedalla》、《Mahāvedalla》、《Sammādiṭṭhi》、《Sakkapañha》、《Saṅkhārabhājaniya》、《Mahāpuṇṇama》等问答经，提问者每听一答便获得智慧与法喜。"
         },
         {
           "h": "八万四千法蕴",
@@ -102,15 +102,15 @@ window.BN_ZH = {
       "secs": [
         {
           "h": "Vajjiputtaka 比丘的十事",
-          "b": "佛陀般涅槃**一百年**后，Vesālī 的 **Vajjiputtaka** 比丘宣称有十件事“如法（**kappa**）”。当时 Susunāga 王之子 **Kālāsoka 王**站在他们一边。\n\n1. 角盐净（**siṅgiloṇa kappa**）—— 将盐保存在角器中（用于无盐之食）。\n2. 二指净（**dvaṅgula kappa**）—— 太阳过中天二指影幅之后仍继续进食。\n3. 村间净（**gāmantara kappa**）—— 吃完一餐后，去另一村庄再次进食。\n4. 住处净（**āvāsa kappa**）—— 在同一界（**sīmā**）内的数处住处分别举行 **uposatha**。\n5. 随喜净（**anumati kappa**）—— 僧数未满即行羯磨（**kamma**），事后再求同意。\n6. 所习净（**āciṇṇa kappa**）—— 将自己的和尚（**upajjhāya**）或阿阇梨（**ācariya**）所惯行之事视为如法。\n7. 不搅乳净（**amathita kappa**）—— 吃完一餐后，饮用已非鲜奶但尚未成凝乳的乳汁。\n8. 饮用未发酵酒（**jaḷogi pāna**）—— 饮用未发酵（尚未酿成酒）的棕榈汁。\n9. 无缘坐具（**adasaka nisīdana**）—— 没有镶边的坐具。\n10. 金银（**jātarūpa-rajata**）—— 接受金与银。"
+          "b": "佛陀般涅槃**一百年**后，毗舍离（Vesālī） 的 **Vajjiputtaka** 比丘宣称有十件事“如法（**kappa**）”。当时 Susunāga 王之子 **Kālāsoka 王**站在他们一边。\n\n1. 角盐净（**siṅgiloṇa kappa**）—— 将盐保存在角器中（用于无盐之食）。\n2. 二指净（**dvaṅgula kappa**）—— 太阳过中天二指影幅之后仍继续进食。\n3. 村间净（**gāmantara kappa**）—— 吃完一餐后，去另一村庄再次进食。\n4. 住处净（**āvāsa kappa**）—— 在同一界（**sīmā**）内的数处住处分别举行 **布萨**（uposatha）。\n5. 随喜净（**anumati kappa**）—— 僧数未满即行羯磨（**kamma**），事后再求同意。\n6. 所习净（**āciṇṇa kappa**）—— 将自己的和尚（**upajjhāya**）或阿阇梨（**ācariya**）所惯行之事视为如法。\n7. 不搅乳净（**amathita kappa**）—— 吃完一餐后，饮用已非鲜奶但尚未成凝乳的乳汁。\n8. 饮用未发酵酒（**jaḷogi pāna**）—— 饮用未发酵（尚未酿成酒）的棕榈汁。\n9. 无缘坐具（**adasaka nisīdana**）—— 没有镶边的坐具。\n10. 金银（**jātarūpa-rajata**）—— 接受金与银。"
         },
         {
           "h": "Yasa 尊者的反对与裁决",
-          "b": "1. **Yasa Kākaṇḍakaputta 尊者**在 Vajji 国游行时听到此事，心想：“听闻十力者的 **sāsana** 遭此劫难而保持沉默，于我不妥；我将折服非法人（**adhammavādī**）而彰显正法”，于是前往 Vesālī 大林（**Mahāvana**）的重阁讲堂（Kūṭāgāra 讲堂）。\n2. 在 **uposatha** 日，Vajjiputtaka 比丘将一只青铜钵装满水放在僧团中央，对前来的优婆塞（**upāsaka**）说：“诸友，请布施僧团 kahāpaṇa、半 kahāpaṇa、pāda 与 māsaka；僧团需要这些来置办资具。”（此后详情见《Cūḷavagga》的《Sattasatika Khandhaka》。）\n3. 在 Yasa 尊者的努力下，聚集了**一百二十万**比丘。\n4. 在大众之中，**Revata 尊者**就 Vinaya 发问，**Sabbakāmī 尊者**作答。他们裁定十事（不如法），平息了这一争讼（**adhikaraṇa**）。"
+          "b": "1. **Yasa Kākaṇḍakaputta 尊者**在 Vajji 国游行时听到此事，心想：“听闻十力者的 **sāsana** 遭此劫难而保持沉默，于我不妥；我将折服非法人（**adhammavādī**）而彰显正法”，于是前往毗舍离大林（**Mahāvana**）的重阁讲堂（Kūṭāgāra 讲堂）。\n2. 在 **布萨** 日，Vajjiputtaka 比丘将一只青铜钵装满水放在僧团中央，对前来的优婆塞（**upāsaka**）说：“诸友，请布施僧团 kahāpaṇa、半 kahāpaṇa、pāda 与 māsaka；僧团需要这些来置办资具。”（此后详情见《小品》（Cūḷavagga）的《Sattasatika Khandhaka》。）\n3. 在 Yasa 尊者的努力下，聚集了**一百二十万**比丘。\n4. 在大众之中，**Revata 尊者**就 Vinaya 发问，**Sabbakāmī 尊者**作答。他们裁定十事（不如法），平息了这一争讼（**adhikaraṇa**）。"
         },
         {
           "h": "七百阿罗汉结集",
-          "b": "1. 此后，诸长老挑选了**七百位**通达 Tipiṭaka、证得无碍解（**paṭisambhidā**）的比丘，聚集于 Vesālī 的 **Vālikārāma**。\n2. 如同 Mahākassapa 尊者所行一样，他们净化了 **sāsana** 中的一切污垢，按 Piṭaka、Nikāya、aṅga 与法蕴重新结集了法与律。\n3. 此次结集历时**八个月**完成。\n4. 因为由七百位举行，故称 **“Sattasatikā”**（七百结集）；因为是在第一次之后举行，故称 **“Dutiyā”**（第二次结集）。\n\n### 主持结集的主要长老\n- **Ānanda 尊者的共住弟子（saddhivihārika）：** Sabbakāmī、Sāḷha、Revata、Khujjasobhita、Yasa、Sāṇasambhūta。\n- **Anuruddha 尊者的共住弟子：** Sumana、Vāsabhagāmī。\n\n他们全都是曾亲见如来、已舍重担、应作已作的阿罗汉。"
+          "b": "1. 此后，诸长老挑选了**七百位**通达 Tipiṭaka、证得无碍解（**paṭisambhidā**）的比丘，聚集于毗舍离的 **Vālikārāma**。\n2. 如同 Mahākassapa 尊者所行一样，他们净化了 **sāsana** 中的一切污垢，按 Piṭaka、Nikāya、aṅga 与法蕴重新结集了法与律。\n3. 此次结集历时**八个月**完成。\n4. 因为由七百位举行，故称 **“Sattasatikā”**（七百结集）；因为是在第一次之后举行，故称 **“Dutiyā”**（第二次结集）。\n\n### 主持结集的主要长老\n- **Ānanda 尊者的共住弟子（saddhivihārika）：** Sabbakāmī、Sāḷha、Revata、Khujjasobhita、Yasa、Sāṇasambhūta。\n- **Anuruddha 尊者的共住弟子：** Sumana、Vāsabhagāmī。\n\n他们全都是曾亲见如来、已舍重担、应作已作的阿罗汉。"
         },
         {
           "h": "预见未来的诸长老",
@@ -145,11 +145,11 @@ window.BN_ZH = {
         },
         {
           "h": "外道混入 sāsana",
-          "b": "1. 国王即位第八年，**Kontaputta Tissa 尊者**为治病托钵求药，却连一把酥油也未求得，于是般涅槃。国王便在四座城门建造池塘，盛满药物。他每日所得的五十万 kahāpaṇa 分配如下：\n   - 十万供养 Nigrodha 尊者\n   - 十万用于塔庙（**cetiya**）供养\n   - 十万供养法（用于博学通法比丘的资具）\n   - 十万供养僧团\n   - 十万用于四城门医药\n2. 失去利养与恭敬的外道（**titthiya**）纷纷混入 **sāsana** 出家，宣扬各自邪见说：“这是法，这是律。”未能获准出家者便自行剃发、披上染衣，在寺院中游走，甚至混入 **uposatha**、Pavāraṇā 等僧团羯磨。\n3. 诸比丘不愿与他们一同举行 **uposatha**。Moggaliputta Tissa 尊者将随众托付给 Mahinda 尊者，前往 **Ahogaṅgā 山**。\n4. 外道通过拜火、修五热炙身（**pañcātapa**）、随日旋转等行为玷污了 **sāsana**。Asokārāma 的 **uposatha 中断了七年。**"
+          "b": "1. 国王即位第八年，**Kontaputta Tissa 尊者**为治病托钵求药，却连一把酥油也未求得，于是般涅槃。国王便在四座城门建造池塘，盛满药物。他每日所得的五十万 kahāpaṇa 分配如下：\n   - 十万供养 Nigrodha 尊者\n   - 十万用于塔庙（**cetiya**）供养\n   - 十万供养法（用于博学通法比丘的资具）\n   - 十万供养僧团\n   - 十万用于四城门医药\n2. 失去利养与恭敬的外道（**titthiya**）纷纷混入 **sāsana** 出家，宣扬各自邪见说：“这是法，这是律。”未能获准出家者便自行剃发、披上染衣，在寺院中游走，甚至混入 **布萨**（uposatha）、Pavāraṇā 等僧团羯磨。\n3. 诸比丘不愿与他们一同举行 **布萨**。Moggaliputta Tissa 尊者将随众托付给 Mahinda 尊者，前往 **Ahogaṅgā 山**。\n4. 外道通过拜火、修五热炙身（**pañcātapa**）、随日旋转等行为玷污了 **sāsana**。Asokārāma 的**布萨中断了七年。**"
         },
         {
           "h": "大臣的误会",
-          "b": "1. 国王派遣一名大臣说：“去寺院平息争讼，令他们举行 **uposatha**。”\n2. 该大臣询问其他大臣时，他们误解道：“如同平定边境叛乱者会斩杀叛徒一样，国王是想杀掉不举行 **uposatha** 的人。”\n3. 当诸比丘说“我们不与外道共行 **uposatha**”时，那大臣便从上座长老座（**therāsana**）开始用剑斩首。\n4. **Tissa 尊者**（国王的同母弟，前副王）见状，心想：“国王绝不会派人杀害长老，这是大臣的误解”，便坐在大臣身旁的座位上。大臣认出了长老，不敢下手，连忙回报国王。\n\n### Tissa 王子出家的经过\n- 他外出狩猎时见鹿群嬉戏，心想：“连吃草的鹿都如此嬉戏，在王宫享用美食的沙门（**samaṇa**）怎会不嬉戏呢？”\n- 国王威胁他说：“你当七天国王，七天后便处死你。”他在死亡恐惧下不沐浴、不饮食、不睡觉，日渐消瘦。国王便说：“你明知七天后将死便不再嬉戏，那么在每一呼一吸间都观照死亡的比丘，又怎会嬉戏呢？”他闻言对 **sāsana** 生起了信心。\n- 后来他看见 **Yonaka Mahādhammarakkhita 尊者**有大象以娑罗树枝为他扇风，又见长老腾空而行、站在 Asokārāma 池水表面示现沐浴神变。国王即位第四年，他率十万随众出家。Saṅghamittā 之夫 **Aggibrahmā 王子**也一同出家。"
+          "b": "1. 国王派遣一名大臣说：“去寺院平息争讼，令他们举行 **布萨**。”\n2. 该大臣询问其他大臣时，他们误解道：“如同平定边境叛乱者会斩杀叛徒一样，国王是想杀掉不举行 **布萨** 的人。”\n3. 当诸比丘说“我们不与外道共行 **布萨**”时，那大臣便从上座长老座（**therāsana**）开始用剑斩首。\n4. **Tissa 尊者**（国王的同母弟，前副王）见状，心想：“国王绝不会派人杀害长老，这是大臣的误解”，便坐在大臣身旁的座位上。大臣认出了长老，不敢下手，连忙回报国王。\n\n### Tissa 王子出家的经过\n- 他外出狩猎时见鹿群嬉戏，心想：“连吃草的鹿都如此嬉戏，在王宫享用美食的沙门（**samaṇa**）怎会不嬉戏呢？”\n- 国王威胁他说：“你当七天国王，七天后便处死你。”他在死亡恐惧下不沐浴、不饮食、不睡觉，日渐消瘦。国王便说：“你明知七天后将死便不再嬉戏，那么在每一呼一吸间都观照死亡的比丘，又怎会嬉戏呢？”他闻言对 **sāsana** 生起了信心。\n- 后来他看见 **Yonaka Mahādhammarakkhita 尊者**有大象以娑罗树枝为他扇风，又见长老腾空而行、站在 Asokārāma 池水表面示现沐浴神变。国王即位第四年，他率十万随众出家。Saṅghamittā 之夫 **Aggibrahmā 王子**也一同出家。"
         },
         {
           "h": "罪归于谁？—— 迎请 Moggaliputta Tissa 尊者",
@@ -157,7 +157,7 @@ window.BN_ZH = {
         },
         {
           "h": "净化 sāsana 与第三次结集",
-          "b": "1. 长老在御苑停留七日，向国王教授（**佛陀的**）教义。\n2. 第七日，国王召集 Asokārāma 的全体比丘，坐在帷幕后，将持相同见解者分成小组依次唤来，问道：**“正等正觉者宣说何种教义？”**\n3. 凡宣称常见、一分常见、世界有边无边、诡辩不定、无因生、有想、无想、非想非非想、断见、现法涅槃等见解者——国王知道“这些不是比丘，而是外道”——遂赐给白衣令其还俗，共**六万人**。\n4. 其余比丘回答：**“大王，佛陀是分别说者（vibhajjavādī）。”** 长老对此予以确认。国王说：“如今 **sāsana** 已清净，请僧团举行 **uposatha**。”并派兵护卫后回城。\n5. 和合的僧团举行了 **uposatha**，在场比丘共有**六百万**。\n6. 在该集会上，Moggaliputta Tissa 尊者宣说了 **《论事》（Kathāvatthu）**，破斥诸外道邪见。\n7. 他挑选了**一千位**通达 Tipiṭaka、证得无碍解并具足三明等功德的比丘，如同 Mahākassapa 尊者与 Yasa 尊者所行一样，结集法与律。历时**九个月**完成，大地震动。\n8. 因为由一千位比丘举行，故称 **“Sahassikā”**（千人结集）；承接前两次，故称 **“Tatiyā”**（第三次结集）。"
+          "b": "1. 长老在御苑停留七日，向国王教授（**佛陀的**）教义。\n2. 第七日，国王召集 Asokārāma 的全体比丘，坐在帷幕后，将持相同见解者分成小组依次唤来，问道：**“正等正觉者宣说何种教义？”**\n3. 凡宣称常见、一分常见、世界有边无边、诡辩不定、无因生、有想、无想、非想非非想、断见、现法涅槃等见解者——国王知道“这些不是比丘，而是外道”——遂赐给白衣令其还俗，共**六万人**。\n4. 其余比丘回答：**“大王，佛陀是分别说者（vibhajjavādī）。”** 长老对此予以确认。国王说：“如今 **sāsana** 已清净，请僧团举行 **布萨**。”并派兵护卫后回城。\n5. 和合的僧团举行了 **布萨**，在场比丘共有**六百万**。\n6. 在该集会上，Moggaliputta Tissa 尊者宣说了 **《论事》（Kathāvatthu）**，破斥诸外道邪见。\n7. 他挑选了**一千位**通达 Tipiṭaka、证得无碍解并具足三明等功德的比丘，如同 Mahākassapa 尊者与 Yasa 尊者所行一样，结集法与律。历时**九个月**完成，大地震动。\n8. 因为由一千位比丘举行，故称 **“Sahassikā”**（千人结集）；承接前两次，故称 **“Tatiyā”**（第三次结集）。"
         },
         {
           "h": "九路弘法使团",
@@ -192,7 +192,7 @@ window.BN_ZH = {
         },
         {
           "h": "sāsana 扎根",
-          "b": "### 预示未来的地震\n国王与长老同行前往 Thūpārāma 时：\n1. **在 Lovāmahāpāya 遗址**，长老献花，大地震动 —— “未来此处将是僧团的 **uposatha** 堂。”\n2. **在 Ambaṅgaṇa 遗址**，种下一颗芒果核，大地震动 —— “未来此处将是名为 ‘Ambaṅgaṇa’ 的僧团集会之地。”\n3. **在 Mahācetiya 遗址**，供养 **campaka**（瞻波）花，大地震动 —— “未来此处将建起无与伦比的大佛塔。”国王说“由我来建造吧”，长老说：“您尚有许多其他事务；您的孙辈 **Duṭṭhagāmaṇī Abhaya** 将会建造它。”国王遂立起一根十二肘高的石柱记录此事。\n\n### 何时才算扎根？\n!! 国王：“尊者，sāsana 是否已安立于兰卡？”——长老：“已经安立了，大王；但它的根尚未扎深。”——“何时才会扎根？”——“**当兰卡父母所生于兰卡之子，在兰卡出家，在兰卡学习 Vinaya，并在兰卡诵述 Vinaya 之日，sāsana 便算扎根了。**”\n\n- “有这样的比丘吗？”——“**Mahā Ariṭṭha 比丘**能胜任此事。”——“我该怎么做？”——“适合建造一座讲堂（**maṇḍapa**）。”\n- 国王在 Meghavaṇṇābhaya 大臣的僧院遗址上，建造了一座如同第一次结集时 Ajātasattu 王所建那样的讲堂。\n\n### Ariṭṭha 尊者诵述 Vinaya\n1. **六万八千位比丘**聚集于 Thūpārāma。Mahinda 尊者的座位面向南方，Mahā Ariṭṭha 尊者的法座面向北方。\n2. 应 Mahinda 尊者之请，Ariṭṭha 尊者升上法座。以 Mahinda 尊者为首的**六十八位僧众首座大长老**环坐于法座四周。国王之幼弟 **Mattābhaya 尊者**亦言“我将肩负此任学习 Vinaya”，率五百位比丘一同入座。\n3. **在首个 Il（Kattika）自恣日**，Ariṭṭha 尊者诵出了 Vinaya 的因缘：“Tena samayena buddho bhagavā verañjāyaṃ viharati naḷerupucimandamūle。”天空轰鸣，非时闪电闪烁，诸天赞叹，大地震动。\n4. 他们如此弘扬了彰显导师慈悲、调伏身语行为的 **Vinaya Piṭaka**。他们在有生之年向众人传授，而后般涅槃。"
+          "b": "### 预示未来的地震\n国王与长老同行前往 Thūpārāma 时：\n1. **在 Lovāmahāpāya 遗址**，长老献花，大地震动 —— “未来此处将是僧团的 **布萨**（uposatha） 堂。”\n2. **在 Ambaṅgaṇa 遗址**，种下一颗芒果核，大地震动 —— “未来此处将是名为 ‘Ambaṅgaṇa’ 的僧团集会之地。”\n3. **在 Mahācetiya 遗址**，供养 **campaka**（瞻波）花，大地震动 —— “未来此处将建起无与伦比的大佛塔。”国王说“由我来建造吧”，长老说：“您尚有许多其他事务；您的孙辈 **Duṭṭhagāmaṇī Abhaya** 将会建造它。”国王遂立起一根十二肘高的石柱记录此事。\n\n### 何时才算扎根？\n!! 国王：“尊者，sāsana 是否已安立于兰卡？”——长老：“已经安立了，大王；但它的根尚未扎深。”——“何时才会扎根？”——“**当兰卡父母所生于兰卡之子，在兰卡出家，在兰卡学习 Vinaya，并在兰卡诵述 Vinaya 之日，sāsana 便算扎根了。**”\n\n- “有这样的比丘吗？”——“**Mahā Ariṭṭha 比丘**能胜任此事。”——“我该怎么做？”——“适合建造一座讲堂（**maṇḍapa**）。”\n- 国王在 Meghavaṇṇābhaya 大臣的僧院遗址上，建造了一座如同第一次结集时 Ajātasattu 王所建那样的讲堂。\n\n### Ariṭṭha 尊者诵述 Vinaya\n1. **六万八千位比丘**聚集于 Thūpārāma。Mahinda 尊者的座位面向南方，Mahā Ariṭṭha 尊者的法座面向北方。\n2. 应 Mahinda 尊者之请，Ariṭṭha 尊者升上法座。以 Mahinda 尊者为首的**六十八位僧众首座大长老**环坐于法座四周。国王之幼弟 **Mattābhaya 尊者**亦言“我将肩负此任学习 Vinaya”，率五百位比丘一同入座。\n3. **在首个 Il（Kattika）自恣日**，Ariṭṭha 尊者诵出了 Vinaya 的因缘：“Tena samayena buddho bhagavā verañjāyaṃ viharati naḷerupucimandamūle。”天空轰鸣，非时闪电闪烁，诸天赞叹，大地震动。\n4. 他们如此弘扬了彰显导师慈悲、调伏身语行为的 **Vinaya Piṭaka**。他们在有生之年向众人传授，而后般涅槃。"
         },
         {
           "h": "兰卡的师资传承",
