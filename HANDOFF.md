@@ -30,6 +30,7 @@ The app is a static, offline-capable (PWA) **Sinhala study app for the Bhikkhu P
 - **SD1 Sukkavissaṭṭhi** done: `data/sanghadisesa1.js` (`window.S1`, `key: 'S1'`) and `data/kv-s1-pali.js` (`window.KV_S1`). Sinhala only so far (EN/ZH/HI fall back to Sinhala).
 - **SD2 Kāyasaṃsagga** done (same shape): `data/sanghadisesa2.js` (`window.S2`), `data/kv-s2-pali.js` (`window.KV_S2`); short story in `story-short.js`; pipeline in `pipeline/s2/b/` (`build.py` reuses the last 8 of the 17 aspects from SD1's built file). Sp digressions on what a monk may not touch (anāmāsa, Sp ¶49–57) were left out on purpose, following NS's trimming of SD1.
 - **SD3 Duṭṭhullavācā** done: `data/sanghadisesa3.js` (`window.S3`), `data/kv-s3-pali.js` (`window.KV_S3`); short story in `story-short.js`; pipeline in `pipeline/s3/b/`. Pada table holds only the real padabhājanīya (11 rows); the āpatti matrix (286–287) sits in a leading vinita group as ක–ඞ points. Sp cards only where they add a ruling (no disputes). Samuṭṭhāna differs from SD1/SD2 (tisamuṭṭhāna; kāya+vacī kamma), so its s17 entries are written afresh.
+- **SD4 Attakāmapāricariya** done: `data/sanghadisesa4.js` (`window.S4`), `data/kv-s4-pali.js` (`window.KV_S4`); short story in `story-short.js`; pipeline in `pipeline/s4/b/`. One Sp card only (methuna-linked wording). 7 vinītavatthu in one table. Samuṭṭhāna as SD3.
 - Rules 2–13 are in NAV with `soon: true`.
 - The user plans an **English translation** and will give a separate prompt for it.
 
