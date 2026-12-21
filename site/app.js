@@ -810,7 +810,7 @@ const applyLang = () => {
   document.querySelectorAll('[data-i18n-label]').forEach(e => e.setAttribute('aria-label', tr(e.dataset.i18nLabel)));
   $('langSeg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
 };
-const setLang = l => { lang = l; store.set('pm-lang-chosen', '1'); INDEX = null; store.set('pm-lang', l); applyLang(); const p = main.dataset.page; main.dataset.page = ''; const y = scrollY; route(); if (p) scrollTo(0, y); };
+const setLang = l => { lang = l; store.set('pm-lang-chosen', '1'); window.pmAsk && window.pmAsk(); setZip(); INDEX = null; store.set('pm-lang', l); applyLang(); const p = main.dataset.page; main.dataset.page = ''; const y = scrollY; route(); if (p) scrollTo(0, y); };
 // පළමු වරට විවෘත කළ විට භාෂාව තෝරන popup එක (සැකසුම් තුළින් පසුව වෙනස් කළ හැක)
 const LANG_CHOICES = [['si', 'සිංහල'], ['en', 'English'], ['zh', '中文'], ['hi', 'हिन्दी'], ['ja', '日本語'], ['id', 'Bahasa Indonesia'], ['ru', 'Русский']];
 if (!store.get('pm-lang-chosen')) {
@@ -906,8 +906,11 @@ const showInstallHelp = () => {
 $('installHelpBtn').addEventListener('click', showInstallHelp);
 $('imClose').addEventListener('click', () => $('installModal').hidden = true);
 $('installModal').addEventListener('click', e => { if (e.target.id === 'installModal') $('installModal').hidden = true; });
-if (location.protocol === 'file:') $('zipLink').hidden = true;
-else if (!/github\.io$|^localhost$|^127\./.test(location.hostname)) $('zipLink').href = 'https://forestmonastery.github.io/Patimokkha/kv-study-offline.zip';
+const setZip = () => {
+  const n = lang === 'si' ? 'kv-study-offline.zip' : `kv-study-offline-${lang}.zip`;
+  $('zipLink').href = !/github\.io$|^localhost$|^127\./.test(location.hostname) ? 'https://forestmonastery.github.io/Patimokkha/' + n : n;
+};
+if (location.protocol === 'file:') $('zipLink').hidden = true; else setZip();
 
 // ───────── Offline හා ස්වයංක්‍රීය යාවත්කාලීන කිරීම ─────────
 const updStatus = m => $('updStatus').textContent = m;
@@ -915,7 +918,7 @@ const fmtDate = d => new Date(d).toLocaleString(LX[lang] ? LX[lang].loc : lang =
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   navigator.serviceWorker.register('sw.js').then(reg => {
     const sw = () => navigator.serviceWorker.controller || reg.active;
-    const ask = () => sw()?.postMessage({ type: 'check' });
+    const ask = () => sw()?.postMessage({ type: 'check', lang }); window.pmAsk = ask;
     navigator.serviceWorker.addEventListener('message', ({ data }) => {
       if (data.type === 'status') updStatus((LX[lang] ? LX[lang].msg.ready : lang === 'zh' ? '可离线使用 · 版本 ' : lang === 'hi' ? 'ऑफ़लाइन उपयोग के लिए तैयार · संस्करण ' : lang === 'en' ? 'Offline ready · version ' : 'Offline භාවිතයට සූදානම් · අනුවාදය ') + data.v + (data.t ? ` · ${fmtDate(data.t)}` : ''));
       // පිටුව විවෘත කළ විගසම යාවත්කාලීනයක් ලැබුණොත් ස්වයංක්‍රීයව නැවුම් කරයි; පසුව නම් බොත්තමක් පෙන්වයි
@@ -927,7 +930,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     navigator.serviceWorker.ready.then(() => { sw()?.postMessage({ type: 'status' }); ask(); });
     addEventListener('online', ask);
     setInterval(ask, 30 * 60 * 1000);
-    $('updBtn').addEventListener('click', () => { sw() ? sw().postMessage({ type: 'check', manual: true }) : reg.update(); });
+    $('updBtn').addEventListener('click', () => { sw() ? sw().postMessage({ type: 'check', manual: true, lang }) : reg.update(); });
   }).catch(() => { $('updBtn').hidden = true; });
 } else { $('updBtn').hidden = true; updStatus(location.protocol === 'file:' ? (LX[lang] ? LX[lang].msg.zip : lang === 'zh' ? '离线副本（ZIP）。' : lang === 'hi' ? 'ऑफ़लाइन प्रति (ZIP)।' : lang === 'en' ? 'Offline copy (ZIP).' : 'Offline පිටපත (ZIP).') : ''); }
 

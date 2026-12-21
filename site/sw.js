@@ -9,11 +9,20 @@ const getVer = async () => { const r = await (await caches.open(META)).match(MKE
 const setVer = async v => (await caches.open(META)).put(MKEY, new Response(JSON.stringify(v), { headers: { 'content-type': 'application/json' } }));
 const fetchVer = async () => { const r = await fetch(abs('version.json'), { cache: 'no-store' }); if (!r.ok) throw new Error('version'); return r.json(); };
 
+// තෝරාගත් භාෂාවේ පරිවර්තන ගොනු පමණක් බාගනී (සිංහල මූලික ගොනු සැමවිටම)
+const LKEY = './__lang__';
+const getLang = async () => { const r = await (await caches.open(META)).match(LKEY); return r ? r.text() : 'si'; };
+const setLang = async l => (await caches.open(META)).put(LKEY, new Response(l));
+const FONT_LANG = { 'fonts/noto-sans-jp-ui.woff2': 'ja', 'fonts/noto-sans-cyrillic.woff2': 'ru', 'fonts/noto-sans-devanagari.woff2': 'hi' };
+const wanted = (f, lang) => { const m = /^data\/.*-(en|zh|hi|ja|id|ru)\.js$/.exec(f); return m ? m[1] === lang : !(f in FONT_LANG) || FONT_LANG[f] === lang; };
+
 async function sync(full) {
+  const lang = await getLang();
   const nv = await fetchVer(), ov = full ? null : await getVer();
   const cache = await caches.open(CACHE);
   const changed = [];
   for (const [f, h] of Object.entries(nv.files)) {
+    if (!wanted(f, lang)) { await cache.delete(abs(f)); continue; }
     const have = ov && ov.files[f] === h && await cache.match(abs(f));
     if (have) continue;
     const r = await fetch(abs(f) + '?h=' + h, { cache: 'no-store' });
@@ -34,7 +43,7 @@ let busy = null;
 self.addEventListener('message', e => {
   const d = e.data || {};
   if (d.type === 'status') getVer().then(v => v && e.source.postMessage({ type: 'status', v: v.v, t: v.t }));
-  if (d.type === 'check' && !busy) busy = sync(false).then(async r => {
+  if (d.type === 'check' && !busy) busy = (d.lang ? setLang(d.lang) : Promise.resolve()).then(() => sync(false)).then(async r => {
     if (r.changed.length && !r.first) await tell({ type: 'updated', files: r.changed, v: r.v.v });
     else e.source.postMessage({ type: 'uptodate', manual: d.manual });
     await tell({ type: 'status', v: r.v.v, t: r.v.t });
