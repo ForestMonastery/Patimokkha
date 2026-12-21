@@ -552,3 +552,10 @@ html:is([lang="vi"],[lang="ja"],[lang="id"],[lang="ru"]) h3.sec .tt{white-space:
 #langSeg{grid-auto-flow:row;grid-template-columns:repeat(4,1fr)}
 #langSeg button{padding:8px 2px;font-size:13.5px;line-height:1.25;overflow-wrap:anywhere}
 @media(max-width:520px){html:is([lang="vi"],[lang="ja"],[lang="id"],[lang="ru"]) .tabs:not(.bn) .tabbtn{flex:1 1 auto;font-size:14px;padding-inline:3px;letter-spacing:0}}
+
+.langpop{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.langpop .lp-box{background:var(--bg,#fff);color:var(--fg,#222);border-radius:14px;padding:22px 20px;max-width:420px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.langpop h2{font-size:1.1rem;margin:0 0 14px;text-align:center}
+.langpop .lp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.langpop button{padding:12px 8px;font-size:1rem;border:1px solid var(--line,#c9c2b4);border-radius:10px;background:transparent;color:inherit;cursor:pointer}
+.langpop button:hover,.langpop button:focus-visible{background:var(--sd,#b8860b);color:#fff}

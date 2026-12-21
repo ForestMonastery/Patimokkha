@@ -41,8 +41,8 @@ const PAGE_DATA = { 'parajika-1': () => [window.P1, window.KV_P1], 'parajika-2':
 // page id → id prefix / data key: 'parajika-3' → 'p3', 'sanghadisesa-1' → 's1'
 const pkey = id => (id.startsWith('sanghadisesa') ? 's' : 'p') + id.split('-')[1];
 const ruleKey = P => P.key || 'P' + P.no;
-const tocFor = id => PAGE_DATA[id] ? TOC(pkey(id)) : id === 'bahira-nidana' && window.BN ? window.BN.tabs.map((t, i) => [`bn-${t.k}`, `${i + 1}. ${((lang === 'zh' ? window.BN_ZH : lang === 'hi' ? window.BN_HI : lang !== 'si' && window.BN_EN) || { tabs: [] }).tabs[i]?.t || t.t}`])
-  : id === 'nidana-uddesa' && window.NID ? [['nid-text', lang === 'zh' && window.NID_ZH ? '1. 序分原文（Nidāna）' : lang === 'hi' && window.NID_HI ? '1. निदान पाठ' : lang !== 'si' && window.NID_EN ? '1. The Nidāna text' : '1. නිදාන පාඨය'], ...window.NID.kvGroups.map((g, i) => [`nid-kv-${i + 1}`, `2.${i + 1} ${((lang === 'zh' && window.NID_ZH) || (lang === 'hi' && window.NID_HI) || (lang !== 'si' && window.NID_EN) || { kvGroups: [] }).kvGroups[i]?.h || g.h}`])] : null;
+const tocFor = id => PAGE_DATA[id] ? TOC(pkey(id)) : id === 'bahira-nidana' && window.BN ? window.BN.tabs.map((t, i) => [`bn-${t.k}`, `${i + 1}. ${((lang === 'zh' ? window.BN_ZH : lang === 'hi' ? window.BN_HI : (LX[lang] && window[`BN_${lang.toUpperCase()}`]) || (lang === 'en' && window.BN_EN)) || { tabs: [] }).tabs[i]?.t || t.t}`])
+  : id === 'nidana-uddesa' && window.NID ? [['nid-text', lang === 'zh' && window.NID_ZH ? '1. 序分原文（Nidāna）' : lang === 'hi' && window.NID_HI ? '1. निदान पाठ' : (LX[lang] && window[`NID_${lang.toUpperCase()}`]) || (lang === 'en' && window.NID_EN) ? ux('1. The Nidāna text') : '1. නිදාන පාඨය'], ...window.NID.kvGroups.map((g, i) => [`nid-kv-${i + 1}`, `2.${i + 1} ${((lang === 'zh' && window.NID_ZH) || (lang === 'hi' && window.NID_HI) || (LX[lang] && window[`NID_${lang.toUpperCase()}`]) || (lang === 'en' && window.NID_EN) || { kvGroups: [] }).kvGroups[i]?.h || g.h}`])] : null;
 
 // ───────── සලකුණු → HTML ─────────
 let tr = s => s, trPage = h => h;
@@ -207,11 +207,11 @@ const KIND = { par: 'පාරාජිකා', thu: 'ථුල්ලච්ච�
 function pageRule(P, KV) {
   const K = ruleKey(P), x = K.toLowerCase(), SD = K[0] === 'S';
   // English / Chinese / Hindi: text from window.PN_EN / window.PN_ZH / window.PN_HI (same indexes as PN); Pāḷi stays as it is. Rules without it stay Sinhala (or English for zh/hi).
-  const Z = lang === 'zh' && window[`${K}_ZH`], H = lang === 'hi' && window[`${K}_HI`], E = Z || H || (lang !== 'si' && window[`${K}_EN`]), T = (si, en, zh, hi) => Z && zh != null ? zh : H && hi != null ? hi : E ? ux(en) : si;
+  const Z = lang === 'zh' && window[`${K}_ZH`], H = lang === 'hi' && window[`${K}_HI`], G = LX[lang] && window[`${K}_${lang.toUpperCase()}`], E = Z || H || G || (lang === 'en' && window[`${K}_EN`]), T = (si, en, zh, hi) => Z && zh != null ? zh : H && hi != null ? hi : E ? ux(en) : si;
   if (E) P = enOver(P, E);
   const SRC = (c, si, en, zh, hi) => `<p class="secsrc">${T('මූලාශ්‍රය', 'Source', '出处', 'स्रोत')}: <span style="color:var(--${c});font-weight:700">${T(si, en, zh, hi)}</span></p>`;
   const CANON = SRC('canon', 'පාරාජිකපාළි', 'Pārājikapāḷi (canonical text)', '《波罗夷巴利》（Pārājikapāḷi 原文）', 'पाराजिकपाळि (मूल पालि पाठ)'), KVSRC = SRC('kv', 'කඞ්ඛාවිතරණී අට්ඨකථා', 'Kaṅkhāvitaraṇī Commentary', '《疑惑度脱》（Kaṅkhāvitaraṇī）', 'कङ्खावितरणी अट्ठकथा');
-  let h = (E && !Z && !H ? zhNote() : '') + `<p class="eyebrow">${E && LX[lang] ? LX[lang].rule(tr(SD ? 'සංඝාදිසේස උද්දේසය' : 'පාරාජික උද්දේසය'), P.title, P.no, SD ? 13 : 4) : SD ? T(`සංඝාදිසේස උද්දේසය · ${P.title} (ශික්ෂාපද ${P.no} / 13)`, `Saṅghādisesa Uddesa · ${P.title} (training rule ${P.no} of 13)`, `Saṅghādisesa 诵出 · ${P.title}（第 ${P.no} / 13 条学处）`, `संघादिसेस उद्देस · ${P.title} (सिक्खापद ${P.no} / 13)`) : T(`පාරාජික උද්දේසය · ${P.title} (ශික්ෂාපද ${P.no} / 4)`, `Pārājika Uddesa · ${P.title} (training rule ${P.no} of 4)`, `Pārājika 诵出 · ${P.title}（第 ${P.no} / 4 条学处）`, `पाराजिक उद्देस · ${P.title} (सिक्खापद ${P.no} / 4)`)}</p>
+  let h = (E && !Z && !H && !G ? zhNote() : '') + `<p class="eyebrow">${E && LX[lang] ? LX[lang].rule(tr(SD ? 'සංඝාදිසේස උද්දේසය' : 'පාරාජික උද්දේසය'), P.title, P.no, SD ? 13 : 4) : SD ? T(`සංඝාදිසේස උද්දේසය · ${P.title} (ශික්ෂාපද ${P.no} / 13)`, `Saṅghādisesa Uddesa · ${P.title} (training rule ${P.no} of 13)`, `Saṅghādisesa 诵出 · ${P.title}（第 ${P.no} / 13 条学处）`, `संघादिसेस उद्देस · ${P.title} (सिक्खापद ${P.no} / 13)`) : T(`පාරාජික උද්දේසය · ${P.title} (ශික්ෂාපද ${P.no} / 4)`, `Pārājika Uddesa · ${P.title} (training rule ${P.no} of 4)`, `Pārājika 诵出 · ${P.title}（第 ${P.no} / 4 条学处）`, `पाराजिक उद्देस · ${P.title} (सिक्खापद ${P.no} / 4)`)}</p>
   <h2 class="title">${esc(P.name)}</h2>`;
 
   // ── පටිති 3 ──
@@ -265,10 +265,10 @@ function pageRule(P, KV) {
 // ───────── බාහිර නිදානය ─────────
 function pageBN(B) {
   // English / Chinese / Hindi: text from window.BN_EN / window.BN_ZH / window.BN_HI (same indexes as BN); Pāḷi boxes stay as they are.
-  const Z = lang === 'zh' && window.BN_ZH, H = lang === 'hi' && window.BN_HI, E = Z || H || (lang !== 'si' && window.BN_EN), eT = (ti, si) => E && E.tabs[ti] && (si == null ? E.tabs[ti] : E.tabs[ti].secs[si]);
+  const Z = lang === 'zh' && window.BN_ZH, H = lang === 'hi' && window.BN_HI, G = LX[lang] && window[`BN_${lang.toUpperCase()}`], E = Z || H || G || (lang === 'en' && window.BN_EN), eT = (ti, si) => E && E.tabs[ti] && (si == null ? E.tabs[ti] : E.tabs[ti].secs[si]);
   const L = (si, en, zh, hi) => Z ? zh : H ? hi : E ? ux(en) : si;
   const spP = p => p ? `<details class="pali spp"><summary>${L('සමන්තපාසාදිකා පාළි පාඨය', 'Samantapāsādikā Pāḷi text', 'Samantapāsādikā 巴利原文', 'समन्तपासादिका पालि पाठ')}<small>${pTxt('බාහිරනිදානකථා')}</small></summary><div class="palibox">${paliInline(p)}</div></details>` : '';
-  let h = (E && !Z && !H ? zhNote() : '') + `<p class="eyebrow">${L('හැඳින්වීම', 'Introduction', '引言', 'परिचय')}</p><h2 class="title">${E ? esc(E.title) : 'බාහිර නිදානය'}</h2>
+  let h = (E && !Z && !H && !G ? zhNote() : '') + `<p class="eyebrow">${L('හැඳින්වීම', 'Introduction', '引言', 'परिचय')}</p><h2 class="title">${E ? esc(E.title) : 'බාහිර නිදානය'}</h2>
   <p class="secsrc">${L('මූලාශ්‍රය', 'Source', '出处', 'स्रोत')}: <span style="color:var(--sp);font-weight:700">${L('සමන්තපාසාදිකා අට්ඨකථා · බාහිරනිදානකථා', 'Samantapāsādikā Commentary · Bāhiranidānakathā', '《普端严》（Samantapāsādikā）· Bāhiranidānakathā', 'समन्तपासादिका अट्ठकथा · बाहिरनिदानकथा')}</span></p>
   <div class="spx">${blocks(E ? E.intro.b : B.intro.b)}</div>${spP(B.intro.p)}`;
   h += `<div class="tabs bn" role="tablist">${B.tabs.map((t0, i) => { const t = eT(i) || t0; return `<button role="tab" class="tabbtn" data-t="${t0.k}" title="${esc(t.t)}" aria-selected="${i === 0}"><span class="tn">${i + 1}</span><span class="tl">${esc(t.st || t.t)}</span><span class="ts">${esc(t.ss || t.st || t.t)}</span></button>`; }).join('')}</div>`;
@@ -283,10 +283,10 @@ function pageBN(B) {
 // ───────── නිදාන උද්දේසය ─────────
 function pageNid(N, KV) {
   // English / Chinese / Hindi: text from window.NID_EN / window.NID_ZH / window.NID_HI (same indexes as NID); Pāḷi stays as it is.
-  const Z = lang === 'zh' && window.NID_ZH, H = lang === 'hi' && window.NID_HI, E = Z || H || (lang !== 'si' && window.NID_EN);
+  const Z = lang === 'zh' && window.NID_ZH, H = lang === 'hi' && window.NID_HI, G = LX[lang] && window[`NID_${lang.toUpperCase()}`], E = Z || H || G || (lang === 'en' && window.NID_EN);
   const L = (si, en, zh, hi) => Z ? zh : H ? hi : E ? ux(en) : si;
   const rng = a => a.length > 1 ? `§ ${a[0] + 1}–${a[a.length - 1] + 1}` : `§ ${a[0] + 1}`;
-  let h = (E && !Z && !H ? zhNote() : '') + `<p class="eyebrow">${L('භික්ඛු පාතිමොක්ඛය', 'Bhikkhu Pātimokkha', '比丘波罗提木叉（Bhikkhu Pātimokkha）', 'भिक्खु पातिमोक्ख')}</p><h2 class="title">${E ? esc(E.title) : 'නිදාන උද්දේසය'}</h2>
+  let h = (E && !Z && !H && !G ? zhNote() : '') + `<p class="eyebrow">${L('භික්ඛු පාතිමොක්ඛය', 'Bhikkhu Pātimokkha', '比丘波罗提木叉（Bhikkhu Pātimokkha）', 'भिक्खु पातिमोक्ख')}</p><h2 class="title">${E ? esc(E.title) : 'නිදාන උද්දේසය'}</h2>
   <div class="tabs" role="tablist"><button role="tab" class="tabbtn" data-t="text" aria-selected="true">${tr('නිදාන පාඨය')}</button><button role="tab" class="tabbtn" data-t="kv" aria-selected="false">${tr('කඞ්ඛාවිතරණී')}</button></div>
   <section class="tab" data-tab="text"><h3 class="sec" id="nid-text"><span class="n">1</span>${L('නිදාන පාඨය', 'The Nidāna text', '序分原文（Nidāna）', 'निदान पाठ')}</h3><p class="secsrc">${L('මූලාශ්‍රය', 'Source', '出处', 'स्रोत')}: <span style="color:var(--canon);font-weight:700">${L('භික්ඛු පාතිමොක්ඛ පාළිය · නිදානුද්දෙසො', 'Bhikkhu Pātimokkha Pāḷi · Nidānuddeso', 'Bhikkhu Pātimokkha 巴利原文 · Nidānuddeso', 'भिक्खु पातिमोक्ख पाळि · निदानुद्देसो')}</span></p>
   ${N.text.map((t, i) => { const y = E && E.text[i] || t; return `<div class="rule"><div class="lab">${esc(y.lab)}</div><div class="p">${paliInline(t.p).replace(/\n/g, '<br>')}</div><div class="s">${blocks(y.s)}</div></div>`; }).join('')}</section>
@@ -800,11 +800,18 @@ const applyLang = () => {
   document.querySelectorAll('[data-i18n]').forEach(e => e.textContent = tr(e.dataset.i18n));
   document.querySelectorAll('[data-i18n-ph]').forEach(e => e.placeholder = tr(e.dataset.i18nPh));
   document.querySelectorAll('[data-i18n-label]').forEach(e => e.setAttribute('aria-label', tr(e.dataset.i18nLabel)));
-  $('langBtn').textContent = LX[lang] ? LX[lang].btn : lang === 'zh' ? '中' : lang === 'hi' ? 'हि' : lang === 'en' ? 'EN' : 'සිං';
   $('langSeg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
 };
 const setLang = l => { lang = l; INDEX = null; store.set('pm-lang', l); applyLang(); const p = main.dataset.page; main.dataset.page = ''; const y = scrollY; route(); if (p) scrollTo(0, y); };
-$('langBtn').addEventListener('click', () => { const L = ['si', 'en', 'zh', 'hi', ...Object.keys(LX)]; setLang(L[(L.indexOf(lang) + 1) % L.length]); });
+// පළමු වරට විවෘත කළ විට භාෂාව තෝරන popup එක (සැකසුම් තුළින් පසුව වෙනස් කළ හැක)
+const LANG_CHOICES = [['si', 'සිංහල'], ['en', 'English'], ['zh', '中文'], ['hi', 'हिन्दी'], ['ja', '日本語'], ['id', 'Bahasa Indonesia'], ['ru', 'Русский']];
+if (!store.get('pm-lang')) {
+  const ov = document.createElement('div');
+  ov.className = 'langpop'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
+  ov.innerHTML = '<div class="lp-box"><h2>භාෂාව තෝරන්න · Choose language</h2><div class="lp-grid">' + LANG_CHOICES.map(([c, n]) => `<button type="button" data-lp="${c}">${n}</button>`).join('') + '</div></div>';
+  ov.addEventListener('click', e => { const b = e.target.closest('[data-lp]'); if (!b) return; setLang(b.dataset.lp); ov.remove(); });
+  document.body.appendChild(ov);
+}
 $('langSeg').addEventListener('click', e => { const b = e.target.closest('[data-lang]'); if (b) setLang(b.dataset.lang); });
 
 // අකුරු ප්‍රමාණය
@@ -969,13 +976,13 @@ const buildIndex = () => {
   if (window.BN) {
     add('bahira-nidana', 'main', nm('bahira-nidana'), nm('bahira-nidana'), window.BN.intro.b, window.BN.intro.p);
     window.BN.tabs.forEach((t, ti) => t.secs.forEach((x, si) => add('bahira-nidana', `bn-${t.k}-${si + 1}`, `${nm('bahira-nidana')} › ${t.t}`, `${ti + 1}.${si + 1} ${x.h}`, x.b, x.p)));
-    const Z = lang === 'zh' && window.BN_ZH || lang === 'hi' && window.BN_HI;
+    const Z = lang === 'zh' && window.BN_ZH || lang === 'hi' && window.BN_HI || LX[lang] && window[`BN_${lang.toUpperCase()}`];
     if (Z) { add('bahira-nidana', 'main', nm('bahira-nidana'), Z.title, Z.intro.b); Z.tabs.forEach((t, ti) => t.secs.forEach((x, si) => add('bahira-nidana', `bn-${window.BN.tabs[ti].k}-${si + 1}`, `${nm('bahira-nidana')} › ${t.t}`, `${ti + 1}.${si + 1} ${x.h}`, x.b))); }
   }
   if (window.NID) {
     window.NID.text.forEach(t => add('nidana-uddesa', 'nid-text', nm('nidana-uddesa'), t.lab, t.s, t.p));
     window.NID.kvGroups.forEach((g, gi) => g.items.forEach(it => add('nidana-uddesa', `kv-${it.i[0] + 1}`, `${nm('nidana-uddesa')} › ${g.h}`, it.t, it.s, it.i.map(i => window.KV_N[i].t).join(' '))));
-    const Z = lang === 'zh' && window.NID_ZH || lang === 'hi' && window.NID_HI;
+    const Z = lang === 'zh' && window.NID_ZH || lang === 'hi' && window.NID_HI || LX[lang] && window[`NID_${lang.toUpperCase()}`];
     if (Z) { Z.text.forEach(t => add('nidana-uddesa', 'nid-text', nm('nidana-uddesa'), t.lab, t.s)); Z.kvGroups.forEach((g, gi) => g.items.forEach((it, ii) => add('nidana-uddesa', `kv-${window.NID.kvGroups[gi].items[ii].i[0] + 1}`, `${nm('nidana-uddesa')} › ${g.h}`, it.t, it.s))); }
   }
   for (const [pg, f] of Object.entries(PAGE_DATA)) {
@@ -986,7 +993,7 @@ const buildIndex = () => {
     P.kvGroups.forEach(g => g.items.forEach(it => add(pg, `kv-${it.i + 1}`, `${c} › ${g.h}`, it.t, it.s, KV[it.i].t)));
     [...(P.padaSp || []), ...(P.kvSp || []), ...P.stories.flatMap(s => s.sp || []), ...(P.vinita || []).flatMap(g => g.sp || [])].forEach(n => add(pg, n.kv >= 0 ? `kv-${n.kv + 1}` : `${x}-kv`, `${c} › සමන්තපාසාදිකා`, n.t, n.s, n.p));
     P.s17.forEach((r, i) => add(pg, `${x}-s17`, `${c} › ${tr('සප්තදසාකාරය')}`, `${i + 1}. ${r.t}`, r.s, r.p));
-    const Z = lang === 'zh' && window[`${K}_ZH`] || lang === 'hi' && window[`${K}_HI`];
+    const Z = lang === 'zh' && window[`${K}_ZH`] || lang === 'hi' && window[`${K}_HI`] || LX[lang] && window[`${K}_${lang.toUpperCase()}`];
     if (Z) {
       const Q = enOver(P, Z);
       Q.stories.forEach(st => add(pg, `${x}-st-${st.id}`, `${c} › ${tr('කථා වස්තුව')}`, st.title, st.stages.map(sg => sg.h + ' ' + sg.b).join(' ') + ' ' + st.rule.s));
