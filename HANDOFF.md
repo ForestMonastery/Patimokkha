@@ -38,6 +38,7 @@ The app is a static, offline-capable (PWA) **Sinhala study app for the Bhikkhu P
 - **SD9 Dutiyaduṭṭhadosa** done: `data/sanghadisesa9.js` (`window.S9`), `data/kv-s9-pali.js`; one story (3 stages, the goat); pada = 20 rows incl. the ten lesas; vinita = 1 group (aññabhāgiya/tabbhāgiya adhikaraṇa, the ten lesas, āpattilesa, anāpatti) + 1 Sp card; aṅgas = SD8's five plus the lesa; pipeline in `pipeline/s9/b/`.
 - **SD10 Saṅghabheda** done: `sanghadisesa10.js` (`window.S10`), `kv-s10-pali.js`; one story (3 stages); pada = 7 rows; vinita = 1 group (how to speak to him, the ñatti-catuttha samanubhāsana, āpatti counting, saññā table, anāpatti) + 1 Sp card; four aṅgas, anāṇattika; pipeline in `pipeline/s10/b/`. SD11–13 reuse the same samanubhāsana structure.
 - **SD11 භෙදානුවත්තක** — 2 stages, 7 pada rows, 1 vinita group, KV 2 items, s17 (10 aspects). Unpushed until NS approves.
+- **SD12 දුබ්බච** — 2 stages, 7 pada rows, 1 vinita group, KV 2 items, s17 (10 aspects). Unpushed until NS approves.
 - Rules 2–13 are in NAV with `soon: true`.
 - The user plans an **English translation** and will give a separate prompt for it.
 
