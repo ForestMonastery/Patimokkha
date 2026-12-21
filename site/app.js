@@ -304,6 +304,7 @@ function pageNid(N, KV) {
 }
 
 // ───────── මුල් පිටුව ─────────
+const UDN = { 'පාරාජික': 'Pārājika', 'සංඝාදිසේස': 'Saṅghādisesa', 'අනියත': 'Aniyata', 'නිස්සග්ගිය පාචිත්තිය': 'Nissaggiya Pācittiya', 'පාචිත්තිය': 'Pācittiya', 'පාටිදේසනීය': 'Pāṭidesanīya', 'සේඛිය': 'Sekhiya', 'අධිකරණසමථ': 'Adhikaraṇasamatha' };
 const UDDESA = [
   ['පාරාජික', 4, 'parajika-uddesa', 4], ['සංඝාදිසේස', 13, 'sanghadisesa-uddesa', 13], ['අනියත', 2], ['නිස්සග්ගිය පාචිත්තිය', 30],
   ['පාචිත්තිය', 92], ['පාටිදේසනීය', 4], ['සේඛිය', 75], ['අධිකරණසමථ', 7],
@@ -335,7 +336,7 @@ function pageHome() {
 
   ${secH(tr('භික්ඛු පාතිමොක්ඛය'), 'kv')}
   ${feat('nidana-uddesa', tr('නිදාන උද්දේසය'), T('නිදාන පාඨය සහ කඞ්ඛාවිතරණී නිදානවණ්ණනාව', 'The Nidāna text and the Kaṅkhāvitaraṇī commentary'), 'wheel')}
-  <div class="hm-grid">${UDDESA.filter(u => u[2] !== 'sanghadisesa-uddesa' || sdRules.length).map(([n, c, id, d]) => { const ready = d > 0, inner = `<span class="hm-n">${c}</span><b>${esc(n)}</b><small>${T('සික්ඛාපද', 'rules')} ${c}</small><span class="hm-st${ready ? ' on' : ''}">${ready ? `${d} / ${c} ${T('සූදානම්', 'ready')}` : tr('ළඟදී')}</span>`; return id ? `<a class="hm-c${ready ? '' : ' off'}" href="#${id}">${inner}</a>` : `<div class="hm-c off">${inner}</div>`; }).join('')}</div>
+  <div class="hm-grid">${UDDESA.filter(u => u[2] !== 'sanghadisesa-uddesa' || sdRules.length).map(([n, c, id, d]) => { const ready = d > 0, inner = `<span class="hm-n">${c}</span><b>${esc(T(n, UDN[n] || n))}</b><small>${T('සික්ඛාපද', 'rules')} ${c}</small><span class="hm-st${ready ? ' on' : ''}">${ready ? `${d} / ${c} ${T('සූදානම්', 'ready')}` : tr('ළඟදී')}</span>`; return id ? `<a class="hm-c${ready ? '' : ' off'}" href="#${id}">${inner}</a>` : `<div class="hm-c off">${inner}</div>`; }).join('')}</div>
 
   ${secH(T('වර්ණ සංකේත', 'Colour key'), 'pali')}
   <div class="hm-key">
