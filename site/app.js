@@ -21,7 +21,7 @@ const NAV = [
       { id: 'sanghadisesa-6', t: '6. කුටිකාර සික්ඛාපදය', pl: 'සඤ්ඤාචිකාය පන භික්ඛුනා කුටිං කාරයමානෙන අස්සාමිකං අත්තුද්දෙසං පමාණිකා කාරෙතබ්බා. තත්‍රිදං පමාණං – දීඝසො ද්වාදස විදත්ථියො, සුගතවිදත්ථියා; තිරියං සත්තන්තරා. භික්ඛූ අභිනෙතබ්බා වත්ථුදෙසනාය. තෙහි භික්ඛූහි වත්ථු දෙසෙතබ්බං – අනාරම්භං සපරික්කමනං. සාරම්භෙ චෙ භික්ඛු වත්ථුස්මිං අපරික්කමනෙ සඤ්ඤාචිකාය කුටිං කාරෙය්‍ය, භික්ඛූ වා අනභිනෙය්‍ය වත්ථුදෙසනාය, පමාණං වා අතික්කාමෙය්‍ය, සඞ්ඝාදිසෙසොති.' },
       { id: 'sanghadisesa-7', t: '7. විහාරකාර සික්ඛාපදය', pl: 'මහල්ලකං පන භික්ඛුනා විහාරං කාරයමානෙන සස්සාමිකං අත්තුද්දෙසං භික්ඛූ අභිනෙතබ්බා වත්ථුදෙසනාය. තෙහි භික්ඛූහි වත්ථු දෙසෙතබ්බං අනාරම්භං සපරික්කමනං. සාරම්භෙ චෙ භික්ඛු වත්ථුස්මිං අපරික්කමනෙ මහල්ලකං විහාරං කාරෙය්‍ය භික්ඛූ වා අනභිනෙය්‍ය වත්ථුදෙසනාය, සඞ්ඝාදිසෙසො.' },
       { id: 'sanghadisesa-8', t: '8. දුට්ඨදොස සික්ඛාපදය', pl: 'යො පන භික්ඛු භික්ඛුං දුට්ඨො දොසො අප්පතීතො අමූලකෙන පාරාජිකෙන ධම්මෙන අනුද්ධංසෙය්‍ය – ‘අප්පෙව නාම නං ඉමම්හා බ්‍රහ්මචරියා චාවෙය්‍ය’න්ති, තතො අපරෙන සමයෙන සමනුග්ගාහීයමානො වා අසමනුග්ගාහීයමානො වා අමූලකඤ්චෙව තං අධිකරණං හොති භික්ඛු ච දොසං පතිට්ඨාති, සඞ්ඝාදිසෙසො.' },
-      { id: 'sanghadisesa-9', t: '9. දුතියදුට්ඨදොස සික්ඛාපදය', soon: true },
+      { id: 'sanghadisesa-9', t: '9. දුතියදුට්ඨදොස සික්ඛාපදය', pl: 'යො පන භික්ඛු භික්ඛුං දුට්ඨො දොසො අප්පතීතො අඤ්ඤභාගියස්ස අධිකරණස්ස කිඤ්චිදෙසං ලෙසමත්තං උපාදාය පාරාජිකෙන ධම්මෙන අනුද්ධංසෙය්‍ය – ‘අප්පෙව නාම නං ඉමම්හා බ්‍රහ්මචරියා චාවෙය්‍ය’න්ති. තතො අපරෙන සමයෙන සමනුග්ගාහීයමානො වා අසමනුග්ගාහීයමානො වා අඤ්ඤභාගියඤ්චෙව තං අධිකරණං හොති කොචිදෙසො ලෙසමත්තො උපාදින්නො, භික්ඛු ච දොසං පතිට්ඨාති, සඞ්ඝාදිසෙසො.' },
       { id: 'sanghadisesa-10', t: '10. සඞ්ඝභෙද සික්ඛාපදය', soon: true },
       { id: 'sanghadisesa-11', t: '11. භෙදානුවත්තක සික්ඛාපදය', soon: true },
       { id: 'sanghadisesa-12', t: '12. දුබ්බච සික්ඛාපදය', soon: true },
@@ -37,7 +37,7 @@ const TOC = x => [
   [`${x}-kv`, 'කඞ්ඛාවිතරණී වර්ණනාව'],
   [`${x}-s17`, 'සප්තදසාකාරය'],
 ];
-const PAGE_DATA = { 'parajika-1': () => [window.P1, window.KV_P1], 'parajika-2': () => [window.P2, window.KV_P2], 'parajika-3': () => [window.P3, window.KV_P3], 'parajika-4': () => [window.P4, window.KV_P4], 'sanghadisesa-1': () => [window.S1, window.KV_S1], 'sanghadisesa-2': () => [window.S2, window.KV_S2], 'sanghadisesa-3': () => [window.S3, window.KV_S3], 'sanghadisesa-4': () => [window.S4, window.KV_S4], 'sanghadisesa-5': () => [window.S5, window.KV_S5], 'sanghadisesa-6': () => [window.S6, window.KV_S6], 'sanghadisesa-7': () => [window.S7, window.KV_S7], 'sanghadisesa-8': () => [window.S8, window.KV_S8] };
+const PAGE_DATA = { 'parajika-1': () => [window.P1, window.KV_P1], 'parajika-2': () => [window.P2, window.KV_P2], 'parajika-3': () => [window.P3, window.KV_P3], 'parajika-4': () => [window.P4, window.KV_P4], 'sanghadisesa-1': () => [window.S1, window.KV_S1], 'sanghadisesa-2': () => [window.S2, window.KV_S2], 'sanghadisesa-3': () => [window.S3, window.KV_S3], 'sanghadisesa-4': () => [window.S4, window.KV_S4], 'sanghadisesa-5': () => [window.S5, window.KV_S5], 'sanghadisesa-6': () => [window.S6, window.KV_S6], 'sanghadisesa-7': () => [window.S7, window.KV_S7], 'sanghadisesa-8': () => [window.S8, window.KV_S8], 'sanghadisesa-9': () => [window.S9, window.KV_S9] };
 // page id → id prefix / data key: 'parajika-3' → 'p3', 'sanghadisesa-1' → 's1'
 const pkey = id => (id.startsWith('sanghadisesa') ? 's' : 'p') + id.split('-')[1];
 const ruleKey = P => P.key || 'P' + P.no;
@@ -305,7 +305,7 @@ function pageNid(N, KV) {
 
 // ───────── මුල් පිටුව ─────────
 const UDDESA = [
-  ['පාරාජික', 4, 'parajika-uddesa', 4], ['සංඝාදිසේස', 13, 'sanghadisesa-uddesa', 8], ['අනියත', 2], ['නිස්සග්ගිය පාචිත්තිය', 30],
+  ['පාරාජික', 4, 'parajika-uddesa', 4], ['සංඝාදිසේස', 13, 'sanghadisesa-uddesa', 9], ['අනියත', 2], ['නිස්සග්ගිය පාචිත්තිය', 30],
   ['පාචිත්තිය', 92], ['පාටිදේසනීය', 4], ['සේඛිය', 75], ['අධිකරණසමථ', 7],
 ];
 function pageHome() {
@@ -394,6 +394,7 @@ const PAGES = {
   'sanghadisesa-6': () => pageRule(window.S6, window.KV_S6),
   'sanghadisesa-7': () => pageRule(window.S7, window.KV_S7),
   'sanghadisesa-8': () => pageRule(window.S8, window.KV_S8),
+  'sanghadisesa-9': () => pageRule(window.S9, window.KV_S9),
 };
 
 // ───────── පටුන ─────────
