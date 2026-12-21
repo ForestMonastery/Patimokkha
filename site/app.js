@@ -25,7 +25,7 @@ const TOC = n => [
 ];
 const PAGE_DATA = { 'parajika-1': () => [window.P1, window.KV_P1], 'parajika-2': () => [window.P2, window.KV_P2], 'parajika-3': () => [window.P3, window.KV_P3], 'parajika-4': () => [window.P4, window.KV_P4] };
 const tocFor = id => PAGE_DATA[id] ? TOC(id.slice(-1)) : id === 'bahira-nidana' && window.BN ? window.BN.tabs.map((t, i) => [`bn-${t.k}`, `${i + 1}. ${((lang === 'zh' ? window.BN_ZH : lang === 'en' && window.BN_EN) || { tabs: [] }).tabs[i]?.t || t.t}`])
-  : id === 'nidana-uddesa' && window.NID ? [['nid-text', '1. නිදාන පාඨය'], ...window.NID.kvGroups.map((g, i) => [`nid-kv-${i + 1}`, `2.${i + 1} ${(lang !== 'si' && window.NID_EN ? window.NID_EN.kvGroups[i] : g).h}`])] : null;
+  : id === 'nidana-uddesa' && window.NID ? [['nid-text', lang === 'zh' && window.NID_ZH ? '1. 序分原文（Nidāna）' : lang !== 'si' && window.NID_EN ? '1. The Nidāna text' : '1. නිදාන පාඨය'], ...window.NID.kvGroups.map((g, i) => [`nid-kv-${i + 1}`, `2.${i + 1} ${((lang === 'zh' && window.NID_ZH) || (lang !== 'si' && window.NID_EN) || { kvGroups: [] }).kvGroups[i]?.h || g.h}`])] : null;
 
 // ───────── සලකුණු → HTML ─────────
 let tr = s => s, trPage = h => h;
@@ -234,21 +234,22 @@ function pageBN(B) {
 
 // ───────── නිදාන උද්දේසය ─────────
 function pageNid(N, KV) {
-  // English: text from window.NID_EN (same indexes as NID); Pāḷi stays as it is.
-  const E = lang !== 'si' && window.NID_EN;
+  // English / Chinese: text from window.NID_EN / window.NID_ZH (same indexes as NID); Pāḷi stays as it is.
+  const Z = lang === 'zh' && window.NID_ZH, E = Z || (lang !== 'si' && window.NID_EN);
+  const L = (si, en, zh) => Z ? zh : E ? en : si;
   const rng = a => a.length > 1 ? `§ ${a[0] + 1}–${a[a.length - 1] + 1}` : `§ ${a[0] + 1}`;
-  let h = (E ? zhNote() : '') + `<p class="eyebrow">${E ? 'Bhikkhu Pātimokkha' : 'භික්ඛු පාතිමොක්ඛය'}</p><h2 class="title">${E ? esc(E.title) : 'නිදාන උද්දේසය'}</h2>
+  let h = (E && !Z ? zhNote() : '') + `<p class="eyebrow">${L('භික්ඛු පාතිමොක්ඛය', 'Bhikkhu Pātimokkha', 'Bhikkhu Pātimokkha（比丘戒本）')}</p><h2 class="title">${E ? esc(E.title) : 'නිදාන උද්දේසය'}</h2>
   <div class="tabs" role="tablist"><button role="tab" class="tabbtn" data-t="text" aria-selected="true">${tr('නිදාන පාඨය')}</button><button role="tab" class="tabbtn" data-t="kv" aria-selected="false">${tr('කඞ්ඛාවිතරණී')}</button></div>
-  <section class="tab" data-tab="text"><h3 class="sec" id="nid-text"><span class="n">1</span>${E ? 'The Nidāna text' : 'නිදාන පාඨය'}</h3><p class="secsrc">${E ? 'Source' : 'මූලාශ්‍රය'}: <span style="color:var(--canon);font-weight:700">${E ? 'Bhikkhu Pātimokkha Pāḷi · Nidānuddeso' : 'භික්ඛු පාතිමොක්ඛ පාළිය · නිදානුද්දෙසො'}</span></p>
+  <section class="tab" data-tab="text"><h3 class="sec" id="nid-text"><span class="n">1</span>${L('නිදාන පාඨය', 'The Nidāna text', '序分原文（Nidāna）')}</h3><p class="secsrc">${L('මූලාශ්‍රය', 'Source', '出处')}: <span style="color:var(--canon);font-weight:700">${L('භික්ඛු පාතිමොක්ඛ පාළිය · නිදානුද්දෙසො', 'Bhikkhu Pātimokkha Pāḷi · Nidānuddeso', 'Bhikkhu Pātimokkha 巴利原文 · Nidānuddeso')}</span></p>
   ${N.text.map((t, i) => { const y = E && E.text[i] || t; return `<div class="rule"><div class="lab">${esc(y.lab)}</div><div class="p">${paliInline(t.p).replace(/\n/g, '<br>')}</div><div class="s">${blocks(y.s)}</div></div>`; }).join('')}</section>
-  <section class="tab" data-tab="kv" hidden><h3 class="sec" id="nid-kv"><span class="n">2</span>${E ? 'Kaṅkhāvitaraṇī commentary' : 'කඞ්ඛාවිතරණී වර්ණනාව'}</h3><p class="secsrc">${E ? 'Source' : 'මූලාශ්‍රය'}: <span style="color:var(--kv);font-weight:700">${E ? 'Kaṅkhāvitaraṇī Commentary · Nidānavaṇṇanā' : 'කඞ්ඛාවිතරණී අට්ඨකථා · නිදානවණ්ණනා'}</span></p>`;
+  <section class="tab" data-tab="kv" hidden><h3 class="sec" id="nid-kv"><span class="n">2</span>${L('කඞ්ඛාවිතරණී වර්ණනාව', 'Kaṅkhāvitaraṇī commentary', '《度疑注》（Kaṅkhāvitaraṇī）')}</h3><p class="secsrc">${L('මූලාශ්‍රය', 'Source', '出处')}: <span style="color:var(--kv);font-weight:700">${L('කඞ්ඛාවිතරණී අට්ඨකථා · නිදානවණ්ණනා', 'Kaṅkhāvitaraṇī Commentary · Nidānavaṇṇanā', '《度疑注》（Kaṅkhāvitaraṇī）· Nidānavaṇṇanā')}</span></p>`;
   N.kvGroups.forEach((g, gi) => {
     const eg = E && E.kvGroups[gi];
     h += `<h4 class="sub" id="nid-kv-${gi + 1}">2.${gi + 1} ${esc((eg || g).h)}</h4>`;
     g.items.forEach((it, ii) => {
       const y = eg && eg.items[ii] || it;
       const src = it.i.map(i => KV[i]), verse = it.i.length === 1 && src[0].v;
-      h += `<article class="card kv" id="kv-${it.i[0] + 1}"><div class="hd"><span class="num">${rng(it.i)}</span><h6>${inline(y.t)}</h6></div><div class="bd${verse ? ' verse' : ''}">${blocks(y.s)}</div><details class="pali"><summary>${E ? 'Kaṅkhāvitaraṇī Pāḷi text' : 'කඞ්ඛාවිතරණී පාළි පාඨය'}<small>${rng(it.i)}</small></summary><div class="palibox${verse ? ' verse' : ''}">${src.map(x => `<p class="${x.v && !verse ? 'pv' : ''}">${paliInline(x.t).replace(/\n/g, '<br>')}</p>`).join('')}</div></details></article>`;
+      h += `<article class="card kv" id="kv-${it.i[0] + 1}"><div class="hd"><span class="num">${rng(it.i)}</span><h6>${inline(y.t)}</h6></div><div class="bd${verse ? ' verse' : ''}">${blocks(y.s)}</div><details class="pali"><summary>${L('කඞ්ඛාවිතරණී පාළි පාඨය', 'Kaṅkhāvitaraṇī Pāḷi text', 'Kaṅkhāvitaraṇī 巴利原文')}<small>${rng(it.i)}</small></summary><div class="palibox${verse ? ' verse' : ''}">${src.map(x => `<p class="${x.v && !verse ? 'pv' : ''}">${paliInline(x.t).replace(/\n/g, '<br>')}</p>`).join('')}</div></details></article>`;
     });
   });
   return h + '</section>';
@@ -636,6 +637,7 @@ const buildIndex = () => {
   if (window.NID) {
     window.NID.text.forEach(t => add('nidana-uddesa', 'nid-text', nm('nidana-uddesa'), t.lab, t.s, t.p));
     window.NID.kvGroups.forEach((g, gi) => g.items.forEach(it => add('nidana-uddesa', `kv-${it.i[0] + 1}`, `${nm('nidana-uddesa')} › ${g.h}`, it.t, it.s, it.i.map(i => window.KV_N[i].t).join(' '))));
+    if (lang === 'zh' && window.NID_ZH) { const Z = window.NID_ZH; Z.text.forEach(t => add('nidana-uddesa', 'nid-text', nm('nidana-uddesa'), t.lab, t.s)); Z.kvGroups.forEach((g, gi) => g.items.forEach((it, ii) => add('nidana-uddesa', `kv-${window.NID.kvGroups[gi].items[ii].i[0] + 1}`, `${nm('nidana-uddesa')} › ${g.h}`, it.t, it.s))); }
   }
   for (const [pg, f] of Object.entries(PAGE_DATA)) {
     const [P, KV] = f(); if (!P) continue; const x = 'p' + P.no, c = nm(pg);
