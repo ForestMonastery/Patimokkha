@@ -405,6 +405,14 @@ const PAGES = {
 const side = document.getElementById('side'), main = document.getElementById('main');
 let navOpen = null, pendingToc = null;
 const topOf = cur => { for (const g of NAV) for (const it of g.items) if (it.id === cur || (it.kids || []).some(k => k.id === cur)) return it.id; return null; };
+// තෝරාගත් භාෂාවෙන් පරිවර්තනය ඇති පිටු පමණක් මෙනුවේ පෙන්වීම (සිංහල නම් සියල්ල)
+const hasTr = it => {
+  if (lang === 'si') return true;
+  const U = lang.toUpperCase(), w = k => !!window[`${k}_${U}`];
+  const m = it.id.match(/^(parajika|sanghadisesa)-(\d+)$/);
+  const own = m ? w((m[1] === 'parajika' ? 'P' : 'S') + m[2]) : it.id === 'bahira-nidana' ? w('BN') : it.id === 'nidana-uddesa' ? w('NID') : false;
+  return own || (it.kids || []).some(hasTr);
+};
 function drawNav(cur) {
   const link = it => `<a href="#${it.id}" class="${it.id === cur ? 'on' : ''} ${it.soon ? 'off' : ''}">${esc(tr(it.t))}${it.soon ? `<span class="soon">${tr('ළඟදී')}</span>` : ''}</a>`;
   const toc = id => `<div class="toc">${tocFor(id).map(([i, t]) => `<a href="#${id}" data-toc="${i}" data-pg="${id}">${esc(tr(t))}</a>`).join('')}</div>`;
@@ -414,7 +422,7 @@ function drawNav(cur) {
     const open = navOpen === it.id;
     return `<div class="nx${open ? ' open' : ''}"><div class="nrow">${link(it)}<button class="ntog" data-tog="${it.id}" aria-expanded="${open}" aria-label="${tr(open ? 'හකුළන්න' : 'දිග හරින්න')}"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>${open ? body : ''}</div>`;
   };
-  side.innerHTML = `<a href="#home" class="nhome ${cur === 'home' ? 'on' : ''}">${tr('මුල් පිටුව')}</a>` + NAV.map(g => `<div class="grp">${tr(g.grp)}</div>${g.items.map(item).join('')}`).join('');
+  side.innerHTML = `<a href="#home" class="nhome ${cur === 'home' ? 'on' : ''}">${tr('මුල් පිටුව')}</a>` + NAV.map(g => { const its = g.items.filter(hasTr); return its.length ? `<div class="grp">${tr(g.grp)}</div>${its.map(it => item(it.kids ? { ...it, kids: it.kids.filter(hasTr) } : it)).join('')}` : ''; }).join('');
 }
 
 let spy;
@@ -802,14 +810,14 @@ const applyLang = () => {
   document.querySelectorAll('[data-i18n-label]').forEach(e => e.setAttribute('aria-label', tr(e.dataset.i18nLabel)));
   $('langSeg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
 };
-const setLang = l => { lang = l; INDEX = null; store.set('pm-lang', l); applyLang(); const p = main.dataset.page; main.dataset.page = ''; const y = scrollY; route(); if (p) scrollTo(0, y); };
+const setLang = l => { lang = l; store.set('pm-lang-chosen', '1'); INDEX = null; store.set('pm-lang', l); applyLang(); const p = main.dataset.page; main.dataset.page = ''; const y = scrollY; route(); if (p) scrollTo(0, y); };
 // පළමු වරට විවෘත කළ විට භාෂාව තෝරන popup එක (සැකසුම් තුළින් පසුව වෙනස් කළ හැක)
 const LANG_CHOICES = [['si', 'සිංහල'], ['en', 'English'], ['zh', '中文'], ['hi', 'हिन्दी'], ['ja', '日本語'], ['id', 'Bahasa Indonesia'], ['ru', 'Русский']];
-if (!store.get('pm-lang')) {
+if (!store.get('pm-lang-chosen')) {
   const ov = document.createElement('div');
   ov.className = 'langpop'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
   ov.innerHTML = '<div class="lp-box"><h2>භාෂාව තෝරන්න · Choose language</h2><div class="lp-grid">' + LANG_CHOICES.map(([c, n]) => `<button type="button" data-lp="${c}">${n}</button>`).join('') + '</div></div>';
-  ov.addEventListener('click', e => { const b = e.target.closest('[data-lp]'); if (!b) return; setLang(b.dataset.lp); ov.remove(); });
+  ov.addEventListener('click', e => { const b = e.target.closest('[data-lp]'); if (!b) return; store.set('pm-lang-chosen', '1'); setLang(b.dataset.lp); ov.remove(); });
   document.body.appendChild(ov);
 }
 $('langSeg').addEventListener('click', e => { const b = e.target.closest('[data-lang]'); if (b) setLang(b.dataset.lang); });
