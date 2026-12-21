@@ -28,6 +28,7 @@ The app is a static, offline-capable (PWA) **Sinhala study app for the Bhikkhu P
 ### Saṅghādisesa (in progress, 1 / 13)
 - Uddesa page `sanghadisesa-uddesa`: opening text “ඉමෙ ඛො පනායස්මන්තො තෙරස…”, a KV card and the list of the 13 rules. The closing section (“උද්දිට්ඨා ඛො… නව පඨමාපත්තිකා…”, parivāsa / mānatta) is added after rule 13.
 - **SD1 Sukkavissaṭṭhi** done: `data/sanghadisesa1.js` (`window.S1`, `key: 'S1'`) and `data/kv-s1-pali.js` (`window.KV_S1`). Sinhala only so far (EN/ZH/HI fall back to Sinhala).
+- **SD2 Kāyasaṃsagga** done (same shape): `data/sanghadisesa2.js` (`window.S2`), `data/kv-s2-pali.js` (`window.KV_S2`); short story in `story-short.js`; pipeline in `pipeline/s2/b/` (`build.py` reuses the last 8 of the 17 aspects from SD1's built file). Sp digressions on what a monk may not touch (anāmāsa, Sp ¶49–57) were left out on purpose, following NS's trimming of SD1.
 - Rules 2–13 are in NAV with `soon: true`.
 - The user plans an **English translation** and will give a separate prompt for it.
 
@@ -171,7 +172,7 @@ Co-Authored-By: …"  &&  git push origin main          # Pages deploys automati
   - `S(i, …)`: cleaned Sp paragraphs
 - `p1.py` stories, `p2.py` pada (+padaSp), `p3.py` vinita, `p4.py` kvGroups / kvSp / s17.
 - `build.py` assembles `data/parajikaN.js` and flattens the pada lists.
-- Saṅghādisesa: `pipeline/s1/` (`cut.py` extracts and cleans a source by line range; `b/h.py`, `p1.py` … `p4.py`, `build.py <site/data>` write `sanghadisesa1.js` and `kv-s1-pali.js`).
+- Saṅghādisesa: `pipeline/s2/` (same layout as s1) and `pipeline/s1/` (`cut.py` extracts and cleans a source by line range; `b/h.py`, `p1.py` … `p4.py`, `build.py <site/data>` write `sanghadisesa1.js` and `kv-s1-pali.js`).
 - The KV Pāḷi file is generated straight from the KV source lines, with markers removed.
 - The `/tmp/work/pN/mula.clean.txt` and `sp.txt` extracts are not kept. Regenerate them from the uploads by line range: cut the rule’s section, then strip markers and tags.
 
