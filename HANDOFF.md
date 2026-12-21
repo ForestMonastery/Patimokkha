@@ -194,3 +194,10 @@ The Sinhala text itself is written by hand (by Claude) for each rule, following 
 - UI labels: `ZH` map (same keys as `EN`, falls back to `EN`); home page: `ZH_EN` map keyed by the English text.
 - CSS: English-mode rules use `html:not([lang="si"])` so they also apply to zh; zh-only rules at the end of app.css. Chinese glyphs use system fonts (PingFang SC, Microsoft YaHei, Noto Sans CJK SC …); nothing extra is bundled.
 - To add Chinese for another page: add `data/<page>-zh.js` (e.g. window.NID_ZH / window.P1_ZH) and pick it in `pageNid` / `pageRule` the way `pageBN` picks BN_ZH.
+
+## Hindi (हिन्दी) mode notes (added 2026-12-21)
+- Fourth language `hi` (`pm-lang = 'hi'`, `<html lang="hi">`). Header button cycles සිං → EN → 中 → हि; Settings has a fourth हिन्दी button.
+- **Only the UI is in Hindi so far**: `HI` label map (same keys as `EN`, falls back to `EN`) and `HI_EN` for the home page (keyed by the English text). Install help (`INSTALL.hi`), toasts, update status and search counts are in Hindi too.
+- All content in hi mode shows the English data (`*_EN`) with Roman (IAST) Pāḷi, plus a Hindi note from `zhNote()` saying the page is not yet translated. (The Pārājika uddesa page itself is still Sinhala in every language, as before.)
+- Font: bundled `fonts/noto-sans-devanagari.woff2` as "PM Deva" (Devanagari range only), after "PM Latin" in the `html[lang="hi"]` font stack. `isPaliEn` treats bold text containing Devanagari as non-Pāḷi.
+- To add Hindi content for a page: add `data/<page>-hi.js` (e.g. window.BN_HI / NID_HI / P1_HI, same indexes and markdown shape as the `_EN` files) and pick it in `pageBN` / `pageNid` / `pageRule` and `buildIndex` the way the `_ZH` files are picked.

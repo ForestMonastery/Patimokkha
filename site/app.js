@@ -24,7 +24,7 @@ const TOC = n => [
   [`p${n}-s17`, 'සප්තදසාකාරය'],
 ];
 const PAGE_DATA = { 'parajika-1': () => [window.P1, window.KV_P1], 'parajika-2': () => [window.P2, window.KV_P2], 'parajika-3': () => [window.P3, window.KV_P3], 'parajika-4': () => [window.P4, window.KV_P4] };
-const tocFor = id => PAGE_DATA[id] ? TOC(id.slice(-1)) : id === 'bahira-nidana' && window.BN ? window.BN.tabs.map((t, i) => [`bn-${t.k}`, `${i + 1}. ${((lang === 'zh' ? window.BN_ZH : lang === 'en' && window.BN_EN) || { tabs: [] }).tabs[i]?.t || t.t}`])
+const tocFor = id => PAGE_DATA[id] ? TOC(id.slice(-1)) : id === 'bahira-nidana' && window.BN ? window.BN.tabs.map((t, i) => [`bn-${t.k}`, `${i + 1}. ${((lang === 'zh' ? window.BN_ZH : lang !== 'si' && window.BN_EN) || { tabs: [] }).tabs[i]?.t || t.t}`])
   : id === 'nidana-uddesa' && window.NID ? [['nid-text', lang === 'zh' && window.NID_ZH ? '1. 序分原文（Nidāna）' : lang !== 'si' && window.NID_EN ? '1. The Nidāna text' : '1. නිදාන පාඨය'], ...window.NID.kvGroups.map((g, i) => [`nid-kv-${i + 1}`, `2.${i + 1} ${((lang === 'zh' && window.NID_ZH) || (lang !== 'si' && window.NID_EN) || { kvGroups: [] }).kvGroups[i]?.h || g.h}`])] : null;
 
 // ───────── සලකුණු → HTML ─────────
@@ -63,7 +63,7 @@ const isPaliEn = seg => {
     RPW = new Set(); paliWords().W.forEach(w => RPW.add(roman(w).toLowerCase()));
     ENW = new Set(); Object.keys(window).filter(k => /_EN$/.test(k)).forEach(k => enWords(JSON.stringify(window[k]).replace(/\*\*.+?\*\*/g, ' ')).forEach(w => !DIAC.test(w) && !RPW.has(w) && ENW.add(w)));
   }
-  if (/[\u3000-\u9fff\uff00-\uffef]/.test(seg)) return false; // Chinese text inside the bold part
+  if (/[\u3000-\u9fff\uff00-\uffef\u0900-\u097f]/.test(seg)) return false; // Chinese or Hindi text inside the bold part
   const ws = enWords(seg.replace(/<[^>]+>|&#39;|&quot;/g, ' '));
   return ws.length > 0 && ws.every(w => RPW.has(w) || DIAC.test(w) || !ENW.has(w));
 };
@@ -217,10 +217,10 @@ function pageRule(P, KV) {
 // ───────── බාහිර නිදානය ─────────
 function pageBN(B) {
   // English / Chinese: text from window.BN_EN / window.BN_ZH (same indexes as BN); Pāḷi boxes stay as they are.
-  const E = lang === 'zh' ? window.BN_ZH : lang === 'en' && window.BN_EN, eT = (ti, si) => E && E.tabs[ti] && (si == null ? E.tabs[ti] : E.tabs[ti].secs[si]);
+  const E = lang === 'zh' ? window.BN_ZH : lang !== 'si' && window.BN_EN, eT = (ti, si) => E && E.tabs[ti] && (si == null ? E.tabs[ti] : E.tabs[ti].secs[si]);
   const L = (si, en, zh) => lang === 'zh' && E ? zh : E ? en : si;
   const spP = p => p ? `<details class="pali spp"><summary>${L('සමන්තපාසාදිකා පාළි පාඨය', 'Samantapāsādikā Pāḷi text', 'Samantapāsādikā 巴利原文')}<small>${pTxt('බාහිරනිදානකථා')}</small></summary><div class="palibox">${paliInline(p)}</div></details>` : '';
-  let h = `<p class="eyebrow">${L('හැඳින්වීම', 'Introduction', '引言')}</p><h2 class="title">${E ? esc(E.title) : 'බාහිර නිදානය'}</h2>
+  let h = (E && lang === 'hi' ? zhNote() : '') + `<p class="eyebrow">${L('හැඳින්වීම', 'Introduction', '引言')}</p><h2 class="title">${E ? esc(E.title) : 'බාහිර නිදානය'}</h2>
   <p class="secsrc">${L('මූලාශ්‍රය', 'Source', '出处')}: <span style="color:var(--sp);font-weight:700">${L('සමන්තපාසාදිකා අට්ඨකථා · බාහිරනිදානකථා', 'Samantapāsādikā Commentary · Bāhiranidānakathā', '《一切善见律注》（Samantapāsādikā）· Bāhiranidānakathā')}</span></p>
   <div class="spx">${blocks(E ? E.intro.b : B.intro.b)}</div>${spP(B.intro.p)}`;
   h += `<div class="tabs bn" role="tablist">${B.tabs.map((t0, i) => { const t = eT(i) || t0; return `<button role="tab" class="tabbtn" data-t="${t0.k}" title="${esc(t.t)}" aria-selected="${i === 0}"><span class="tn">${i + 1}</span><span class="tl">${esc(t.st || t.t)}</span><span class="ts">${esc(t.ss || t.st || t.t)}</span></button>`; }).join('')}</div>`;
@@ -261,7 +261,7 @@ const UDDESA = [
   ['පාචිත්තිය', 92], ['පාටිදේසනීය', 4], ['සේඛිය', 75], ['අධිකරණසමථ', 7],
 ];
 function pageHome() {
-  const en = lang !== 'si', T = (si, e) => lang === 'zh' ? ZH_EN[e] || e : en ? e : si;
+  const en = lang !== 'si', T = (si, e) => lang === 'zh' ? ZH_EN[e] || e : lang === 'hi' ? HI_EN[e] || e : en ? e : si;
   const done = UDDESA.reduce((a, u) => a + (u[3] || 0), 0), total = UDDESA.reduce((a, u) => a + u[1], 0);
   const last = store.get('pm-last'), lastIt = last && NAV.flatMap(g => g.items.flatMap(it => [it, ...(it.kids || [])])).find(x => x.id === last && !x.soon);
   const ico = {
@@ -458,10 +458,35 @@ const ZH_EN = {
   'Samantapāsādikā': 'Samantapāsādikā', 'Pāḷi terms': '巴利词语', 'Pārājika': 'Pārājika（波罗夷）', 'Thullaccaya': 'Thullaccaya（偷兰遮）',
   'Dukkaṭa': 'Dukkaṭa（恶作）', 'No offence': 'Anāpatti（无犯）',
 };
-// Chinese mode: pages that are not yet translated into Chinese show the English text, with this note.
-const zhNote = () => lang === 'zh' ? '<p class="zhnote">本页尚无中文译文，暂以英文显示。</p>' : '';
-let lang = ['en', 'zh'].includes(store.get('pm-lang')) ? store.get('pm-lang') : 'si';
-tr = s => lang === 'zh' && ZH[s] || lang !== 'si' && EN[s] || s;
+// हिन्दी UI labels (same keys as EN). No Hindi content yet: in Hindi mode every page shows the English text with hiNote.
+const HI = {
+  'පාතිමොක්ඛ අධ්‍යයනය': 'पातिमोक्ख अध्ययन', 'කඞ්ඛාවිතරණී අට්ඨකථාව ඇසුරෙන්': 'कङ्खावितरणी अट्ठकथा के आधार पर',
+  'සිංහල හෝ English අකුරෙන් සොයන්න': 'रोमन (English) या सिंहल अक्षरों में खोजें', 'සොයන්න': 'खोजें', 'සැකසුම්': 'सेटिंग्स', 'පටුන': 'विषय-सूची',
+  'පෙනුම': 'रूप-रंग', 'ආලෝක': 'हल्का', 'අඳුරු': 'गहरा', 'අකුරු ප්‍රමාණය': 'अक्षरों का आकार', 'භාෂාව': 'भाषा', 'යෙදුම': 'ऐप',
+  'යෙදුම install කරන්න': 'ऐप इंस्टॉल करें', 'Install කරන ආකාරය (Android · iPhone · Windows)': 'इंस्टॉल करने का तरीका (Android · iPhone · Windows)',
+  'Offline ZIP ගොනුව බාගන්න': 'ऑफ़लाइन ZIP डाउनलोड करें', 'යාවත්කාලීන පරීක්ෂා කරන්න': 'अपडेट जाँचें', 'යෙදුම install කරන ආකාරය': 'ऐप इंस्टॉल करने का तरीका',
+  'හැඳින්වීම': 'परिचय', 'භික්ඛු පාතිමොක්ඛය': 'भिक्खु पातिमोक्ख', 'බාහිර නිදානය': 'बाहिर निदान (Bāhira Nidāna)', 'නිදාන උද්දේසය': 'निदान उद्देस (Nidāna Uddesa)',
+  'පාරාජික උද්දේසය': 'पाराजिक उद्देस (Pārājika Uddesa)', 'සංඝාදිසේස උද්දේසය': 'संघादिसेस उद्देस (Saṅghādisesa Uddesa)',
+  '1. මෙථුනධම්ම සික්ඛාපදය': '1. मेथुनधम्म सिक्खापद', '2. අදින්නාදාන සික්ඛාපදය': '2. अदिन्नादान सिक्खापद',
+  '3. මනුස්සවිග්ගහ සික්ඛාපදය': '3. मनुस्सविग्गह सिक्खापद', '4. උත්තරිමනුස්සධම්ම සික්ඛාපදය': '4. उत्तरिमनुस्सधम्म सिक्खापद',
+  'ළඟදී': 'जल्द ही', 'මුල් පිටුව': 'मुखपृष्ठ',
+  'හකුළන්න': 'समेटें', 'දිග හරින්න': 'फैलाएँ', 'වසන්න': 'बंद करें',
+};
+// Home page in Hindi, keyed by the English text that pageHome passes to T().
+const HI_EN = {
+  'Vinaya Piṭaka': 'विनय पिटक (Vinaya Piṭaka)', 'Pātimokkha Study': 'पातिमोक्ख अध्ययन',
+  'Study the Bhikkhu Pātimokkha with the Kaṅkhāvitaraṇī: the Pāḷi text, the commentary and a Sinhala translation.': 'कङ्खावितरणी के साथ भिक्खु पातिमोक्ख का अध्ययन: पालि पाठ, अट्ठकथा और अनुवाद। हिन्दी अनुवाद अभी तैयार नहीं है, इसलिए पृष्ठ अंग्रेज़ी में दिखाए जाते हैं।',
+  'Start reading': 'पढ़ना शुरू करें', 'Continue': 'आगे पढ़ें', 'Rules prepared': 'तैयार सिक्खापद',
+  'The three councils and the arrival of the Vinaya in Lanka, per the Samantapāsādikā': 'समन्तपासादिका के अनुसार तीन संगीतियाँ और लंका में विनय का आगमन (अंग्रेज़ी में)',
+  'The Nidāna text and the Kaṅkhāvitaraṇī commentary': 'निदान पाठ और कङ्खावितरणी अट्ठकथा (अंग्रेज़ी में)',
+  'rules': 'सिक्खापद', 'ready': 'तैयार', 'Colour key': 'रंग संकेत', 'Canonical Pāḷi': 'मूल पालि', 'Kaṅkhāvitaraṇī': 'कङ्खावितरणी',
+  'Samantapāsādikā': 'समन्तपासादिका', 'Pāḷi terms': 'पालि शब्द', 'Pārājika': 'पाराजिक (Pārājika)', 'Thullaccaya': 'थुल्लच्चय (Thullaccaya)',
+  'Dukkaṭa': 'दुक्कट (Dukkaṭa)', 'No offence': 'अनापत्ति (Anāpatti)',
+};
+// Chinese / Hindi mode: pages that are not yet translated show the English text, with this note.
+const zhNote = () => lang === 'zh' ? '<p class="zhnote">本页尚无中文译文，暂以英文显示。</p>' : lang === 'hi' ? '<p class="zhnote">इस पृष्ठ का हिन्दी अनुवाद अभी उपलब्ध नहीं है, इसलिए यह अंग्रेज़ी में दिखाया गया है।</p>' : '';
+let lang = ['en', 'zh', 'hi'].includes(store.get('pm-lang')) ? store.get('pm-lang') : 'si';
+tr = s => lang === 'zh' && ZH[s] || lang === 'hi' && HI[s] || lang !== 'si' && EN[s] || s;
 const LABELS = ['කඞ්ඛාවිතරණී පාළි පාඨය', 'සමන්තපාසාදිකා පාළි පාඨය', 'සමන්තපාසාදිකා අට්ඨකථා විනිශ්චය', 'පාළි පාඨය', 'මූලාශ්‍රය:'];
 trPage = h => lang !== 'si' ? LABELS.reduce((x, k) => x.split(`>${k}`).join(`>${tr(k)}`).split(`${k}<`).join(`${tr(k)}<`), h) : h;
 const applyLang = () => {
@@ -469,11 +494,11 @@ const applyLang = () => {
   document.querySelectorAll('[data-i18n]').forEach(e => e.textContent = tr(e.dataset.i18n));
   document.querySelectorAll('[data-i18n-ph]').forEach(e => e.placeholder = tr(e.dataset.i18nPh));
   document.querySelectorAll('[data-i18n-label]').forEach(e => e.setAttribute('aria-label', tr(e.dataset.i18nLabel)));
-  $('langBtn').textContent = lang === 'zh' ? '中' : lang === 'en' ? 'EN' : 'සිං';
+  $('langBtn').textContent = lang === 'zh' ? '中' : lang === 'hi' ? 'हि' : lang === 'en' ? 'EN' : 'සිං';
   $('langSeg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
 };
 const setLang = l => { lang = l; INDEX = null; store.set('pm-lang', l); applyLang(); const p = main.dataset.page; main.dataset.page = ''; const y = scrollY; route(); if (p) scrollTo(0, y); };
-$('langBtn').addEventListener('click', () => setLang(lang === 'si' ? 'en' : lang === 'en' ? 'zh' : 'si'));
+$('langBtn').addEventListener('click', () => setLang(lang === 'si' ? 'en' : lang === 'en' ? 'zh' : lang === 'zh' ? 'hi' : 'si'));
 $('langSeg').addEventListener('click', e => { const b = e.target.closest('[data-lang]'); if (b) setLang(b.dataset.lang); });
 
 // අකුරු ප්‍රමාණය
@@ -521,7 +546,7 @@ const toast = (msg, btn, fn, ms = 6000) => {
 // ───────── Install ─────────
 let deferredPrompt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; $('installBtn').hidden = false; });
-addEventListener('appinstalled', () => { $('installBtn').hidden = true; toast(lang === 'zh' ? '应用已安装。' : lang === 'en' ? 'App installed.' : 'යෙදුම install විය.'); });
+addEventListener('appinstalled', () => { $('installBtn').hidden = true; toast(lang === 'zh' ? '应用已安装。' : lang === 'hi' ? 'ऐप इंस्टॉल हो गया।' : lang === 'en' ? 'App installed.' : 'යෙදුම install විය.'); });
 $('installBtn').addEventListener('click', async () => { if (!deferredPrompt) return showInstallHelp(); deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; $('installBtn').hidden = true; openSet(false); });
 const INSTALL = {
   si: [
@@ -535,6 +560,12 @@ const INSTALL = {
     ['iPhone / iPad (Safari)', ['用 Safari 打开本页。', '点按“分享”（⬆︎）按钮。', '选择“添加到主屏幕”，然后点“添加”。']],
     ['Windows / Mac (Chrome · Edge)', ['点按地址栏右侧的安装图标（⊕ 或 ▭↓）。', '或在 ⋮ 菜单 →“投放、保存和分享”/“应用”→“安装”。', '应用会在独立窗口中打开，并出现在开始菜单中。']],
     ['Offline ZIP', ['设置 →“下载离线 ZIP”。', '解压 ZIP 文件。', '用任意浏览器打开其中的 index.html，无需网络。']],
+  ],
+  hi: [
+    ['Android (Chrome)', ['ऊपर दाईं ओर ⋮ मेनू पर टैप करें।', '“ऐप इंस्टॉल करें” या “होम स्क्रीन में जोड़ें” चुनें।', '“इंस्टॉल” पर टैप करें। ऐप होम स्क्रीन और ऐप सूची में दिखेगा।']],
+    ['iPhone / iPad (Safari)', ['यह पृष्ठ Safari में खोलें।', 'शेयर (⬆︎) बटन पर टैप करें।', '“Add to Home Screen” चुनें, फिर “Add” पर टैप करें।']],
+    ['Windows / Mac (Chrome · Edge)', ['पता बार के दाईं ओर इंस्टॉल आइकन (⊕ या ▭↓) पर क्लिक करें।', 'या ⋮ मेनू → “Cast, save and share” / “Apps” → “Install” चुनें।', 'ऐप अपनी अलग विंडो में खुलता है और स्टार्ट मेनू में दिखता है।']],
+    ['Offline ZIP', ['सेटिंग्स → “ऑफ़लाइन ZIP डाउनलोड करें”।', 'ZIP फ़ाइल को extract करें।', 'उसके अंदर की index.html किसी भी ब्राउज़र में खोलें। इंटरनेट की ज़रूरत नहीं है।']],
   ],
   en: [
     ['Android (Chrome)', ['Tap the ⋮ menu at the top right.', 'Choose “Install app” or “Add to Home screen”.', 'Tap “Install”. The app appears on your home screen and app list.']],
@@ -559,25 +590,25 @@ else if (!/github\.io$|^localhost$|^127\./.test(location.hostname)) $('zipLink')
 
 // ───────── Offline හා ස්වයංක්‍රීය යාවත්කාලීන කිරීම ─────────
 const updStatus = m => $('updStatus').textContent = m;
-const fmtDate = d => new Date(d).toLocaleString(lang === 'zh' ? 'zh-CN' : lang === 'en' ? 'en-GB' : 'si-LK', { dateStyle: 'medium', timeStyle: 'short' });
+const fmtDate = d => new Date(d).toLocaleString(lang === 'zh' ? 'zh-CN' : lang === 'hi' ? 'hi-IN' : lang === 'en' ? 'en-GB' : 'si-LK', { dateStyle: 'medium', timeStyle: 'short' });
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   navigator.serviceWorker.register('sw.js').then(reg => {
     const sw = () => navigator.serviceWorker.controller || reg.active;
     const ask = () => sw()?.postMessage({ type: 'check' });
     navigator.serviceWorker.addEventListener('message', ({ data }) => {
-      if (data.type === 'status') updStatus((lang === 'zh' ? '可离线使用 · 版本 ' : lang === 'en' ? 'Offline ready · version ' : 'Offline භාවිතයට සූදානම් · අනුවාදය ') + data.v + (data.t ? ` · ${fmtDate(data.t)}` : ''));
+      if (data.type === 'status') updStatus((lang === 'zh' ? '可离线使用 · 版本 ' : lang === 'hi' ? 'ऑफ़लाइन उपयोग के लिए तैयार · संस्करण ' : lang === 'en' ? 'Offline ready · version ' : 'Offline භාවිතයට සූදානම් · අනුවාදය ') + data.v + (data.t ? ` · ${fmtDate(data.t)}` : ''));
       // පිටුව විවෘත කළ විගසම යාවත්කාලීනයක් ලැබුණොත් ස්වයංක්‍රීයව නැවුම් කරයි; පසුව නම් බොත්තමක් පෙන්වයි
       if (data.type === 'updated' && performance.now() < 10000 && !sessionStorage.getItem('pm-reloaded')) { sessionStorage.setItem('pm-reloaded', '1'); location.reload(); return; }
-      if (data.type === 'updated') toast(lang === 'zh' ? `已下载更新（${data.files.length} 个部分）。` : lang === 'en' ? `Update downloaded (${data.files.length} part${data.files.length > 1 ? 's' : ''}).` : `නව යාවත්කාලීනයක් ලැබුණා (කොටස් ${data.files.length}).`, lang === 'zh' ? '重新加载' : lang === 'en' ? 'Reload' : 'නැවුම් කරන්න', () => location.reload());
-      if (data.type === 'uptodate' && data.manual) toast(lang === 'zh' ? '已是最新版本。' : lang === 'en' ? 'Already up to date.' : 'යෙදුම යාවත්කාලීනයි.');
-      if (data.type === 'offline' && data.manual) toast(lang === 'zh' ? '离线：无法检查更新。' : lang === 'en' ? 'Offline: could not check for updates.' : 'අන්තර්ජාලය නැත. යාවත්කාලීන පරීක්ෂා කළ නොහැක.');
+      if (data.type === 'updated') toast(lang === 'zh' ? `已下载更新（${data.files.length} 个部分）。` : lang === 'hi' ? `अपडेट डाउनलोड हो गया (${data.files.length} भाग)।` : lang === 'en' ? `Update downloaded (${data.files.length} part${data.files.length > 1 ? 's' : ''}).` : `නව යාවත්කාලීනයක් ලැබුණා (කොටස් ${data.files.length}).`, lang === 'zh' ? '重新加载' : lang === 'hi' ? 'फिर से लोड करें' : lang === 'en' ? 'Reload' : 'නැවුම් කරන්න', () => location.reload());
+      if (data.type === 'uptodate' && data.manual) toast(lang === 'zh' ? '已是最新版本。' : lang === 'hi' ? 'ऐप पहले से अद्यतन है।' : lang === 'en' ? 'Already up to date.' : 'යෙදුම යාවත්කාලීනයි.');
+      if (data.type === 'offline' && data.manual) toast(lang === 'zh' ? '离线：无法检查更新。' : lang === 'hi' ? 'ऑफ़लाइन: अपडेट जाँच नहीं सके।' : lang === 'en' ? 'Offline: could not check for updates.' : 'අන්තර්ජාලය නැත. යාවත්කාලීන පරීක්ෂා කළ නොහැක.');
     });
     navigator.serviceWorker.ready.then(() => { sw()?.postMessage({ type: 'status' }); ask(); });
     addEventListener('online', ask);
     setInterval(ask, 30 * 60 * 1000);
     $('updBtn').addEventListener('click', () => { sw() ? sw().postMessage({ type: 'check', manual: true }) : reg.update(); });
   }).catch(() => { $('updBtn').hidden = true; });
-} else { $('updBtn').hidden = true; updStatus(location.protocol === 'file:' ? (lang === 'zh' ? '离线副本（ZIP）。' : lang === 'en' ? 'Offline copy (ZIP).' : 'Offline පිටපත (ZIP).') : ''); }
+} else { $('updBtn').hidden = true; updStatus(location.protocol === 'file:' ? (lang === 'zh' ? '离线副本（ZIP）。' : lang === 'hi' ? 'ऑफ़लाइन प्रति (ZIP)।' : lang === 'en' ? 'Offline copy (ZIP).' : 'Offline පිටපත (ZIP).') : ''); }
 
 // ───────── සෙවුම ─────────
 const strip = s => String(s || '').replace(/\{\{\w+\|/g, '').replace(/\}\}|\[\[|\]\]|\*\*|^#+ |^!! |^\s*[-|]/gm, '').replace(/-{3,}|:?-{2,}:?/g, ' ').replace(/[*|]/g, ' ').replace(/[\u200c\u200d]/g, '').replace(/\s+/g, ' ').trim();
@@ -683,7 +714,7 @@ const runSearch = () => {
   INDEX = INDEX || buildIndex();
   const [w0, k0] = words[0], full = isLat(q) ? ROM(q).s.trim() : q;
   hits = INDEX.map(e => { if (!words.every(([w, k]) => has(e, w, k))) return null; let sc = 0; if (isLat(q) ? e.rt.includes(full) : e.title.toLowerCase().includes(q)) sc += 10; if (isLat(q) ? e.r.includes(full) : e.n.includes(q)) sc += 3; return [sc, e]; }).filter(Boolean).sort((a, b) => b[0] - a[0]).slice(0, 60).map(x => x[1]);
-  $('hsMeta').textContent = hits.length ? (lang === 'zh' ? `${hits.length}${hits.length === 60 ? '+' : ''} 条结果` : lang === 'en' ? `${hits.length}${hits.length === 60 ? '+' : ''} results` : `ප්‍රතිඵල ${hits.length}${hits.length === 60 ? '+' : ''}`) : (lang === 'zh' ? '没有结果。' : lang === 'en' ? 'No results.' : 'ප්‍රතිඵල නැත.');
+  $('hsMeta').textContent = hits.length ? (lang === 'zh' ? `${hits.length}${hits.length === 60 ? '+' : ''} 条结果` : lang === 'hi' ? `${hits.length}${hits.length === 60 ? '+' : ''} परिणाम` : lang === 'en' ? `${hits.length}${hits.length === 60 ? '+' : ''} results` : `ප්‍රතිඵල ${hits.length}${hits.length === 60 ? '+' : ''}`) : (lang === 'zh' ? '没有结果。' : lang === 'hi' ? 'कोई परिणाम नहीं।' : lang === 'en' ? 'No results.' : 'ප්‍රතිඵල නැත.');
   $('hsRes').innerHTML = hits.map((e, i) => {
     let pl = false, r = find(e.text, w0, k0), src = e.text;
     if (!r && (r = find(e.pali, w0, k0))) { src = e.pali; pl = true; }
