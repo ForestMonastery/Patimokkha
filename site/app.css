@@ -520,8 +520,12 @@ html[lang="zh-Hans"] h4.sub{font-weight:700}
 html[lang="zh-Hans"] .tabs.bn .tabbtn{letter-spacing:.04em}
 @media(max-width:600px){html[lang="zh-Hans"] .spx,html[lang="zh-Hans"] .card .bd,html[lang="zh-Hans"] .rule .s{line-height:1.85}}
 .zhnote{margin:0 0 14px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink2);font-size:14px}
-/* हिन्दी mode: content is English for now; Hindi UI text uses the bundled Noto Sans Devanagari. */
+/* हिन्दी mode: Hindi text & strict Devanāgarī Pāḷi use bundled Noto Sans Devanagari ("PM Deva"). */
 @font-face{font-family:"PM Deva";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/noto-sans-devanagari.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF4,U+1CF7-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF}
-html[lang="hi"] body,html[lang="hi"] .stack td::before{font-family:"PM Latin","PM Deva","Nirmala UI","Kohinoor Devanagari","Noto Sans Devanagari","Segoe UI",Roboto,Arial,sans-serif}
-html[lang="hi"] .zhnote,html[lang="hi"] .hm-hero p,html[lang="hi"] .setpanel{line-height:1.6}
+html[lang="hi"] body,html[lang="hi"] .stack td::before{font-family:"PM Deva","Nirmala UI","Kohinoor Devanagari","Noto Sans Devanagari","PM Latin","Segoe UI",Roboto,Arial,sans-serif;letter-spacing:0;word-spacing:0}
+html[lang="hi"] .palibox,html[lang="hi"] .pl,html[lang="hi"] .rule .p,html[lang="hi"] td.pc,html[lang="hi"] .vrow .pc,html[lang="hi"] .s17 td.ak small,html[lang="hi"] .hs-res .hs-s.pl{font-family:"PM Deva","Nirmala UI","Kohinoor Devanagari","Noto Sans Devanagari","PM Latin",sans-serif}
+html[lang="hi"] .spx,html[lang="hi"] .card .bd,html[lang="hi"] .rule .s{line-height:1.85}
+html[lang="hi"] .palibox{line-height:1.9}
+html[lang="hi"] .rule .p{line-height:1.8}
+html[lang="hi"] .zhnote,html[lang="hi"] .hm-hero p,html[lang="hi"] .setpanel{line-height:1.65}
 .seg button[lang="hi"]{font-family:"PM Deva","Nirmala UI","Kohinoor Devanagari","Noto Sans Devanagari",sans-serif}
