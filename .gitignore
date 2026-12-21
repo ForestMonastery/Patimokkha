@@ -8,3 +8,4 @@ coverage/
 !.env.example
 site/version.json
 site/kv-study-offline.zip
+site/kv-study-offline-*.zip
