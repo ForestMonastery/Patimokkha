@@ -15,7 +15,7 @@ const NAV = [
     { id: 'sanghadisesa-uddesa', t: 'සංඝාදිසේස උද්දේසය', kids: [
       { id: 'sanghadisesa-1', t: '1. සුක්කවිස්සට්ඨි සික්ඛාපදය', pl: 'සඤ්චෙතනිකා සුක්කවිස්සට්ඨි අඤ්ඤත්‍ර සුපිනන්තා සඞ්ඝාදිසෙසො.' },
       { id: 'sanghadisesa-2', t: '2. කායසංසග්ග සික්ඛාපදය', pl: 'යො පන භික්ඛු ඔතිණ්ණො විපරිණතෙන චිත්තෙන මාතුගාමෙන සද්ධිං කායසංසග්ගං සමාපජ්ජෙය්‍ය හත්ථග්ගාහං වා වෙණිග්ගාහං වා අඤ්ඤතරස්ස වා අඤ්ඤතරස්ස වා අඞ්ගස්ස පරාමසනං, සඞ්ඝාදිසෙසො.' },
-      { id: 'sanghadisesa-3', t: '3. දුට්ඨුල්ලවාචා සික්ඛාපදය', soon: true },
+      { id: 'sanghadisesa-3', t: '3. දුට්ඨුල්ලවාචා සික්ඛාපදය', pl: 'යො පන භික්ඛු ඔතිණ්ණො විපරිණතෙන චිත්තෙන මාතුගාමං දුට්ඨුල්ලාහි වාචාහි ඔභාසෙය්‍ය යථා තං යුවා යුවතිං මෙථුනුපසංහිතාහි, සඞ්ඝාදිසෙසො' },
       { id: 'sanghadisesa-4', t: '4. අත්තකාමපාරිචරිය සික්ඛාපදය', soon: true },
       { id: 'sanghadisesa-5', t: '5. සඤ්චරිත්ත සික්ඛාපදය', soon: true },
       { id: 'sanghadisesa-6', t: '6. කුටිකාර සික්ඛාපදය', soon: true },
@@ -37,7 +37,7 @@ const TOC = x => [
   [`${x}-kv`, 'කඞ්ඛාවිතරණී වර්ණනාව'],
   [`${x}-s17`, 'සප්තදසාකාරය'],
 ];
-const PAGE_DATA = { 'parajika-1': () => [window.P1, window.KV_P1], 'parajika-2': () => [window.P2, window.KV_P2], 'parajika-3': () => [window.P3, window.KV_P3], 'parajika-4': () => [window.P4, window.KV_P4], 'sanghadisesa-1': () => [window.S1, window.KV_S1], 'sanghadisesa-2': () => [window.S2, window.KV_S2] };
+const PAGE_DATA = { 'parajika-1': () => [window.P1, window.KV_P1], 'parajika-2': () => [window.P2, window.KV_P2], 'parajika-3': () => [window.P3, window.KV_P3], 'parajika-4': () => [window.P4, window.KV_P4], 'sanghadisesa-1': () => [window.S1, window.KV_S1], 'sanghadisesa-2': () => [window.S2, window.KV_S2], 'sanghadisesa-3': () => [window.S3, window.KV_S3] };
 // page id → id prefix / data key: 'parajika-3' → 'p3', 'sanghadisesa-1' → 's1'
 const pkey = id => (id.startsWith('sanghadisesa') ? 's' : 'p') + id.split('-')[1];
 const ruleKey = P => P.key || 'P' + P.no;
@@ -302,7 +302,7 @@ function pageNid(N, KV) {
 
 // ───────── මුල් පිටුව ─────────
 const UDDESA = [
-  ['පාරාජික', 4, 'parajika-uddesa', 4], ['සංඝාදිසේස', 13, 'sanghadisesa-uddesa', 2], ['අනියත', 2], ['නිස්සග්ගිය පාචිත්තිය', 30],
+  ['පාරාජික', 4, 'parajika-uddesa', 4], ['සංඝාදිසේස', 13, 'sanghadisesa-uddesa', 3], ['අනියත', 2], ['නිස්සග්ගිය පාචිත්තිය', 30],
   ['පාචිත්තිය', 92], ['පාටිදේසනීය', 4], ['සේඛිය', 75], ['අධිකරණසමථ', 7],
 ];
 function pageHome() {
@@ -385,6 +385,7 @@ const PAGES = {
   'parajika-4': () => pageRule(window.P4, window.KV_P4),
   'sanghadisesa-1': () => pageRule(window.S1, window.KV_S1),
   'sanghadisesa-2': () => pageRule(window.S2, window.KV_S2),
+  'sanghadisesa-3': () => pageRule(window.S3, window.KV_S3),
 };
 
 // ───────── පටුන ─────────
