@@ -25,8 +25,12 @@ The app is a static, offline-capable (PWA) **Sinhala study app for the Bhikkhu P
   - The uddesa page has the opening text (“තත්‍රිමෙ චත්තාරො…”), a KV card, the list of the four rules, and the closing section: “උද්දිට්ඨා ඛො ආයස්මන්තො…”, with a Sinhala translation, a KV card (the 24 pārājikas, saṃvāsa, kacci), and an Sp card (abhabba persons, anuloma-pārājikas).
   - The KV closing passage is also P4’s KV § 3.
 
-### Next (not started)
-- Saṅghādisesa uddesa (13): NAV entry `sanghadisesa-uddesa` is still `soon: true`.
+### Saṅghādisesa (in progress, 1 / 13)
+- Uddesa page `sanghadisesa-uddesa`: opening text “ඉමෙ ඛො පනායස්මන්තො තෙරස…”, a KV card and the list of the 13 rules. The closing section (“උද්දිට්ඨා ඛො… නව පඨමාපත්තිකා…”, parivāsa / mānatta) is added after rule 13.
+- **SD1 Sukkavissaṭṭhi** done: `data/sanghadisesa1.js` (`window.S1`, `key: 'S1'`) and `data/kv-s1-pali.js` (`window.KV_S1`). Sinhala only so far (EN/ZH/HI fall back to Sinhala).
+- **SD2 Kāyasaṃsagga** done (same shape): `data/sanghadisesa2.js` (`window.S2`), `data/kv-s2-pali.js` (`window.KV_S2`); short story in `story-short.js`; pipeline in `pipeline/s2/b/` (`build.py` reuses the last 8 of the 17 aspects from SD1's built file). Sp digressions on what a monk may not touch (anāmāsa, Sp ¶49–57) were left out on purpose, following NS's trimming of SD1.
+- **SD3 Duṭṭhullavācā** done: `data/sanghadisesa3.js` (`window.S3`), `data/kv-s3-pali.js` (`window.KV_S3`); short story in `story-short.js`; pipeline in `pipeline/s3/b/`. Pada table holds only the real padabhājanīya (11 rows); the āpatti matrix (286–287) sits in a leading vinita group as ක–ඞ points. Sp cards only where they add a ruling (no disputes). Samuṭṭhāna differs from SD1/SD2 (tisamuṭṭhāna; kāya+vacī kamma), so its s17 entries are written afresh.
+- Rules 2–13 are in NAV with `soon: true`.
 - The user plans an **English translation** and will give a separate prompt for it.
 
 ---
@@ -41,7 +45,7 @@ These are the VRI CST4 texts in Sinhala script, in `/mnt/project-files/uploads/h
 | `b19c95bb-…` | Pārājikapāḷi (Vinaya mūla). P4 is at about lines 1542–2283. |
 | `d10e1d21-…` | Pārājikakaṇḍa-aṭṭhakathā (Samantapāsādikā). P4 is at about lines 5171–5544. |
 
-**Note:** The Saṅghādisesa mūla and Sp (Vinaya vol. 1, part 2) are not in these uploads. Ask the user for them before starting Saṅghādisesa.
+**Saṅghādisesa sources are in the same uploads:** mūla `b19c95bb-…` from line 2284 (`## 2. සඞ්ඝාදිසෙසකණ්ඩං`; SD2 at 2971 … SD13 at 5250, Aniyata at 5395); Sp `d10e1d21-…` from line 5545 (SD2 at 5736 … SD13 at 6803, nigamana 6949); KV `9af96ff6-…` from line 4062. The SD uddesa text and its closing are in the KV file at about lines 109–200.
 
 ### Cleaning the source text
 - Remove page markers such as `|ප්0.0033|`, `|ම්0.0124|`, `|ව්0.0127|`. Regex: `\|[^|\s]*\d\.\d+\|`
@@ -72,9 +76,13 @@ data/
 5. Add `<script src="data/kv-pN-pali.js">` and `<script src="data/parajikaN.js">` to `index.html`, before `story-short.js`.
 6. Add the short stories to `story-short.js`.
 
-For a new uddesa (Saṅghādisesa), `pageRule` prints “පාරාජික උද්දේසය · … (ශික්ෂාපද N / 4)” in its eyebrow. Generalise that line, and the `x = 'p' + P.no` id prefix, before reusing `pageRule`; otherwise the ids will clash.
+`pageRule` is generalised: a rule object may carry `key` (`'S1'` … `'S13'`; default `'P' + no`). The key gives the id prefix (`s1-story`, `s1-vv-2` …), the window names of translations (`S1_EN`, `S1_ZH`, `S1_HI`) and the eyebrow (“සංඝාදිසේස උද්දේසය · … (ශික්ෂාපද N / 13)”). `pkey(pageId)` maps `sanghadisesa-N` → `sN` for the TOC.
 
-### Rule data object (`window.PN`)
+Adding a Saṅghādisesa rule N: build `data/sanghadisesaN.js` (`window.SN`, `id:'sanghadisesa-N'`, `key:'SN'`) and `data/kv-sN-pali.js`; add both to `index.html` before `story-short.js`; add `PAGE_DATA` and `PAGES` entries; set the NAV kid's `pl` and remove `soon`; bump the UDDESA count; add the short stories under `'sanghadisesa-N'`.
+
+Colour: saṅghādisesa words (සංඝාදිසේස / සඞ්ඝාදිසෙස, saṅghādisesa, संघादिसेस) are auto-coloured with `--sd` (rose).
+
+### Rule data object (`window.PN`, `window.SN`)
 ```js
 { id:'parajika-4', no:4, title:'සිව්වන පාරාජිකය', name:'උත්තරිමනුස්සධම්ම සික්ඛාපදය',
   stories:[ { id, title, tag:'මූලපඤ්ඤත්තිය'|'අනුපඤ්ඤත්තිය',
@@ -165,6 +173,7 @@ Co-Authored-By: …"  &&  git push origin main          # Pages deploys automati
   - `S(i, …)`: cleaned Sp paragraphs
 - `p1.py` stories, `p2.py` pada (+padaSp), `p3.py` vinita, `p4.py` kvGroups / kvSp / s17.
 - `build.py` assembles `data/parajikaN.js` and flattens the pada lists.
+- Saṅghādisesa: `pipeline/s2/` (same layout as s1) and `pipeline/s1/` (`cut.py` extracts and cleans a source by line range; `b/h.py`, `p1.py` … `p4.py`, `build.py <site/data>` write `sanghadisesa1.js` and `kv-s1-pali.js`).
 - The KV Pāḷi file is generated straight from the KV source lines, with markers removed.
 - The `/tmp/work/pN/mula.clean.txt` and `sp.txt` extracts are not kept. Regenerate them from the uploads by line range: cut the rule’s section, then strip markers and tags.
 
