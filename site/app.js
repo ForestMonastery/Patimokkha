@@ -320,7 +320,7 @@ function pageHome() {
   };
   const secH = (t, c) => `<h3 class="hm-h"><span class="hm-dot ${c}"></span>${t}</h3>`;
   const feat = (id, t, d, ic) => `<a class="hm-feat" href="#${id}"><span class="hm-fi">${ico[ic]}</span><span class="hm-ft"><b>${t}</b><small>${d}</small></span><span class="hm-go">${ico.arrow}</span></a>`;
-  const rules = NAV[1].items[1].kids, sdRules = NAV[1].items[2].kids;
+  const rules = NAV[1].items[1].kids, sdRules = hasTr(NAV[1].items[2]) ? NAV[1].items[2].kids : [];
   return `<div class="hm">
   <section class="hm-hero">
     <span class="hm-kick">${T('විනය පිටකය', 'Vinaya Piṭaka')}</span>
@@ -335,12 +335,12 @@ function pageHome() {
 
   ${secH(tr('භික්ඛු පාතිමොක්ඛය'), 'kv')}
   ${feat('nidana-uddesa', tr('නිදාන උද්දේසය'), T('නිදාන පාඨය සහ කඞ්ඛාවිතරණී නිදානවණ්ණනාව', 'The Nidāna text and the Kaṅkhāvitaraṇī commentary'), 'wheel')}
-  <div class="hm-grid">${UDDESA.map(([n, c, id, d]) => { const ready = d > 0, inner = `<span class="hm-n">${c}</span><b>${esc(n)}</b><small>${T('සික්ඛාපද', 'rules')} ${c}</small><span class="hm-st${ready ? ' on' : ''}">${ready ? `${d} / ${c} ${T('සූදානම්', 'ready')}` : tr('ළඟදී')}</span>`; return id ? `<a class="hm-c${ready ? '' : ' off'}" href="#${id}">${inner}</a>` : `<div class="hm-c off">${inner}</div>`; }).join('')}</div>
+  <div class="hm-grid">${UDDESA.filter(u => u[2] !== 'sanghadisesa-uddesa' || sdRules.length).map(([n, c, id, d]) => { const ready = d > 0, inner = `<span class="hm-n">${c}</span><b>${esc(n)}</b><small>${T('සික්ඛාපද', 'rules')} ${c}</small><span class="hm-st${ready ? ' on' : ''}">${ready ? `${d} / ${c} ${T('සූදානම්', 'ready')}` : tr('ළඟදී')}</span>`; return id ? `<a class="hm-c${ready ? '' : ' off'}" href="#${id}">${inner}</a>` : `<div class="hm-c off">${inner}</div>`; }).join('')}</div>
 
   ${secH(tr('පාරාජික උද්දේසය'), 'par')}
   <div class="hm-rules">${rules.map((k, i) => k.soon ? `<div class="hm-r off"><span class="hm-rn">${i + 1}</span><span><b>${esc(tr(k.t).replace(/^\d+\.\s*/, ''))}</b><small>${tr('ළඟදී')}</small></span></div>` : `<a class="hm-r" href="#${k.id}"><span class="hm-rn">${i + 1}</span><span><b>${esc(tr(k.t).replace(/^\d+\.\s*/, ''))}</b><span class="pl">${esc(pTxt(k.pl))}</span></span><span class="hm-go">${ico.arrow}</span></a>`).join('')}</div>
 
-  ${secH(tr('සංඝාදිසේස උද්දේසය'), 'sd')}
+  ${sdRules.length ? secH(tr('සංඝාදිසේස උද්දේසය'), 'sd') : ''}
   <div class="hm-rules sd">${sdRules.map((k, i) => k.soon ? `<div class="hm-r off"><span class="hm-rn">${i + 1}</span><span><b>${esc(tr(k.t).replace(/^\d+\.\s*/, ''))}</b><small>${tr('ළඟදී')}</small></span></div>` : `<a class="hm-r" href="#${k.id}"><span class="hm-rn">${i + 1}</span><span><b>${esc(tr(k.t).replace(/^\d+\.\s*/, ''))}</b><span class="pl">${esc(pTxt(k.pl))}</span></span><span class="hm-go">${ico.arrow}</span></a>`).join('')}</div>
 
   ${secH(T('වර්ණ සංකේත', 'Colour key'), 'pali')}
@@ -922,7 +922,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     navigator.serviceWorker.addEventListener('message', ({ data }) => {
       if (data.type === 'status') updStatus((LX[lang] ? LX[lang].msg.ready : lang === 'zh' ? '可离线使用 · 版本 ' : lang === 'hi' ? 'ऑफ़लाइन उपयोग के लिए तैयार · संस्करण ' : lang === 'en' ? 'Offline ready · version ' : 'Offline භාවිතයට සූදානම් · අනුවාදය ') + data.v + (data.t ? ` · ${fmtDate(data.t)}` : ''));
       // පිටුව විවෘත කළ විගසම යාවත්කාලීනයක් ලැබුණොත් ස්වයංක්‍රීයව නැවුම් කරයි; පසුව නම් බොත්තමක් පෙන්වයි
-      if (data.type === 'updated' && performance.now() < 10000 && !sessionStorage.getItem('pm-reloaded')) { sessionStorage.setItem('pm-reloaded', '1'); location.reload(); return; }
+      if (data.type === 'updated' && (performance.now() < 10000 || !store.get('pm-lang-chosen')) && !sessionStorage.getItem('pm-reloaded')) { sessionStorage.setItem('pm-reloaded', '1'); location.reload(); return; }
       if (data.type === 'updated') toast(LX[lang] ? LX[lang].msg.updated(data.files.length) : lang === 'zh' ? `已下载更新（${data.files.length} 个部分）。` : lang === 'hi' ? `अपडेट डाउनलोड हो गया (${data.files.length} भाग)।` : lang === 'en' ? `Update downloaded (${data.files.length} part${data.files.length > 1 ? 's' : ''}).` : `නව යාවත්කාලීනයක් ලැබුණා (කොටස් ${data.files.length}).`, LX[lang] ? LX[lang].msg.reload : lang === 'zh' ? '重新加载' : lang === 'hi' ? 'फिर से लोड करें' : lang === 'en' ? 'Reload' : 'නැවුම් කරන්න', () => location.reload());
       if (data.type === 'uptodate' && data.manual) toast(LX[lang] ? LX[lang].msg.uptodate : lang === 'zh' ? '已是最新版本。' : lang === 'hi' ? 'ऐप पहले से अद्यतन है।' : lang === 'en' ? 'Already up to date.' : 'යෙදුම යාවත්කාලීනයි.');
       if (data.type === 'offline' && data.manual) toast(LX[lang] ? LX[lang].msg.offline : lang === 'zh' ? '离线：无法检查更新。' : lang === 'hi' ? 'ऑफ़लाइन: अपडेट जाँच नहीं सके।' : lang === 'en' ? 'Offline: could not check for updates.' : 'අන්තර්ජාලය නැත. යාවත්කාලීන පරීක්ෂා කළ නොහැක.');
