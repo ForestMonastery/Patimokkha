@@ -30,10 +30,11 @@ const NAV = [
   ]},
 ];
 const TABS = [['story', 'කථා වස්තුව'], ['kv', 'කඞ්ඛාවිතරණී'], ['s17', 'සප්තදසාකාරය']];
-const TOC = x => [
+const vvTitle = P => (P && (P.vinita || []).some(g => /වින්‍යවත්ථු නැත/.test(g.b))) ? 'ඇවැත් විනිශ්චය' : 'විනීතවත්ථු';
+const TOC = (x, P) => [
   [`${x}-story`, 'කථා වස්තුව'],
   [`${x}-pada`, 'පද භාජනීය'],
-  [`${x}-vinita`, 'විනීතවත්ථු'],
+  [`${x}-vinita`, vvTitle(P)],
   [`${x}-kv`, 'කඞ්ඛාවිතරණී වර්ණනාව'],
   [`${x}-s17`, 'සප්තදසාකාරය'],
 ];
@@ -41,7 +42,7 @@ const PAGE_DATA = { 'parajika-1': () => [window.P1, window.KV_P1], 'parajika-2':
 // page id → id prefix / data key: 'parajika-3' → 'p3', 'sanghadisesa-1' → 's1'
 const pkey = id => (id.startsWith('sanghadisesa') ? 's' : 'p') + id.split('-')[1];
 const ruleKey = P => P.key || 'P' + P.no;
-const tocFor = id => PAGE_DATA[id] ? TOC(pkey(id)) : id === 'bahira-nidana' && window.BN ? window.BN.tabs.map((t, i) => [`bn-${t.k}`, `${i + 1}. ${((lang === 'zh' ? window.BN_ZH : lang === 'hi' ? window.BN_HI : (LX[lang] && window[`BN_${lang.toUpperCase()}`]) || (lang === 'en' && window.BN_EN)) || { tabs: [] }).tabs[i]?.t || t.t}`])
+const tocFor = id => PAGE_DATA[id] ? TOC(pkey(id), (PAGE_DATA[id]() || [])[0]) : id === 'bahira-nidana' && window.BN ? window.BN.tabs.map((t, i) => [`bn-${t.k}`, `${i + 1}. ${((lang === 'zh' ? window.BN_ZH : lang === 'hi' ? window.BN_HI : (LX[lang] && window[`BN_${lang.toUpperCase()}`]) || (lang === 'en' && window.BN_EN)) || { tabs: [] }).tabs[i]?.t || t.t}`])
   : id === 'nidana-uddesa' && window.NID ? [['nid-text', lang === 'zh' && window.NID_ZH ? '1. 序分原文（Nidāna）' : lang === 'hi' && window.NID_HI ? '1. निदान पाठ' : (LX[lang] && window[`NID_${lang.toUpperCase()}`]) || (lang === 'en' && window.NID_EN) ? ux('1. The Nidāna text') : '1. නිදාන පාඨය'], ...window.NID.kvGroups.map((g, i) => [`nid-kv-${i + 1}`, `2.${i + 1} ${((lang === 'zh' && window.NID_ZH) || (lang === 'hi' && window.NID_HI) || (LX[lang] && window[`NID_${lang.toUpperCase()}`]) || (lang === 'en' && window.NID_EN) || { kvGroups: [] }).kvGroups[i]?.h || g.h}`])] : null;
 
 // ───────── සලකුණු → HTML ─────────
@@ -234,7 +235,7 @@ function pageRule(P, KV) {
   </tbody></table></div>${P.padaSp.map(spCard).join('')}`;
 
   // 3. විනීතවත්ථු
-  h += `<h3 class="sec" id="${x}-vinita"><span class="n">3</span>${tr('විනීතවත්ථු')}</h3>${CANON}`;
+  h += `<h3 class="sec" id="${x}-vinita"><span class="n">3</span>${tr(vvTitle(P))}</h3>${CANON}`;
   (P.vinita || []).forEach((g, gi) => { h += `<h4 class="sub" id="${x}-vv-${gi + 1}">3.${gi + 1} ${g.h}</h4>${blocks(g.b)}${(g.sp || []).map(spCard).join('')}`; });
 
   h += `</section><section class="tab" data-tab="kv" hidden>`;
