@@ -368,9 +368,10 @@ function pageUddesaEnd() {
 
 function pageSdEnd() {
   const E = window.SD_END; if (!E) return '';
-  return `<h3 class="sec" id="sd-end">සංඝාදිසේස උද්දේසයේ අවසානය</h3><p class="secsrc">මූලාශ්‍රය: <span style="color:var(--canon);font-weight:700">භික්ඛුපාතිමොක්ඛ පාළිය</span> · <span style="color:var(--kv);font-weight:700">කඞ්ඛාවිතරණී</span></p>
+  return `<h3 class="sec" id="sd-end">සංඝාදිසේස උද්දේසයේ අවසානය</h3><p class="secsrc">මූලාශ්‍රය: <span style="color:var(--canon);font-weight:700">භික්ඛුපාතිමොක්ඛ පාළිය</span> · <span style="color:var(--kv);font-weight:700">කඞ්ඛාවිතරණී අට්ඨකථාව</span></p>
     <div class="rule"><div class="lab">නිගමන පාඨය</div><div class="p">${paliInline(E.p)}</div><div class="s">${blocks(E.s)}</div></div>
-    ${E.cards.map((c, i) => `<article class="card kv"><div class="hd"><span class="num">කඞ්ඛා</span><h6>${inline(c.t)}</h6></div><div class="bd">${blocks(c.s)}</div>${paliDetails(c.p, 'කඞ්ඛාවිතරණී පාළි පාඨය', `නිගමනවණ්ණනා ${i + 1}`, false)}</article>`).join('')}`;
+    <h4 class="sub" id="sd-end-kv">කඞ්ඛාවිතරණී අට්ඨකථාව — නිගමනවණ්ණනා</h4><p class="secsrc">මූලාශ්‍රය: <span style="color:var(--kv);font-weight:700">කඞ්ඛාවිතරණී අට්ඨකථාව</span> (සඞ්ඝාදිසෙසවණ්ණනා · නිගමනවණ්ණනා)</p>
+    ${E.cards.map((c, i) => `<article class="card kv"><div class="hd"><span class="num">කඞ්ඛා</span><h6>${inline(c.t)}</h6></div><div class="bd">${blocks(c.s)}</div>${paliDetails(c.p, 'කඞ්ඛාවිතරණී අට්ඨකථා පාළි පාඨය', `නිගමනවණ්ණනා ${i + 1}`, false)}</article>`).join('')}`;
 }
 
 const PAGES = {
