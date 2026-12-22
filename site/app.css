@@ -114,6 +114,22 @@ body.searching .hs-wrap{display:flex;position:absolute;z-index:3;top:50%;right:1
 .hs-res .hs-s{display:block;font-size:14px;line-height:1.6;color:var(--ink2)}
 .hs-res .hs-s.pl{font-family:"Noto Serif Sinhala",serif;color:var(--pali)}
 .hs-res mark{background:var(--hl-s);color:inherit;border-radius:3px;padding:0 2px}
+.hs-modes{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:2}
+.hs-modes button{border:0;background:var(--bg2);color:var(--ink2);font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;cursor:pointer}
+.hs-modes button.on{background:var(--brand);color:#fff}
+.hs-pali{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2);cursor:pointer}
+.hs-meta{top:49px}
+.hs-res .hs-g{padding:4px 0 6px}
+.hs-gh{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;font-size:13px;color:var(--brand)}
+.hs-cnt{background:var(--bg2);color:var(--ink2);border-radius:999px;padding:0 8px;font-size:12px}
+.hs-sub{list-style:none;margin:0;padding:0 0 0 6px;border-left:3px solid var(--line)}
+.hs-more{border:0;background:transparent;color:var(--kv);font:inherit;font-size:13px;padding:6px 12px;cursor:pointer}
+.hs-nums{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px}
+.hs-nums button{border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit;min-width:38px;padding:4px 10px;border-radius:10px;cursor:pointer}
+.hs-nums button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.hs-n{display:inline-grid;place-items:center;min-width:26px;height:26px;margin-right:8px;border-radius:50%;background:var(--brand);color:#fff;font-size:13px}
+.hs-items{margin:4px 0 0 1.4em;padding:0;font-size:13.5px;color:var(--ink2);line-height:1.55}
+.hs-list small{color:var(--ink2);margin-left:1.4em}
 .flash{animation:flash 2s ease-out}
 @keyframes flash{0%,30%{box-shadow:0 0 0 4px #f0a868;background-color:color-mix(in srgb,#f0a868 22%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
 
