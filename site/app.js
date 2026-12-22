@@ -1079,7 +1079,7 @@ const NUMW = {
 };
 const W2N = {}; for (const n in NUMW) NUMW[n].split(' ').forEach(w => { W2N[w.toLowerCase()] = +n; });
 const toks = s => s.split(/[\s,.;:!?()“”"'‘’\-—–·/]+/).filter(Boolean);
-const labNum = s => { const ws = toks(s.toLowerCase()), r = new Set(); ws.forEach(w => { if (W2N[w]) r.add(W2N[w]); const m = w.match(/^(\d{1,2})$/); if (m) r.add(+m[1]); }); return r; };
+const labNum = s => { const r = new Set(); toks(s.toLowerCase()).forEach(w => { if (W2N[w]) r.add(W2N[w]); }); return r; };
 const QUICK = [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 17];
 // ----- UI -----
 const modeBar = () => {
@@ -1127,7 +1127,7 @@ const runList = (q, raw) => {
     const nums = labNum(l.nl);
     if (n != null && l.items.length !== n && !nums.has(n)) return;
     if (rest.length && !rest.every(w => isLat(w) ? ROM(l.n).s.includes(wkey(w)) : l.n.includes(w))) return;
-    res.push([(n != null ? (l.items.length === n ? 2 : 0) + (nums.has(n) ? 3 : 0) : 0), i]);
+    res.push([n != null ? (l.items.length === n ? 5 : 0) + (nums.has(n) ? 2 : 0) : 0, i]);
   });
   res.sort((a, b) => b[0] - a[0] || a[1] - b[1]);
   hits = res.slice(0, 80).map(([, i]) => LISTS[i]);
