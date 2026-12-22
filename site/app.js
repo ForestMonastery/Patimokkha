@@ -983,9 +983,22 @@ const ROM = (() => {
   };
 })();
 let INDEX = null;
+let LISTS = [];
+const LMARK = /^\s*(?:- |\d+(?:–\d+)?\. |\(\d+\) |\*\*[කඛගඝඞචඡජඣඤටඨඩඪණ]\.\*\*\s*)/;
+const extractLists = (L, raw, title, pg, id, crumb) => {
+  let cur = null, last = '';
+  const flush = () => { if (cur && cur.items.length >= 2) L.push({ pg, id, crumb, label: cur.label, items: cur.items, n: norm(cur.label + ' ' + cur.items.join(' ')), nl: norm(cur.label + ' ' + title) }); cur = null; };
+  String(raw || '').split('\n').forEach(ln => {
+    if (/^\|/.test(ln)) { flush(); return; }
+    if (LMARK.test(ln)) { (cur = cur || { label: last || strip(title), items: [] }).items.push(strip(ln.replace(LMARK, ''))); }
+    else if (ln.trim()) { flush(); last = strip(ln).slice(0, 140); }
+  });
+  flush();
+};
 const buildIndex = () => {
-  const I = [], add = (pg, id, crumb, title, text, pali) => I.push({ pg, id, crumb, title: strip(title), text: strip(text), pali: strip(pali), n: norm(title + ' ' + text + ' ' + (pali || '')) });
-  const fin = () => I.forEach(e => { e.r = ROM(e.n).s; e.rt = ROM(e.title).s; });
+  const I = [], add = (pg, id, crumb, title, text, pali) => { I.push({ pg, id, crumb, title: strip(title), text: strip(text), pali: strip(pali), n: norm(title + ' ' + text + ' ' + (pali || '')), nt: norm(title + ' ' + text) }); extractLists(LISTS, text, title, pg, id, crumb); };
+  LISTS = [];
+  const fin = () => I.forEach(e => { e.rr = ROM(e.nt).s; e.rt = ROM(e.title).s; });
   const nm = id => tr(NAV.flatMap(g => g.items.flatMap(it => [it, ...(it.kids || [])])).find(x => x.id === id)?.t || id);
   if (window.BN) {
     add('bahira-nidana', 'main', nm('bahira-nidana'), nm('bahira-nidana'), window.BN.intro.b, window.BN.intro.p);
@@ -1037,22 +1050,89 @@ const find = (t, w, k) => {
   return [a, b];
 };
 let hits = [];
+const st = (si, en) => lang === 'si' ? si : en;
+let smode = store.get('pm-smode') || 'name', spali = store.get('pm-spali') === '1';
+if (!['name', 'text', 'list'].includes(smode)) smode = 'name';
+const OPEN = {};
+// ----- නම් (ශික්ෂාපද නාම) -----
+let NAMES = null;
+const buildNames = () => {
+  const N = [];
+  NAV.forEach(g => g.items.forEach(it => {
+    const kids = it.kids && it.kids.length ? it.kids : [it];
+    kids.forEach(k => {
+      if (!hasTr(k) || k.soon) return;
+      const title = tr(k.t), sub = (k.pl || '').replace(/…/g, ' ').slice(0, 90);
+      const e = { pg: k.id, id: 'main', crumb: it.kids ? tr(it.t) : tr(g.grp), title, sub, n: norm(k.t + ' ' + title + ' ' + (k.pl || '') + ' ' + (k.id.replace(/-/g, ' '))) };
+      e.r = ROM(e.n).s; e.rt = ROM(k.t + ' ' + title).s; N.push(e);
+    });
+  }));
+  return N;
+};
+// ----- ලැයිස්තු (ගණන් ලැයිස්තු) -----
+const NUMW = {
+  2: 'දෙක දෙකක් දෙකකි දෙකකින් දෙදෙනා දෙවැදෑරුම් ද්වි ද්වෙ two dve dvi', 3: 'තුන තුනක් තුනකි තුනකින් තුන් ත්‍රි තයො ති three tayo tisso', 4: 'සතර සතරක් සතරකි හතර හතරක් සිව් චතු චත්තාරො four cattaro catu',
+  5: 'පහ පහක් පහකි පස් පඤ්ච five panca', 6: 'සය සයක් හය හයක් ඡ six cha', 7: 'සත සතක් හත හතක් සප්ත සත්ත seven satta', 8: 'අට අටක් අට්ඨ eight attha',
+  9: 'නවය නවයක් නව nine nava', 10: 'දහය දහයක් දස දසය දසයක් ten dasa', 11: 'එකොළොස එකොළහ එකාදස eleven ekadasa', 12: 'දොළොස දොළහ ද්වාදස twelve dvadasa',
+  13: 'දහතුන තෙළෙස් තෙරස thirteen terasa', 14: 'දහහතර තුදුස් චුද්දස fourteen cuddasa', 15: 'පහළොව පසළොස් පන්නරස fifteen pannarasa', 16: 'දහසය සොළොස් සොළස sixteen solasa',
+  17: 'දහහත සත්තරස සප්තදස seventeen sattarasa', 18: 'දහඅට අටළොස් අට්ඨාරස eighteen attharasa', 20: 'විස්ස විසි වීසති twenty visati'
+};
+const W2N = {}; for (const n in NUMW) NUMW[n].split(' ').forEach(w => { W2N[w.toLowerCase()] = +n; });
+const toks = s => s.split(/[\s,.;:!?()“”"'‘’\-—–·/]+/).filter(Boolean);
+const labNum = s => { const ws = toks(s.toLowerCase()), r = new Set(); ws.forEach(w => { if (W2N[w]) r.add(W2N[w]); const m = w.match(/^(\d{1,2})$/); if (m) r.add(+m[1]); }); return r; };
+const QUICK = [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 17];
+// ----- UI -----
+const modeBar = () => {
+  const b = (m, si, en) => `<button type="button" role="tab" data-sm="${m}" aria-selected="${smode === m}" class="${smode === m ? 'on' : ''}">${st(si, en)}</button>`;
+  return b('name', 'නාම', 'Names') + b('text', 'අන්තර්ගතය', 'Content') + b('list', 'ලැයිස්තු', 'Lists') + (smode === 'text' ? `<label class="hs-pali"><input type="checkbox" data-spali ${spali ? 'checked' : ''}><span>${st('පාළි ද', '+ Pāḷi')}</span></label>` : '');
+};
+const phText = () => smode === 'text' ? st('පෙළ තුළ වචනයක් සොයන්න…', 'Search inside the text…') : smode === 'list' ? st('අංකයක් — උදා. 10, දස…', 'A number — e.g. 10, ten…') : st('ශික්ෂාපදයේ නම සොයන්න…', 'Search by rule name…');
+let needR = false;
+const ensureR = () => { if (needR) return; needR = true; INDEX.forEach(e => { e.r = ROM(e.n).s; }); };
+const meta = n => n ? (LX[lang] ? LX[lang].msg.results(`${n}`) : lang === 'zh' ? `${n} 条结果` : lang === 'hi' ? `${n} परिणाम` : lang === 'en' ? `${n} results` : `ප්‍රතිඵල ${n}`) : (LX[lang] ? LX[lang].msg.none : lang === 'zh' ? '没有结果。' : lang === 'hi' ? 'कोई परिणाम नहीं।' : lang === 'en' ? 'No results.' : 'ප්‍රතිඵල නැත.');
+const hl = (t, w, k) => { const r = find(t, w, k); return r ? esc(t.slice(0, r[0])) + `<mark>${esc(t.slice(r[0], r[1]))}</mark>` + esc(t.slice(r[1])) : esc(t); };
+const showPanel = html => { $('hsRes').innerHTML = html; hsPanel.hidden = false; };
 const runSearch = () => {
-  const q = norm(hsQ.value); $('hsX').hidden = !hsQ.value;
-  const words = q.split(' ').filter(Boolean).map(w => [w, wkey(w)]).filter(([w, k]) => k.length >= (isLat(w) ? 2 : 1));
-  if (q.length < 2 || !words.length) { hsPanel.hidden = true; return; }
-  INDEX = INDEX || buildIndex();
+  $('hsModes').innerHTML = modeBar(); hsQ.placeholder = phText();
+  const raw = hsQ.value; $('hsX').hidden = !raw;
+  const q = norm(raw);
+  const words = q.split(' ').filter(Boolean).map(w => [w, wkey(w)]).filter(([w, k]) => k.length >= (isLat(w) ? 1 : 1));
+  hits = [];
+  if (smode === 'list') return runList(q, raw);
+  if (!words.length || (smode === 'text' && q.length < 2)) { $('hsMeta').textContent = smode === 'text' ? st('පෙළ තුළ වචනයක් ලියන්න (අකුරු දෙකක් හෝ වැඩි).', 'Type a word to find inside the text (2+ letters).') : st('ශික්ෂාපදයක නමින් සොයන්න.', 'Search by the name of a rule.'); showPanel(''); return; }
   const [w0, k0] = words[0], full = isLat(q) ? ROM(q).s.trim() : q;
-  hits = INDEX.map(e => { if (!words.every(([w, k]) => has(e, w, k))) return null; let sc = 0; if (isLat(q) ? e.rt.includes(full) : e.title.toLowerCase().includes(q)) sc += 10; if (isLat(q) ? e.r.includes(full) : e.n.includes(q)) sc += 3; return [sc, e]; }).filter(Boolean).sort((a, b) => b[0] - a[0]).slice(0, 60).map(x => x[1]);
-  $('hsMeta').textContent = hits.length ? (LX[lang] ? LX[lang].msg.results(`${hits.length}${hits.length === 60 ? '+' : ''}`) : lang === 'zh' ? `${hits.length}${hits.length === 60 ? '+' : ''} 条结果` : lang === 'hi' ? `${hits.length}${hits.length === 60 ? '+' : ''} परिणाम` : lang === 'en' ? `${hits.length}${hits.length === 60 ? '+' : ''} results` : `ප්‍රතිඵල ${hits.length}${hits.length === 60 ? '+' : ''}`) : (LX[lang] ? LX[lang].msg.none : lang === 'zh' ? '没有结果。' : lang === 'hi' ? 'कोई परिणाम नहीं।' : lang === 'en' ? 'No results.' : 'ප්‍රතිඵල නැත.');
-  $('hsRes').innerHTML = hits.map((e, i) => {
-    let pl = false, r = find(e.text, w0, k0), src = e.text;
-    if (!r && (r = find(e.pali, w0, k0))) { src = e.pali; pl = true; }
-    const sn = r ? cut(src, r[0], r[1]) : esc(e.text.slice(0, 160)) + (e.text.length > 160 ? '…' : '');
-    const tr0 = find(e.title, w0, k0), tt = tr0 ? esc(e.title.slice(0, tr0[0])) + `<mark>${esc(e.title.slice(tr0[0], tr0[1]))}</mark>` + esc(e.title.slice(tr0[1])) : esc(e.title);
-    return `<li><a href="#${e.pg}" data-hit="${i}"><span class="hs-c">${esc(e.crumb)}</span><b>${tt}</b><span class="hs-s${pl ? ' pl' : ''}">${sn}</span></a></li>`;
-  }).join('');
-  hsPanel.hidden = false;
+  if (smode === 'name') {
+    NAMES = NAMES || buildNames();
+    hits = NAMES.map(e => { if (!words.every(([w, k]) => isLat(w) ? e.r.includes(k) : e.n.includes(w))) return null; let sc = 0; if (isLat(q) ? e.rt.includes(full) : e.title.toLowerCase().includes(q)) sc += 10; return [sc, e]; }).filter(Boolean).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+    $('hsMeta').textContent = meta(hits.length);
+    return showPanel(hits.map((e, i) => `<li><a href="#${e.pg}" data-hit="${i}"><span class="hs-c">${esc(e.crumb)}</span><b>${hl(e.title, w0, k0)}</b><span class="hs-s">${esc(e.sub)}</span></a></li>`).join(''));
+  }
+  INDEX = INDEX || buildIndex(); if (spali) ensureR();
+  const hasT = (e, w, k) => isLat(w) ? (spali ? e.r : e.rr).includes(k) : (spali ? e.n : e.nt).includes(w);
+  hits = INDEX.map(e => { if (!words.every(([w, k]) => hasT(e, w, k))) return null; let sc = 0; if (isLat(q) ? e.rt.includes(full) : e.title.toLowerCase().includes(q)) sc += 10; if (isLat(q) ? (spali ? e.r : e.rr).includes(full) : (spali ? e.n : e.nt).includes(q)) sc += 3; return [sc, e]; }).filter(Boolean).sort((a, b) => b[0] - a[0]).slice(0, 400).map(x => x[1]);
+  const G = new Map(); hits.forEach((e, i) => { if (!G.has(e.pg)) G.set(e.pg, []); G.get(e.pg).push(i); });
+  $('hsMeta').textContent = hits.length ? st(`ස්ථාන ${hits.length}${hits.length === 400 ? '+' : ''} · පිටු ${G.size}`, `${hits.length}${hits.length === 400 ? '+' : ''} places · ${G.size} pages`) : meta(0);
+  const nm = id => tr(NAV.flatMap(g => g.items.flatMap(it => [it, ...(it.kids || [])])).find(x => x.id === id)?.t || id);
+  const row = i => { const e = hits[i]; let pl = false, r = find(e.text, w0, k0), src = e.text; if (!r && spali && (r = find(e.pali, w0, k0))) { src = e.pali; pl = true; } const sn = r ? cut(src, r[0], r[1]) : esc(e.text.slice(0, 160)) + (e.text.length > 160 ? '…' : ''); return `<li><a href="#${e.pg}" data-hit="${i}"><span class="hs-c">${esc(e.crumb)}</span><b>${hl(e.title, w0, k0)}</b><span class="hs-s${pl ? ' pl' : ''}">${sn}</span></a></li>`; };
+  showPanel([...G.entries()].map(([pg, ix]) => { const show = OPEN[pg] ? ix : ix.slice(0, 3); return `<li class="hs-g"><div class="hs-gh"><b>${esc(nm(pg))}</b><span class="hs-cnt">${ix.length}</span></div><ol class="hs-sub">${show.map(row).join('')}${ix.length > show.length ? `<li><button type="button" class="hs-more" data-more="${pg}">${st(`මෙම පිටුවේ තවත් ${ix.length - show.length} ක්`, `${ix.length - show.length} more on this page`)}</button></li>` : ''}</ol></li>`; }).join(''));
+};
+const runList = (q, raw) => {
+  INDEX = INDEX || buildIndex();
+  const toks0 = toks(q); let n = null; const rest = [];
+  toks0.forEach(w => { if (n == null && /^\d{1,2}$/.test(w)) n = +w; else if (n == null && W2N[w]) n = W2N[w]; else rest.push(w); });
+  const chips = `<li class="hs-nums">${QUICK.map(k => `<button type="button" data-sq="${k}" class="${n === k ? 'on' : ''}">${k}</button>`).join('')}</li>`;
+  if (n == null && !rest.length) { $('hsMeta').textContent = st('ගණන් ලැයිස්තු: අංකයක් තෝරන්න — උදා. "දස", "10", "අර්ථ දහය".', 'Numbered lists: pick a number — e.g. "ten", "10".'); return showPanel(chips); }
+  const res = [];
+  LISTS.forEach((l, i) => {
+    const nums = labNum(l.nl);
+    if (n != null && l.items.length !== n && !nums.has(n)) return;
+    if (rest.length && !rest.every(w => isLat(w) ? ROM(l.n).s.includes(wkey(w)) : l.n.includes(w))) return;
+    res.push([(n != null ? (l.items.length === n ? 2 : 0) + (nums.has(n) ? 3 : 0) : 0), i]);
+  });
+  res.sort((a, b) => b[0] - a[0] || a[1] - b[1]);
+  hits = res.slice(0, 80).map(([, i]) => LISTS[i]);
+  $('hsMeta').textContent = hits.length ? st(`ලැයිස්තු ${res.length}`, `${res.length} lists`) : meta(0);
+  showPanel(chips + hits.map((l, i) => `<li><a href="#${l.pg}" data-hit="${i}" class="hs-list"><span class="hs-c">${esc(l.crumb)}</span><b><span class="hs-n">${l.items.length}</span>${esc(l.label)}</b><ol class="hs-items">${l.items.slice(0, 12).map(s => `<li>${esc(s.slice(0, 120))}</li>`).join('')}</ol>${l.items.length > 12 ? `<small>+${l.items.length - 12}</small>` : ''}</a></li>`).join(''));
 };
 const closeSearch = () => { hsPanel.hidden = true; document.body.classList.remove('searching'); if (document.activeElement === hsQ) hsQ.blur(); };
 const goHit = e => {
@@ -1063,12 +1143,21 @@ const goHit = e => {
 };
 let hsT;
 hsQ.addEventListener('input', () => { clearTimeout(hsT); hsT = setTimeout(runSearch, 120); });
-hsQ.addEventListener('focus', () => { openSet(false); if (hsQ.value.trim().length >= 2) runSearch(); });
+hsQ.addEventListener('focus', () => { openSet(false); hsQ.placeholder = phText(); runSearch(); });
 $('hsForm').addEventListener('submit', e => { e.preventDefault(); runSearch(); if (hits[0]) goHit(hits[0]); });
 $('hsX').addEventListener('click', () => { hsQ.value = ''; $('hsX').hidden = true; hsPanel.hidden = true; hsQ.focus(); });
 hsQ.addEventListener('keydown', e => { if (e.key === 'Escape') closeSearch(); });
-$('hsRes').addEventListener('click', e => { const a = e.target.closest('[data-hit]'); if (a) { e.preventDefault(); goHit(hits[+a.dataset.hit]); } });
-$('hsOpen').addEventListener('click', () => { openSet(false); document.body.classList.add('searching'); hsQ.focus(); });
+$('hsRes').addEventListener('click', e => {
+  const mo = e.target.closest('[data-more]'); if (mo) { e.stopPropagation(); OPEN[mo.dataset.more] = 1; const y = $('hsPanel').querySelector('.hs-in').scrollTop; runSearch(); $('hsPanel').querySelector('.hs-in').scrollTop = y; return; }
+  const sq = e.target.closest('[data-sq]'); if (sq) { e.stopPropagation(); hsQ.value = sq.dataset.sq; runSearch(); hsQ.focus(); return; }
+  const a = e.target.closest('[data-hit]'); if (a) { e.preventDefault(); goHit(hits[+a.dataset.hit]); }
+});
+$('hsModes').addEventListener('click', e => {
+  e.stopPropagation();
+  const m = e.target.closest('[data-sm]'); if (m) { smode = m.dataset.sm; store.set('pm-smode', smode); hsQ.placeholder = phText(); runSearch(); hsQ.focus(); return; }
+  const p = e.target.closest('[data-spali]'); if (p) { spali = p.checked; store.set('pm-spali', spali ? '1' : '0'); runSearch(); }
+});
+$('hsOpen').addEventListener('click', () => { openSet(false); document.body.classList.add('searching'); runSearch(); hsQ.focus(); });
 // පිටුවේ වෙනත් තැනක click කළ විට සෙවුම පෙර ප්‍රමාණයට
 document.addEventListener('click', e => { if (document.body.classList.contains('searching') && !hsPanel.contains(e.target) && !e.target.closest('#hsForm,#hsOpen')) closeSearch(); });
 applyLang();
