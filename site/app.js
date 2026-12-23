@@ -254,6 +254,7 @@ function pageRule(P, KV) {
   const rest = (P.kvSp || []).filter(x => x.kv === -1);
   if (rest.length) h += `<h4 class="sub" id="${x}-kv-sp">${T('සමන්තපාසාදිකාවෙන් අමතර විනිශ්චය', 'Further rulings from the Samantapāsādikā', '《普端严》（Samantapāsādikā）补充裁定', 'समन्तपासादिका से अतिरिक्त विनिश्चय')}</h4>${rest.map(spCard).join('')}`;
 
+  if (x === 's13' && window.SD_END && lang === 'si') h += sdEndKv();
   h += `</section><section class="tab" data-tab="s17" hidden>`;
   // 5. සප්තදසාකාරය
   h += `<h3 class="sec" id="${x}-s17">${tr('සප්තදසාකාරය')}</h3>${KVSRC}
@@ -366,12 +367,16 @@ function pageUddesaEnd() {
     ${spCard(E.sp)}`;
 }
 
+function sdEndKv() {
+  const E = window.SD_END; if (!E) return '';
+  return `<h4 class="sub" id="sd-end-kv">නිගමනවණ්ණනා</h4>
+    ${E.cards.map((c, i) => `<article class="card kv"><div class="hd"><span class="num">කඞ්ඛා</span><h6>${inline(c.t)}</h6></div><div class="bd">${blocks(c.s)}</div>${paliDetails(c.p, 'කඞ්ඛාවිතරණී අට්ඨකථා පාළි පාඨය', `නිගමනවණ්ණනා ${i + 1}`, false)}</article>`).join('')}`;
+}
 function pageSdEnd() {
   const E = window.SD_END; if (!E) return '';
-  return `<h3 class="sec" id="sd-end">සංඝාදිසේස උද්දේසයේ අවසානය</h3><p class="secsrc">මූලාශ්‍රය: <span style="color:var(--canon);font-weight:700">භික්ඛුපාතිමොක්ඛ පාළිය</span> · <span style="color:var(--kv);font-weight:700">කඞ්ඛාවිතරණී අට්ඨකථාව</span></p>
+  return `<h3 class="sec" id="sd-end">සංඝාදිසේස උද්දේසයේ අවසානය</h3><p class="secsrc">මූලාශ්‍රය: <span style="color:var(--canon);font-weight:700">භික්ඛුපාතිමොක්ඛ පාළිය</span></p>
     <div class="rule"><div class="lab">නිගමන පාඨය</div><div class="p">${paliInline(E.p)}</div><div class="s">${blocks(E.s)}</div></div>
-    <h4 class="sub" id="sd-end-kv">කඞ්ඛාවිතරණී අට්ඨකථාව — නිගමනවණ්ණනා</h4><p class="secsrc">මූලාශ්‍රය: <span style="color:var(--kv);font-weight:700">කඞ්ඛාවිතරණී අට්ඨකථාව</span> (සඞ්ඝාදිසෙසවණ්ණනා · නිගමනවණ්ණනා)</p>
-    ${E.cards.map((c, i) => `<article class="card kv"><div class="hd"><span class="num">කඞ්ඛා</span><h6>${inline(c.t)}</h6></div><div class="bd">${blocks(c.s)}</div>${paliDetails(c.p, 'කඞ්ඛාවිතරණී අට්ඨකථා පාළි පාඨය', `නිගමනවණ්ණනා ${i + 1}`, false)}</article>`).join('')}`;
+    <p class="secsrc">${st('නිගමනයේ කඞ්ඛාවිතරණී විවරණය', 'Kaṅkhāvitaraṇī commentary on this closing')}: <a href="#sanghadisesa-13">${tr('සංඝාදිසේස')} 13 › ${tr('කඞ්ඛාවිතරණී')}</a></p>`;
 }
 
 const PAGES = {
