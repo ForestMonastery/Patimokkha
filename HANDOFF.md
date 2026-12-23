@@ -50,6 +50,15 @@ The app is a static, offline-capable (PWA) **Sinhala study app for the Bhikkhu P
 - `GRP` and `KEYL` in app.js hold the rule groups (P, S, A); add the next group (Nissaggiya) there. `vvTitle()` is now worked out from the Sinhala data, so the English heading of section 3 is right for SD6–13 too.
 - The user plans an **English translation** and will give a separate prompt for it.
 
+### Nissaggiya Pācittiya (in progress, 1 / 30), Sinhala and English (added 2026-12-24)
+- **NP1 Kathina** done: `data/nissaggiya1.js` (`window.N1`, `key: 'N1'`), `data/kv-n1-pali.js` (`window.KV_N1`); two stories (Chabbaggiya; Ānanda's extra robe, anupaññatti "dasāhaparamaṃ"); pada = 6 rows; section 3 is "ඇවැත් විනිශ්චය" (no vinītavatthu): forfeiture 463–467, offence table 468, anāpatti 469, not returning the robe 470. KV = 6 paragraphs.
+- Opening of the uddesa: `data/np-open.js` (`window.NP_OPEN`), shown by `pageNpUddesa()` (`#nissaggiya-uddesa`). The closing goes there after rule 30.
+- Pipeline: `pipeline/np/` (`h.py` cuts the sources by line range and corrects four typing slips in the uploads, listed in `FIX`; `n1.py` holds the text; `python3 build.py <site/data>` writes the data files and the short stories). For the next rule add `nN.py` and an entry in `RULES`.
+- English: `data/nissaggiya1-en.js` (`window.N1_EN`), `data/np-open-en.js` (`window.NP_OPEN_EN`); sources in `pipeline/en/np/` (`n1.txt`, `common.py`, `python3 mk.py N <site/data>`, `python3 end.py <site/data>`, `SITE=<site> node cmp.js N`). Terms: adhiṭṭhāna = determine, vikappanā = assign, nissajjana = forfeit, paccuddhāra = revoke, palibodha = impediment, atirekacīvara = extra robe, parikkhāracoḷa = cloth for requisites. A new rule also needs its English name in the `EN` map in app.js.
+- Rules 2–30 are in NAV with `soon: true` (names from the Pātimokkha text in the KV file). The colouring of Pāḷi words uses the lists in `paliWords()`: add each new `NN` / `KV_NN` there.
+- Later nissaggiya rules can point to NP1 for the forfeiture procedure (KV: the same for all nissaggiyas), adhiṭṭhāna, vikappanā and the vipatti summary.
+- Readings to keep: a hole on the inner side (*orato*) of the margin breaks the adhiṭṭhāna of the three robes, one towards the edge (*parato*) does not; *muṭṭhipañcaka* / *muṭṭhittika* are kept as Pāḷi terms with "මිටි රියන්" beside them; *upacikā* = termites.
+
 ---
 
 ## 2. Sources (uploaded by the user)
