@@ -116,7 +116,7 @@ let RPW = null, ENW = null, DPW = null;
 const DIAC = /[āīūṃṅñṭḍṇḷ]/i;
 const enWords = t => t.toLowerCase().split(/[^a-zāīūṃṅñṭḍṇḷ’']+/).filter(Boolean).map(w => w.replace(/[’']s?$/, ''));
 // Ordinary English words that the test below would take for Pāḷi (they occur only in bold, or are spelled like a Pāḷi word, e.g. pure, there).
-const EN_PLAIN = new Set('a c d f pure there implored instructed insulted sly bet reconciled prison greatness investigating impatient wreaths charges'.split(' '));
+const EN_PLAIN = new Set('a c d f pure there implored instructed insulted sly bet reconciled prison greatness investigating impatient wreaths charges larger adjusts'.split(' '));
 const isPaliEn = seg => {
   if (!RPW) {
     RPW = new Set(); paliWords().W.forEach(w => RPW.add(roman(w).toLowerCase()));
@@ -445,13 +445,14 @@ function pageAnUddesa() {
     <div class="rule"><div class="lab">${T('නිගමන පාඨය', 'Closing text')}</div><div class="p">${paliInline(Z.p)}</div><div class="s">${blocks(Z.s)}</div></div>${kv(Z)}`;
 }
 
-// Nissaggiya Pācittiya opening and list (window.NP_OPEN). The closing comes after rule 30.
+// Nissaggiya Pācittiya opening and list (window.NP_OPEN; English window.NP_OPEN_EN laid over it). The closing comes after rule 30.
 function pageNpUddesa() {
-  const O = window.NP_OPEN;
-  return `<p class="eyebrow">භික්ඛු පාතිමොක්ඛය</p><h2 class="title">නිස්සග්ගිය පාචිත්තිය උද්දේසය</h2><p class="subtitle">නිස්සග්ගියපාචිත්තියා</p>
-    <p class="secsrc">මූලාශ්‍රය: <span style="color:var(--canon);font-weight:700">භික්ඛුපාතිමොක්ඛ පාළිය</span></p><div class="rule"><div class="lab">උද්දේස පාඨය</div><div class="p">${paliInline(O.p)}</div><div class="s">${blocks(O.s)}</div></div>
-    <article class="card kv"><div class="hd"><span class="num">කඞ්ඛා</span><h6>${inline(O.t)}</h6></div><div class="bd">${blocks(O.kv)}</div>${paliDetails(O.kvp, 'කඞ්ඛාවිතරණී පාළි පාඨය', pTxt('නිස්සග්ගියකණ්ඩ'), false)}</article>
-    <div class="list4">${NAV[1].items.find(x => x.id === 'nissaggiya-uddesa').kids.map((k, i) => `<a href="#${k.id}" class="${k.soon ? 'off' : ''}"><span class="n">${i + 1}</span><span><b>${esc(k.t.replace(/^\d+\.\s*/, ''))}</b><br>${k.soon ? `<small style="color:var(--ink2)">${tr('ළඟදී')}</small>` : `<span class="pl">${esc(k.pl)}</span>`}</span></a>`).join('')}</div>`;
+  const X = lang === 'en' && window.NP_OPEN_EN, O = enOver(window.NP_OPEN, X || null), T = (si, en) => X ? en : si;
+  const name = k => { const n = k.t.replace(/^\d+\.\s*/, ''); if (!X) return n; const r = roman(n.replace(/ සික්ඛාපදය$/, '')); return r[0].toUpperCase() + r.slice(1) + ' Sikkhāpada'; };
+  return `<p class="eyebrow">${T('භික්ඛු පාතිමොක්ඛය', 'Bhikkhu Pātimokkha')}</p><h2 class="title">${T('නිස්සග්ගිය පාචිත්තිය උද්දේසය', 'Nissaggiya Pācittiya Uddesa')}</h2><p class="subtitle">${T('නිස්සග්ගියපාචිත්තියා', 'Nissaggiyapācittiyā')}</p>
+    <p class="secsrc">${T('මූලාශ්‍රය', 'Source')}: <span style="color:var(--canon);font-weight:700">${T('භික්ඛුපාතිමොක්ඛ පාළිය', 'Bhikkhupātimokkha Pāḷi')}</span></p><div class="rule"><div class="lab">${T('උද්දේස පාඨය', 'Recitation text')}</div><div class="p">${paliInline(O.p)}</div><div class="s">${blocks(O.s)}</div></div>
+    <article class="card kv"><div class="hd"><span class="num">${T('කඞ්ඛා', 'Kaṅkhā')}</span><h6>${inline(O.t)}</h6></div><div class="bd">${blocks(O.kv)}</div>${paliDetails(O.kvp, T('කඞ්ඛාවිතරණී පාළි පාඨය', tr('කඞ්ඛාවිතරණී පාළි පාඨය')), pTxt('නිස්සග්ගියකණ්ඩ'), false)}</article>
+    <div class="list4">${NAV[1].items.find(x => x.id === 'nissaggiya-uddesa').kids.map((k, i) => `<a href="#${k.id}" class="${k.soon ? 'off' : ''}"><span class="n">${i + 1}</span><span><b>${esc(name(k))}</b><br>${k.soon ? `<small style="color:var(--ink2)">${T('ළඟදී', tr('ළඟදී'))}</small>` : `<span class="pl">${esc(X ? roman(k.pl) : k.pl)}</span>`}</span></a>`).join('')}</div>`;
 }
 
 const PAGES = {
@@ -585,8 +586,8 @@ const EN = {
   'යෙදුම install කරන්න': 'Install the app', 'Install කරන ආකාරය (Android · iPhone · Windows)': 'How to install (Android · iPhone · Windows)',
   'Offline ZIP ගොනුව බාගන්න': 'Download offline ZIP', 'යාවත්කාලීන පරීක්ෂා කරන්න': 'Check for updates', 'යෙදුම install කරන ආකාරය': 'How to install the app',
   'හැඳින්වීම': 'Introduction', 'භික්ඛු පාතිමොක්ඛය': 'Bhikkhu Pātimokkha', 'බාහිර නිදානය': 'Bāhira Nidāna', 'නිදාන උද්දේසය': 'Nidāna Uddesa',
-  'පාරාජික උද්දේසය': 'Pārājika Uddesa', 'සංඝාදිසේස උද්දේසය': 'Saṅghādisesa Uddesa', 'අනියත උද්දේසය': 'Aniyata Uddesa',
-  '1. පඨමඅනියත සික්ඛාපදය': '1. Paṭhama-aniyata Sikkhāpada', '2. දුතියඅනියත සික්ඛාපදය': '2. Dutiya-aniyata Sikkhāpada',
+  'පාරාජික උද්දේසය': 'Pārājika Uddesa', 'සංඝාදිසේස උද්දේසය': 'Saṅghādisesa Uddesa', 'අනියත උද්දේසය': 'Aniyata Uddesa', 'නිස්සග්ගිය පාචිත්තිය උද්දේසය': 'Nissaggiya Pācittiya Uddesa',
+  '1. පඨමඅනියත සික්ඛාපදය': '1. Paṭhama-aniyata Sikkhāpada', '2. දුතියඅනියත සික්ඛාපදය': '2. Dutiya-aniyata Sikkhāpada', '1. කථින සික්ඛාපදය': '1. Kathina Sikkhāpada',
   '1. සුක්කවිස්සට්ඨි සික්ඛාපදය': '1. Sukkavissaṭṭhi Sikkhāpada',
   '2. කායසංසග්ග සික්ඛාපදය': '2. Kāyasaṃsagga Sikkhāpada',
   '3. දුට්ඨුල්ලවාචා සික්ඛාපදය': '3. Duṭṭhullavācā Sikkhāpada',
