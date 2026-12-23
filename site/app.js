@@ -76,6 +76,8 @@ const markPali = h => h.split(/(\*\*.+?\*\*|\{\{.+?\}\}|\[\[.+?\]\])/).map(t => 
 let RPW = null, ENW = null, DPW = null;
 const DIAC = /[āīūṃṅñṭḍṇḷ]/i;
 const enWords = t => t.toLowerCase().split(/[^a-zāīūṃṅñṭḍṇḷ’']+/).filter(Boolean).map(w => w.replace(/[’']s?$/, ''));
+// Ordinary English words that the test below would take for Pāḷi (they occur only in bold, or are spelled like a Pāḷi word, e.g. pure, there).
+const EN_PLAIN = new Set('a c d f pure there implored instructed insulted sly bet reconciled prison greatness investigating impatient wreaths charges'.split(' '));
 const isPaliEn = seg => {
   if (!RPW) {
     RPW = new Set(); paliWords().W.forEach(w => RPW.add(roman(w).toLowerCase()));
@@ -83,6 +85,7 @@ const isPaliEn = seg => {
   }
   if (/[\u3000-\u9fff\uff00-\uffef\u0900-\u097f]/.test(seg)) return false; // Chinese or Hindi text inside the bold part
   const ws = enWords(seg.replace(/<[^>]+>|&#39;|&quot;/g, ' '));
+  if (!ws.some(w => DIAC.test(w)) && ws.some(w => EN_PLAIN.has(w))) return false;
   return ws.length > 0 && ws.every(w => RPW.has(w) || DIAC.test(w) || !ENW.has(w));
 };
 const isPaliHi = seg => {
@@ -254,7 +257,7 @@ function pageRule(P, KV) {
   const rest = (P.kvSp || []).filter(x => x.kv === -1);
   if (rest.length) h += `<h4 class="sub" id="${x}-kv-sp">${T('සමන්තපාසාදිකාවෙන් අමතර විනිශ්චය', 'Further rulings from the Samantapāsādikā', '《普端严》（Samantapāsādikā）补充裁定', 'समन्तपासादिका से अतिरिक्त विनिश्चय')}</h4>${rest.map(spCard).join('')}`;
 
-  if (x === 's13' && window.SD_END && lang === 'si') h += sdEndKv();
+  if (x === 's13' && window.SD_END && (lang === 'si' || (lang === 'en' && window.SD_END_EN))) h += sdEndKv();
   h += `</section><section class="tab" data-tab="s17" hidden>`;
   // 5. සප්තදසාකාරය
   h += `<h3 class="sec" id="${x}-s17">${tr('සප්තදසාකාරය')}</h3>${KVSRC}
@@ -367,26 +370,36 @@ function pageUddesaEnd() {
     ${spCard(E.sp)}`;
 }
 
+// Saṅghādisesa opening / closing: the English data (window.SD_END_EN) laid over the Sinhala
+const sdEn = () => lang === 'en' && window.SD_END_EN;
+const kaTag = () => sdEn() ? 'Kaṅkhā' : 'කඞ්ඛා';
 function sdEndKv() {
-  const E = window.SD_END; if (!E) return '';
-  return `<h4 class="sub" id="sd-end-kv">නිගමනවණ්ණනා</h4>
-    ${E.cards.map((c, i) => `<article class="card kv"><div class="hd"><span class="num">කඞ්ඛා</span><h6>${inline(c.t)}</h6></div><div class="bd">${blocks(c.s)}</div>${paliDetails(c.p, 'කඞ්ඛාවිතරණී අට්ඨකථා පාළි පාඨය', `නිගමනවණ්ණනා ${i + 1}`, false)}</article>`).join('')}`;
+  if (!window.SD_END) return '';
+  const E = enOver(window.SD_END, sdEn() || null);
+  return `<h4 class="sub" id="sd-end-kv">${sdEn() ? 'Commentary on the closing (Nigamanavaṇṇanā)' : 'නිගමනවණ්ණනා'}</h4>
+    ${E.cards.map((c, i) => `<article class="card kv"><div class="hd"><span class="num">${kaTag()}</span><h6>${inline(c.t)}</h6></div><div class="bd">${blocks(c.s)}</div>${paliDetails(c.p, sdEn() ? tr('කඞ්ඛාවිතරණී පාළි පාඨය') : 'කඞ්ඛාවිතරණී අට්ඨකථා පාළි පාඨය', pTxt(`නිගමනවණ්ණනා ${i + 1}`), false)}</article>`).join('')}`;
 }
 function pageSdEnd() {
-  const E = window.SD_END; if (!E) return '';
-  return `<h3 class="sec" id="sd-end">සංඝාදිසේස උද්දේසයේ අවසානය</h3><p class="secsrc">මූලාශ්‍රය: <span style="color:var(--canon);font-weight:700">භික්ඛුපාතිමොක්ඛ පාළිය</span></p>
-    <div class="rule"><div class="lab">නිගමන පාඨය</div><div class="p">${paliInline(E.p)}</div><div class="s">${blocks(E.s)}</div></div>
-    <p class="secsrc">${st('නිගමනයේ කඞ්ඛාවිතරණී විවරණය', 'Kaṅkhāvitaraṇī commentary on this closing')}: <a href="#sanghadisesa-13">${tr('සංඝාදිසේස')} 13 › ${tr('කඞ්ඛාවිතරණී')}</a></p>`;
+  if (!window.SD_END) return '';
+  const E = enOver(window.SD_END, sdEn() || null), T = (si, en) => sdEn() ? en : si;
+  return `<h3 class="sec" id="sd-end">${T('සංඝාදිසේස උද්දේසයේ අවසානය', 'The end of the Saṅghādisesa Uddesa')}</h3><p class="secsrc">${T('මූලාශ්‍රය', 'Source')}: <span style="color:var(--canon);font-weight:700">${T('භික්ඛුපාතිමොක්ඛ පාළිය', 'Bhikkhupātimokkha Pāḷi')}</span></p>
+    <div class="rule"><div class="lab">${T('නිගමන පාඨය', 'Closing text')}</div><div class="p">${paliInline(E.p)}</div><div class="s">${blocks(E.s)}</div></div>
+    <p class="secsrc">${st('නිගමනයේ කඞ්ඛාවිතරණී විවරණය', 'Kaṅkhāvitaraṇī commentary on this closing')}: <a href="#sanghadisesa-13">${sdEn() ? 'Saṅghādisesa' : tr('සංඝාදිසේස')} 13 › ${tr('කඞ්ඛාවිතරණී')}</a></p>`;
+}
+
+function pageSdUddesa() {
+  const U = (sdEn() || {}).ud, T = (si, en) => U ? en : si;
+  return `<p class="eyebrow">${T('භික්ඛු පාතිමොක්ඛය', 'Bhikkhu Pātimokkha')}</p><h2 class="title">${T('සංඝාදිසේස උද්දේසය', 'Saṅghādisesa Uddesa')}</h2><p class="subtitle">${T('සඞ්ඝාදිසෙසුද්දෙසො', 'Saṅghādisesuddeso')}</p>
+    <div class="rule"><div class="lab">${T('උද්දේස පාඨය', 'Recitation text')}</div><div class="p">${paliInline('ඉමෙ ඛො පනායස්මන්තො තෙරස සඞ්ඝාදිසෙසා ධම්මා උද්දෙසං ආගච්ඡන්ති.')}</div><div class="s">${U ? inline(U.s) : apTerms(inline('ආයුෂ්මතුනි, මේ සංඝාදිසේස ධර්ම දහතුන උද්දේසයට පැමිණෙත්.'))}</div></div>
+    <article class="card kv"><div class="hd"><span class="num">${kaTag()}</span><h6>${U ? inline(U.t) : '“ඉමෙ ඛො පනායස්මන්තො…” පද විවරණය'}</h6></div><div class="bd">${blocks(U ? U.kv : "- **“ඉමෙ ඛො පන”** යනු දැන් කිය යුතු දේ ඉදිරියට ගෙන හැර දැක්වීම යි.\n- **“ආයස්මන්තො”** යනු රැස් ව සිටින භික්ෂූන් වහන්සේලා ප්‍රිය වචනයෙන් ඇමතීම යි.\n- **“තෙරස”** යනු ගණන් සීමාව (දහතුනක් බව) යි.\n- **“සඞ්ඝාදිසෙසා”** යනු මේ නම ඇත්තෝ ය.\n- **“ධම්මා”** යනු ආපත්තීහු ය.\n- **“උද්දෙසං ආගච්ඡන්ති”** යනු {{r|ඒ ඒ ආපත්තියේ ස්වරූපයෙන් ම උදෙසිය යුතු බවට පැමිණෙති}} යන්න යි. {{s|නිදානයේ මෙන් “යස්ස සියා ආපත්ති” (යමකුට ආපත්තියක් වේ නම්) යන පොදු වචනයෙන් පමණක් නොවේ.}}")}</div>${paliDetails("**ඉමෙ** **ඛො පනා**ති ඉදානි වත්තබ්බානං අභිමුඛීකරණං. **ආයස්මන්තො**ති සන්නිපතිතානං පියවචනෙන ආලපනං. **තෙරසා**ති ගණනපරිච්ඡෙදො. **සඞ්ඝාදිසෙසා**ති එවංනාමකා. **ධම්මා**ති ආපත්තියො. **උද්දෙසං ආගච්ඡන්තී**ති සරූපෙන උද්දිසිතබ්බතං ආගච්ඡන්ති, න නිදානෙ විය ‘‘යස්ස සියා ආපත්තී’’ති සාධාරණවචනමත්තෙන.", 'කඞ්ඛාවිතරණී පාළි පාඨය', pTxt('සඞ්ඝාදිසෙසකණ්ඩ'), false)}</article>
+    <div class="list4 sd">${NAV[1].items[2].kids.map((k, i) => `<a href="#${k.id}" class="${k.soon ? 'off' : ''}"><span class="n">${i + 1}</span><span><b>${esc((U ? tr(k.t) : k.t).replace(/^\d+\.\s*/, ''))}</b>${k.soon ? '<br><small style="color:var(--ink2)">ළඟදී</small>' : `<br><span class="pl">${esc(U ? roman(k.pl) : k.pl)}</span>`}</span></a>`).join('')}</div>${pageSdEnd()}`;
 }
 
 const PAGES = {
   'home': pageHome,
   'bahira-nidana': () => pageBN(window.BN),
   'nidana-uddesa': () => pageNid(window.NID, window.KV_N),
-  'sanghadisesa-uddesa': () => `<p class="eyebrow">භික්ඛු පාතිමොක්ඛය</p><h2 class="title">සංඝාදිසේස උද්දේසය</h2><p class="subtitle">සඞ්ඝාදිසෙසුද්දෙසො</p>
-    <div class="rule"><div class="lab">උද්දේස පාඨය</div><div class="p">${paliInline('ඉමෙ ඛො පනායස්මන්තො තෙරස සඞ්ඝාදිසෙසා ධම්මා උද්දෙසං ආගච්ඡන්ති.')}</div><div class="s">${apTerms(inline('ආයුෂ්මතුනි, මේ සංඝාදිසේස ධර්ම දහතුන උද්දේසයට පැමිණෙත්.'))}</div></div>
-    <article class="card kv"><div class="hd"><span class="num">කඞ්ඛා</span><h6>“ඉමෙ ඛො පනායස්මන්තො…” පද විවරණය</h6></div><div class="bd">${blocks("- **“ඉමෙ ඛො පන”** යනු දැන් කිය යුතු දේ ඉදිරියට ගෙන හැර දැක්වීම යි.\n- **“ආයස්මන්තො”** යනු රැස් ව සිටින භික්ෂූන් වහන්සේලා ප්‍රිය වචනයෙන් ඇමතීම යි.\n- **“තෙරස”** යනු ගණන් සීමාව (දහතුනක් බව) යි.\n- **“සඞ්ඝාදිසෙසා”** යනු මේ නම ඇත්තෝ ය.\n- **“ධම්මා”** යනු ආපත්තීහු ය.\n- **“උද්දෙසං ආගච්ඡන්ති”** යනු {{r|ඒ ඒ ආපත්තියේ ස්වරූපයෙන් ම උදෙසිය යුතු බවට පැමිණෙති}} යන්න යි. {{s|නිදානයේ මෙන් “යස්ස සියා ආපත්ති” (යමකුට ආපත්තියක් වේ නම්) යන පොදු වචනයෙන් පමණක් නොවේ.}}")}</div>${paliDetails("**ඉමෙ** **ඛො පනා**ති ඉදානි වත්තබ්බානං අභිමුඛීකරණං. **ආයස්මන්තො**ති සන්නිපතිතානං පියවචනෙන ආලපනං. **තෙරසා**ති ගණනපරිච්ඡෙදො. **සඞ්ඝාදිසෙසා**ති එවංනාමකා. **ධම්මා**ති ආපත්තියො. **උද්දෙසං ආගච්ඡන්තී**ති සරූපෙන උද්දිසිතබ්බතං ආගච්ඡන්ති, න නිදානෙ විය ‘‘යස්ස සියා ආපත්තී’’ති සාධාරණවචනමත්තෙන.", 'කඞ්ඛාවිතරණී පාළි පාඨය', 'සඞ්ඝාදිසෙසකණ්ඩ', false)}</article>
-    <div class="list4 sd">${NAV[1].items[2].kids.map((k, i) => `<a href="#${k.id}" class="${k.soon ? 'off' : ''}"><span class="n">${i + 1}</span><span><b>${esc(k.t.replace(/^\d+\.\s*/, ''))}</b>${k.soon ? '<br><small style="color:var(--ink2)">ළඟදී</small>' : `<br><span class="pl">${esc(k.pl)}</span>`}</span></a>`).join('')}</div>${pageSdEnd()}`,
+  'sanghadisesa-uddesa': pageSdUddesa,
   'parajika-uddesa': () => `<p class="eyebrow">භික්ඛු පාතිමොක්ඛය</p><h2 class="title">පාරාජික උද්දේසය</h2><p class="subtitle">පාරාජිකුද්දෙසො</p>
     <div class="rule"><div class="lab">උද්දේස පාඨය</div><div class="p">තත්‍රිමෙ චත්තාරො පාරාජිකා ධම්මා උද්දෙසං ආගච්ඡන්ති.</div><div class="s">එහි මේ පාරාජිකා ධර්ම සතර උද්දේසයට පැමිණෙත්.</div></div>
     <article class="card kv"><div class="hd"><span class="num">කඞ්ඛා</span><h6>“තත්‍රිමෙ චත්තාරො…” පද විවරණය</h6></div><div class="bd">${blocks("දැන් නිදානයට අනතුරු ව එන **“තත්‍රිමෙ චත්තාරො”** යනාදි පාරාජික කාණ්ඩය යමක් ද, එහි:\n\n- **“තත්‍ර”** යනු “පාතිමොක්ඛය උදෙසන්නෙමි” යි මෙසේ කියන ලද ඒ පාතිමොක්ඛයෙහි ය.\n- **“ඉමෙ”** යනු දැන් කිය යුතු දේ ඉදිරියට ගෙන හැර දැක්වීම යි.\n- **“චත්තාරො”** යනු ගණන් සීමාව (සතරක් බව) යි.\n- **“පාරාජිකා”** යනු මේ නම ඇත්තෝ ය.\n- **“ධම්මා”** යනු ආපත්තීහු ය.\n- **“උද්දෙසං ආගච්ඡන්ති”** යනු {{r|ඒ ඒ ආපත්තියේ ස්වරූපයෙන් ම උදෙසිය යුතු බවට පැමිණෙති}} යන්න යි. {{s|නිදානයේ මෙන් “යස්ස සියා ආපත්ති” (යමකුට ආපත්තියක් වේ නම්) යන පොදු වචනයෙන් පමණක් නොවේ.}}")}</div>${paliDetails("ඉදානි යදෙතං නිදානානන්තරං **තත්‍රිමෙ චත්තාරො**තිආදි පාරාජිකකණ්ඩං, තත්ථ **තත්‍රා**ති තස්මිං ‘‘පාතිමොක්ඛං උද්දිසිස්සාමී’’ති එවං වුත්තෙ පාතිමොක්ඛෙ. **ඉමෙ**ති ඉදානි වත්තබ්බානං අභිමුඛීකරණං. **චත්තාරො**ති ගණනපරිච්ඡෙදො. **පාරාජිකා**ති එවංනාමකා. **ධම්මා**ති ආපත්තියො. **උද්දෙසං ආගච්ඡන්තී**ති සරූපෙන උද්දිසිතබ්බතං ආගච්ඡන්ති, න නිදානෙ විය ‘‘යස්ස සියා ආපත්තී’’ති සාධාරණවචනමත්තෙන.", 'කඞ්ඛාවිතරණී පාළි පාඨය', 'පාරාජිකකණ්ඩ', false)}</article>
