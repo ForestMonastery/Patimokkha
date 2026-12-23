@@ -41,6 +41,13 @@ The app is a static, offline-capable (PWA) **Sinhala study app for the Bhikkhu P
 - **SD12 දුබ්බච** — 2 stages, 7 pada rows, 1 vinita group, KV 2 items, s17 (10 aspects). Unpushed until NS approves.
 - **SD13 කුලදූසක** — 3 stages, 11 pada rows, 2 vinita groups (+5 Sp cards), KV 2 items, s17 (10 aspects). Unpushed until NS approves. SD8–13 all unpushed.
 - Rules 2–13 are in NAV with `soon: true`.
+
+### Aniyata: complete (2 / 2), Sinhala and English (added 2026-12-23)
+- Data: `data/aniyata1.js`, `aniyata2.js` (`window.A1`, `A2`, `key: 'A1'`…), `kv-a1-pali.js`, `kv-a2-pali.js`, English `aniyata1-en.js`, `aniyata2-en.js`; opening and closing of the uddesa in `an-end.js` / `an-end-en.js` (`window.AN_END`, `AN_END_EN`), shown by `pageAnUddesa()` (`#aniyata-uddesa`).
+- Sinhala and Pāḷi: `pipeline/an/` (`h.py` cuts the three sources by line range, `a1.py`, `a2.py` hold the text, `python3 build.py <site/data>` writes the data files and the short stories). English: `pipeline/en/an/` (`a1.txt`, `a2.txt`, `python3 mk.py N <site/data>`, `python3 end.py <site/data>`, `node cmp.js N` checks shape, terms and offence counts). Edit the sources and rebuild; do not edit the built files.
+- No vinītavatthu exist, so section 3 is “ඇවැත් විනිශ්චය” (the sets of four 446–451, 455–457). A `vinita` group may now carry `p`, its mūla Pāḷi, shown as a collapsible box.
+- Readings to keep: *raho* means private to the eye only, although the Pāḷi also names the ear (KV, Sp); the bhikkhu is dealt with only according to what he admits; *nisajjāya kāretabbo* = by the pācittiya for sitting (Sp). A2 feeling: KV only says “as in adinnādāna”, Sp says two feelings; the page states both.
+- `GRP` and `KEYL` in app.js hold the rule groups (P, S, A); add the next group (Nissaggiya) there. `vvTitle()` is now worked out from the Sinhala data, so the English heading of section 3 is right for SD6–13 too.
 - The user plans an **English translation** and will give a separate prompt for it.
 
 ---
