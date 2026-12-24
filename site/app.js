@@ -33,15 +33,15 @@ const NAV = [
     ]},
     { id: 'nissaggiya-uddesa', t: 'නිස්සග්ගිය පාචිත්තිය උද්දේසය', kids: [
       { id: 'nissaggiya-1', t: '1. කථින සික්ඛාපදය', pl: 'නිට්ඨිතචීවරස්මිං භික්ඛුනා උබ්භතස්මිං කථිනෙ දසාහපරමං අතිරෙකචීවරං ධාරෙතබ්බං …' },
-      { id: 'nissaggiya-2', t: '2. උදොසිත සික්ඛාපදය', soon: true },
-      { id: 'nissaggiya-3', t: '3. අකාලචීවර සික්ඛාපදය', soon: true },
-      { id: 'nissaggiya-4', t: '4. පුරාණචීවර සික්ඛාපදය', soon: true },
-      { id: 'nissaggiya-5', t: '5. චීවරපටිග්ගහණ සික්ඛාපදය', soon: true },
-      { id: 'nissaggiya-6', t: '6. අඤ්ඤාතකවිඤ්ඤත්ති සික්ඛාපදය', soon: true },
-      { id: 'nissaggiya-7', t: '7. තතුත්තරි සික්ඛාපදය', soon: true },
-      { id: 'nissaggiya-8', t: '8. පඨමඋපක්ඛට සික්ඛාපදය', soon: true },
-      { id: 'nissaggiya-9', t: '9. දුතියඋපක්ඛට සික්ඛාපදය', soon: true },
-      { id: 'nissaggiya-10', t: '10. රාජ සික්ඛාපදය', soon: true },
+      { id: 'nissaggiya-2', t: '2. උදොසිත සික්ඛාපදය', pl: 'නිට්ඨිතචීවරස්මිං භික්ඛුනා උබ්භතස්මිං කථිනෙ එකරත්තම්පි චෙ භික්ඛු තිචීවරෙන විප්පවසෙය්‍ය …' },
+      { id: 'nissaggiya-3', t: '3. අකාලචීවර සික්ඛාපදය', pl: 'නිට්ඨිතචීවරස්මිං භික්ඛුනා උබ්භතස්මිං කථිනෙ භික්ඛුනො පනෙව අකාලචීවරං උප්පජ්ජෙය්‍ය …' },
+      { id: 'nissaggiya-4', t: '4. පුරාණචීවර සික්ඛාපදය', pl: 'යො පන භික්ඛු අඤ්ඤාතිකාය භික්ඛුනියා පුරාණචීවරං ධොවාපෙය්‍ය වා …' },
+      { id: 'nissaggiya-5', t: '5. චීවරපටිග්ගහණ සික්ඛාපදය', pl: 'යො පන භික්ඛු අඤ්ඤාතිකාය භික්ඛුනියා හත්ථතො චීවරං පටිග්ගණ්හෙය්‍ය …' },
+      { id: 'nissaggiya-6', t: '6. අඤ්ඤාතකවිඤ්ඤත්ති සික්ඛාපදය', pl: 'යො පන භික්ඛු අඤ්ඤාතකං ගහපතිං වා ගහපතානිං වා චීවරං විඤ්ඤාපෙය්‍ය …' },
+      { id: 'nissaggiya-7', t: '7. තතුත්තරි සික්ඛාපදය', pl: 'තඤ්චෙ අඤ්ඤාතකො ගහපති වා ගහපතානී වා බහූහි චීවරෙහි අභිහට්ඨුං පවාරෙය්‍ය …' },
+      { id: 'nissaggiya-8', t: '8. පඨමඋපක්ඛට සික්ඛාපදය', pl: 'භික්ඛුං පනෙව උද්දිස්ස අඤ්ඤාතකස්ස ගහපතිස්ස වා ගහපතානියා වා චීවරචෙතාපන්නං උපක්ඛටං හොති …' },
+      { id: 'nissaggiya-9', t: '9. දුතියඋපක්ඛට සික්ඛාපදය', pl: 'භික්ඛුං පනෙව උද්දිස්ස උභින්නං අඤ්ඤාතකානං ගහපතීනං වා ගහපතානීනං වා …' },
+      { id: 'nissaggiya-10', t: '10. රාජ සික්ඛාපදය', pl: 'භික්ඛුං පනෙව උද්දිස්ස රාජා වා රාජභොග්ගො වා බ්‍රාහ්මණො වා ගහපතිකො වා දූතෙන චීවරචෙතාපන්නං පහිණෙය්‍ය …' },
       { id: 'nissaggiya-11', t: '11. කොසිය සික්ඛාපදය', soon: true },
       { id: 'nissaggiya-12', t: '12. සුද්ධකාළක සික්ඛාපදය', soon: true },
       { id: 'nissaggiya-13', t: '13. ද්වෙභාග සික්ඛාපදය', soon: true },
@@ -74,7 +74,7 @@ const TOC = (x, P) => [
   [`${x}-kv`, 'කඞ්ඛාවිතරණී වර්ණනාව'],
   [`${x}-s17`, 'සප්තදසාකාරය'],
 ];
-const PAGE_DATA = { 'parajika-1': () => [window.P1, window.KV_P1], 'parajika-2': () => [window.P2, window.KV_P2], 'parajika-3': () => [window.P3, window.KV_P3], 'parajika-4': () => [window.P4, window.KV_P4], 'sanghadisesa-1': () => [window.S1, window.KV_S1], 'sanghadisesa-2': () => [window.S2, window.KV_S2], 'sanghadisesa-3': () => [window.S3, window.KV_S3], 'sanghadisesa-4': () => [window.S4, window.KV_S4], 'sanghadisesa-5': () => [window.S5, window.KV_S5], 'sanghadisesa-6': () => [window.S6, window.KV_S6], 'sanghadisesa-7': () => [window.S7, window.KV_S7], 'sanghadisesa-8': () => [window.S8, window.KV_S8], 'sanghadisesa-9': () => [window.S9, window.KV_S9], 'sanghadisesa-10': () => [window.S10, window.KV_S10], 'sanghadisesa-11': () => [window.S11, window.KV_S11], 'sanghadisesa-12': () => [window.S12, window.KV_S12], 'sanghadisesa-13': () => [window.S13, window.KV_S13], 'aniyata-1': () => [window.A1, window.KV_A1], 'aniyata-2': () => [window.A2, window.KV_A2], 'nissaggiya-1': () => [window.N1, window.KV_N1] };
+const PAGE_DATA = { 'parajika-1': () => [window.P1, window.KV_P1], 'parajika-2': () => [window.P2, window.KV_P2], 'parajika-3': () => [window.P3, window.KV_P3], 'parajika-4': () => [window.P4, window.KV_P4], 'sanghadisesa-1': () => [window.S1, window.KV_S1], 'sanghadisesa-2': () => [window.S2, window.KV_S2], 'sanghadisesa-3': () => [window.S3, window.KV_S3], 'sanghadisesa-4': () => [window.S4, window.KV_S4], 'sanghadisesa-5': () => [window.S5, window.KV_S5], 'sanghadisesa-6': () => [window.S6, window.KV_S6], 'sanghadisesa-7': () => [window.S7, window.KV_S7], 'sanghadisesa-8': () => [window.S8, window.KV_S8], 'sanghadisesa-9': () => [window.S9, window.KV_S9], 'sanghadisesa-10': () => [window.S10, window.KV_S10], 'sanghadisesa-11': () => [window.S11, window.KV_S11], 'sanghadisesa-12': () => [window.S12, window.KV_S12], 'sanghadisesa-13': () => [window.S13, window.KV_S13], 'aniyata-1': () => [window.A1, window.KV_A1], 'aniyata-2': () => [window.A2, window.KV_A2], 'nissaggiya-1': () => [window.N1, window.KV_N1], 'nissaggiya-2': () => [window.N2, window.KV_N2], 'nissaggiya-3': () => [window.N3, window.KV_N3], 'nissaggiya-4': () => [window.N4, window.KV_N4], 'nissaggiya-5': () => [window.N5, window.KV_N5], 'nissaggiya-6': () => [window.N6, window.KV_N6], 'nissaggiya-7': () => [window.N7, window.KV_N7], 'nissaggiya-8': () => [window.N8, window.KV_N8], 'nissaggiya-9': () => [window.N9, window.KV_N9], 'nissaggiya-10': () => [window.N10, window.KV_N10] };
 // page id → id prefix / data key: 'parajika-3' → 'p3', 'sanghadisesa-1' → 's1', 'aniyata-1' → 'a1'
 const KEYL = { parajika: 'p', sanghadisesa: 's', aniyata: 'a', nissaggiya: 'n' };
 const pkey = id => { const [g, n] = id.split('-'); return KEYL[g] + n; };
@@ -93,8 +93,8 @@ const paliWords = () => {
   if (PW) return PW;
   const W = new Set(), add = t => String(t).replace(/\*\*|\[\[|\]\]/g, '').split(/[\s,.;:?!‘’“”"'()\[\]…–—\-=]+/).forEach(w => w && W.add(w.replace(/ේ/g, 'ෙ').replace(/ෝ/g, 'ො')));
   const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') for (const k in o) { const v = o[k]; if (typeof v === 'string') { if (k === 'p' || k === 'pt' || /Pali$/.test(k)) add(v); } else walk(v); } };
-  ['BN', 'NID', 'P1', 'P2', 'P3', 'P4', 'A1', 'A2', 'N1'].forEach(k => window[k] && walk(window[k]));
-  ['KV_N', 'KV_P1', 'KV_P2', 'KV_P3', 'KV_P4', 'KV_A1', 'KV_A2', 'KV_N1'].forEach(k => (window[k] || []).forEach(x => add(x.t || '')));
+  ['BN', 'NID', 'P1', 'P2', 'P3', 'P4', 'A1', 'A2', 'N1', 'N2', 'N3', 'N4', 'N5', 'N6', 'N7', 'N8', 'N9', 'N10'].forEach(k => window[k] && walk(window[k]));
+  ['KV_N', 'KV_P1', 'KV_P2', 'KV_P3', 'KV_P4', 'KV_A1', 'KV_A2', 'KV_N1', 'KV_N2', 'KV_N3', 'KV_N4', 'KV_N5', 'KV_N6', 'KV_N7', 'KV_N8', 'KV_N9', 'KV_N10'].forEach(k => (window[k] || []).forEach(x => add(x.t || '')));
   ['ජෙට්ඨමූල', 'කත්තික', 'ආසාළ්හ', 'ආභතං'].forEach(w => W.add(w));
   return PW = { W, L: [...W] };
 };
@@ -352,12 +352,14 @@ function pageNid(N, KV) {
 // ───────── මුල් පිටුව ─────────
 const UDN = { 'පාරාජික': 'Pārājika', 'සංඝාදිසේස': 'Saṅghādisesa', 'අනියත': 'Aniyata', 'නිස්සග්ගිය පාචිත්තිය': 'Nissaggiya Pācittiya', 'පාචිත්තිය': 'Pācittiya', 'පාටිදේසනීය': 'Pāṭidesanīya', 'සේඛිය': 'Sekhiya', 'අධිකරණසමථ': 'Adhikaraṇasamatha' };
 const UDDESA = [
-  ['පාරාජික', 4, 'parajika-uddesa', 4], ['සංඝාදිසේස', 13, 'sanghadisesa-uddesa', 13], ['අනියත', 2, 'aniyata-uddesa', 2], ['නිස්සග්ගිය පාචිත්තිය', 30, 'nissaggiya-uddesa', 1],
+  ['පාරාජික', 4, 'parajika-uddesa', 4], ['සංඝාදිසේස', 13, 'sanghadisesa-uddesa', 13], ['අනියත', 2, 'aniyata-uddesa', 2], ['නිස්සග්ගිය පාචිත්තිය', 30, 'nissaggiya-uddesa', 10],
   ['පාචිත්තිය', 92], ['පාටිදේසනීය', 4], ['සේඛිය', 75], ['අධිකරණසමථ', 7],
 ];
 function pageHome() {
   const en = lang !== 'si', T = (si, e) => LX[lang] ? ux(e) : lang === 'zh' ? ZH_EN[e] || e : lang === 'hi' ? HI_EN[e] || e : en ? e : si;
-  const done = UDDESA.reduce((a, u) => a + (u[3] || 0), 0), total = UDDESA.reduce((a, u) => a + u[1], 0);
+  // සිංහල හැර අන් භාෂාවල: ඒ භාෂාවට පරිවර්තනය කළ සික්ඛාපද ගණන පමණක්
+  const uddesa = UDDESA.map(u => lang === 'si' || !u[2] ? u : [...u.slice(0, 3), ((NAV[1].items.find(x => x.id === u[2]) || {}).kids || []).filter(k => !k.soon && hasTr(k)).length]);
+  const done = uddesa.reduce((a, u) => a + (u[3] || 0), 0), total = uddesa.reduce((a, u) => a + u[1], 0);
   const last = store.get('pm-last'), lastIt = last && NAV.flatMap(g => g.items.flatMap(it => [it, ...(it.kids || [])])).find(x => x.id === last && !x.soon);
   const ico = {
     book: '<svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
@@ -381,7 +383,7 @@ function pageHome() {
 
   ${secH(tr('භික්ඛු පාතිමොක්ඛය'), 'kv')}
   ${feat('nidana-uddesa', tr('නිදාන උද්දේසය'), T('නිදාන පාඨය සහ කඞ්ඛාවිතරණී නිදානවණ්ණනාව', 'The Nidāna text and the Kaṅkhāvitaraṇī commentary'), 'wheel')}
-  <div class="hm-grid">${UDDESA.filter(u => !['sanghadisesa-uddesa', 'aniyata-uddesa'].includes(u[2]) || hasTr(NAV[1].items.find(x => x.id === u[2]))).map(u => u[2] === 'nissaggiya-uddesa' && !hasTr(NAV[1].items.find(x => x.id === u[2])) ? u.slice(0, 2) : u).map(([n, c, id, d]) => { const ready = d > 0, inner = `<span class="hm-n">${c}</span><b>${esc(lang === 'si' ? n : lang === 'hi' ? deva(n) : UDN[n] || n)}</b><small>${T('සික්ඛාපද', 'rules')} ${c}</small><span class="hm-st${ready ? ' on' : ''}">${ready ? `${d} / ${c} ${T('සූදානම්', 'ready')}` : tr('ළඟදී')}</span>`; return id ? `<a class="hm-c${ready ? '' : ' off'}" href="#${id}">${inner}</a>` : `<div class="hm-c off">${inner}</div>`; }).join('')}</div>
+  <div class="hm-grid">${uddesa.filter(u => !['sanghadisesa-uddesa', 'aniyata-uddesa'].includes(u[2]) || hasTr(NAV[1].items.find(x => x.id === u[2]))).map(u => u[2] === 'nissaggiya-uddesa' && !hasTr(NAV[1].items.find(x => x.id === u[2])) ? u.slice(0, 2) : u).map(([n, c, id, d]) => { const ready = d > 0, inner = `<span class="hm-n">${c}</span><b>${esc(lang === 'si' ? n : lang === 'hi' ? deva(n) : UDN[n] || n)}</b><small>${T('සික්ඛාපද', 'rules')} ${c}</small><span class="hm-st${ready ? ' on' : ''}">${ready ? `${d} / ${c} ${T('සූදානම්', 'ready')}` : tr('ළඟදී')}</span>`; return id ? `<a class="hm-c${ready ? '' : ' off'}" href="#${id}">${inner}</a>` : `<div class="hm-c off">${inner}</div>`; }).join('')}</div>
 
   ${secH(T('වර්ණ සංකේත', 'Colour key'), 'pali')}
   <div class="hm-key">
@@ -488,6 +490,15 @@ const PAGES = {
   'aniyata-2': () => pageRule(window.A2, window.KV_A2),
   'nissaggiya-uddesa': pageNpUddesa,
   'nissaggiya-1': () => pageRule(window.N1, window.KV_N1),
+  'nissaggiya-2': () => pageRule(window.N2, window.KV_N2),
+  'nissaggiya-3': () => pageRule(window.N3, window.KV_N3),
+  'nissaggiya-4': () => pageRule(window.N4, window.KV_N4),
+  'nissaggiya-5': () => pageRule(window.N5, window.KV_N5),
+  'nissaggiya-6': () => pageRule(window.N6, window.KV_N6),
+  'nissaggiya-7': () => pageRule(window.N7, window.KV_N7),
+  'nissaggiya-8': () => pageRule(window.N8, window.KV_N8),
+  'nissaggiya-9': () => pageRule(window.N9, window.KV_N9),
+  'nissaggiya-10': () => pageRule(window.N10, window.KV_N10),
 };
 
 // ───────── පටුන ─────────
