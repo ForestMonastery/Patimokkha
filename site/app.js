@@ -42,26 +42,26 @@ const NAV = [
       { id: 'nissaggiya-8', t: '8. පඨමඋපක්ඛට සික්ඛාපදය', pl: 'භික්ඛුං පනෙව උද්දිස්ස අඤ්ඤාතකස්ස ගහපතිස්ස වා ගහපතානියා වා චීවරචෙතාපන්නං උපක්ඛටං හොති …' },
       { id: 'nissaggiya-9', t: '9. දුතියඋපක්ඛට සික්ඛාපදය', pl: 'භික්ඛුං පනෙව උද්දිස්ස උභින්නං අඤ්ඤාතකානං ගහපතීනං වා ගහපතානීනං වා …' },
       { id: 'nissaggiya-10', t: '10. රාජ සික්ඛාපදය', pl: 'භික්ඛුං පනෙව උද්දිස්ස රාජා වා රාජභොග්ගො වා බ්‍රාහ්මණො වා ගහපතිකො වා දූතෙන චීවරචෙතාපන්නං පහිණෙය්‍ය …' },
-      { id: 'nissaggiya-11', t: '11. කොසිය සික්ඛාපදය', soon: true },
-      { id: 'nissaggiya-12', t: '12. සුද්ධකාළක සික්ඛාපදය', soon: true },
-      { id: 'nissaggiya-13', t: '13. ද්වෙභාග සික්ඛාපදය', soon: true },
-      { id: 'nissaggiya-14', t: '14. ඡබ්බස්ස සික්ඛාපදය', soon: true },
-      { id: 'nissaggiya-15', t: '15. නිසීදනසන්ථත සික්ඛාපදය', soon: true },
-      { id: 'nissaggiya-16', t: '16. එළකලොම සික්ඛාපදය', soon: true },
-      { id: 'nissaggiya-17', t: '17. එළකලොමධොවාපන සික්ඛාපදය', soon: true },
-      { id: 'nissaggiya-18', t: '18. රූපිය සික්ඛාපදය', soon: true },
-      { id: 'nissaggiya-19', t: '19. රූපියසංවොහාර සික්ඛාපදය', soon: true },
-      { id: 'nissaggiya-20', t: '20. කයවික්කය සික්ඛාපදය', soon: true },
-      { id: 'nissaggiya-21', t: '21. පත්ත සික්ඛාපදය', soon: true },
-      { id: 'nissaggiya-22', t: '22. ඌනපඤ්චබන්ධන සික්ඛාපදය', soon: true },
-      { id: 'nissaggiya-23', t: '23. භෙසජ්ජ සික්ඛාපදය', soon: true },
-      { id: 'nissaggiya-24', t: '24. වස්සිකසාටික සික්ඛාපදය', soon: true },
-      { id: 'nissaggiya-25', t: '25. චීවරඅච්ඡින්දන සික්ඛාපදය', soon: true },
-      { id: 'nissaggiya-26', t: '26. සුත්තවිඤ්ඤත්ති සික්ඛාපදය', soon: true },
-      { id: 'nissaggiya-27', t: '27. මහාපෙසකාර සික්ඛාපදය', soon: true },
-      { id: 'nissaggiya-28', t: '28. අච්චෙකචීවර සික්ඛාපදය', soon: true },
-      { id: 'nissaggiya-29', t: '29. සාසඞ්ක සික්ඛාපදය', soon: true },
-      { id: 'nissaggiya-30', t: '30. පරිණත සික්ඛාපදය', soon: true },
+      { id: 'nissaggiya-11', t: '11. කොසිය සික්ඛාපදය', pl: 'යො පන භික්ඛු කොසියමිස්සකං සන්ථතං කාරාපෙය්‍ය …' },
+      { id: 'nissaggiya-12', t: '12. සුද්ධකාළක සික්ඛාපදය', pl: 'යො පන භික්ඛු සුද්ධකාළකානං එළකලොමානං සන්ථතං කාරාපෙය්‍ය …' },
+      { id: 'nissaggiya-13', t: '13. ද්වෙභාග සික්ඛාපදය', pl: 'නවං පන භික්ඛුනා සන්ථතං කාරයමානෙන ද්වෙ භාගා සුද්ධකාළකානං එළකලොමානං ආදාතබ්බා …' },
+      { id: 'nissaggiya-14', t: '14. ඡබ්බස්ස සික්ඛාපදය', pl: 'නවං පන භික්ඛුනා සන්ථතං කාරාපෙත්වා ඡබ්බස්සානි ධාරෙතබ්බං …' },
+      { id: 'nissaggiya-15', t: '15. නිසීදනසන්ථත සික්ඛාපදය', pl: 'නිසීදනසන්ථතං පන භික්ඛුනා කාරයමානෙන පුරාණසන්ථතස්ස සාමන්තා සුගතවිදත්ථි ආදාතබ්බා දුබ්බණ්ණකරණාය …' },
+      { id: 'nissaggiya-16', t: '16. එළකලොම සික්ඛාපදය', pl: 'භික්ඛුනො පනෙව අද්ධානමග්ගප්පටිපන්නස්ස එළකලොමානි උප්පජ්ජෙය්‍යුං …' },
+      { id: 'nissaggiya-17', t: '17. එළකලොමධොවාපන සික්ඛාපදය', pl: 'යො පන භික්ඛු අඤ්ඤාතිකාය භික්ඛුනියා එළකලොමානි ධොවාපෙය්‍ය වා රජාපෙය්‍ය වා විජටාපෙය්‍ය වා …' },
+      { id: 'nissaggiya-18', t: '18. රූපිය සික්ඛාපදය', pl: 'යො පන භික්ඛු ජාතරූපරජතං උග්ගණ්හෙය්‍ය වා උග්ගණ්හාපෙය්‍ය වා උපනික්ඛිත්තං වා සාදියෙය්‍ය …' },
+      { id: 'nissaggiya-19', t: '19. රූපියසංවොහාර සික්ඛාපදය', pl: 'යො පන භික්ඛු නානප්පකාරකං රූපියසංවොහාරං සමාපජ්ජෙය්‍ය …' },
+      { id: 'nissaggiya-20', t: '20. කයවික්කය සික්ඛාපදය', pl: 'යො පන භික්ඛු නානප්පකාරකං කයවික්කයං සමාපජ්ජෙය්‍ය …' },
+      { id: 'nissaggiya-21', t: '21. පත්ත සික්ඛාපදය', pl: 'දසාහපරමං අතිරෙකපත්තො ධාරෙතබ්බො …' },
+      { id: 'nissaggiya-22', t: '22. ඌනපඤ්චබන්ධන සික්ඛාපදය', pl: 'යො පන භික්ඛු ඌනපඤ්චබන්ධනෙන පත්තෙන අඤ්ඤං නවං පත්තං චෙතාපෙය්‍ය …' },
+      { id: 'nissaggiya-23', t: '23. භෙසජ්ජ සික්ඛාපදය', pl: 'යානි ඛො පන තානි ගිලානානං භික්ඛූනං පටිසායනීයානි භෙසජ්ජානි …' },
+      { id: 'nissaggiya-24', t: '24. වස්සිකසාටික සික්ඛාපදය', pl: '‘මාසො සෙසො ගිම්හාන’න්ති භික්ඛුනා වස්සිකසාටිකචීවරං පරියෙසිතබ්බං …' },
+      { id: 'nissaggiya-25', t: '25. චීවරඅච්ඡින්දන සික්ඛාපදය', pl: 'යො පන භික්ඛු භික්ඛුස්ස සාමං චීවරං දත්වා කුපිතො අනත්තමනො අච්ඡින්දෙය්‍ය වා අච්ඡින්දාපෙය්‍ය වා …' },
+      { id: 'nissaggiya-26', t: '26. සුත්තවිඤ්ඤත්ති සික්ඛාපදය', pl: 'යො පන භික්ඛු සාමං සුත්තං විඤ්ඤාපෙත්වා තන්තවායෙහි චීවරං වායාපෙය්‍ය …' },
+      { id: 'nissaggiya-27', t: '27. මහාපෙසකාර සික්ඛාපදය', pl: 'භික්ඛුං පනෙව උද්දිස්ස අඤ්ඤාතකො ගහපති වා ගහපතානී වා තන්තවායෙහි චීවරං වායාපෙය්‍ය …' },
+      { id: 'nissaggiya-28', t: '28. අච්චෙකචීවර සික්ඛාපදය', pl: 'දසාහානාගතං කත්තිකතෙමාසිකපුණ්ණමං භික්ඛුනො පනෙව අච්චෙකචීවරං උප්පජ්ජෙය්‍ය …' },
+      { id: 'nissaggiya-29', t: '29. සාසඞ්ක සික්ඛාපදය', pl: 'උපවස්සං ඛො පන කත්තිකපුණ්ණමං යානි ඛො පන තානි ආරඤ්ඤකානි සෙනාසනානි සාසඞ්කසම්මතානි සප්පටිභයානි …' },
+      { id: 'nissaggiya-30', t: '30. පරිණත සික්ඛාපදය', pl: 'යො පන භික්ඛු ජානං සඞ්ඝිකං ලාභං පරිණතං අත්තනො පරිණාමෙය්‍ය …' },
     ]},
   ]},
 ];
@@ -74,7 +74,7 @@ const TOC = (x, P) => [
   [`${x}-kv`, 'කඞ්ඛාවිතරණී වර්ණනාව'],
   [`${x}-s17`, 'සප්තදසාකාරය'],
 ];
-const PAGE_DATA = { 'parajika-1': () => [window.P1, window.KV_P1], 'parajika-2': () => [window.P2, window.KV_P2], 'parajika-3': () => [window.P3, window.KV_P3], 'parajika-4': () => [window.P4, window.KV_P4], 'sanghadisesa-1': () => [window.S1, window.KV_S1], 'sanghadisesa-2': () => [window.S2, window.KV_S2], 'sanghadisesa-3': () => [window.S3, window.KV_S3], 'sanghadisesa-4': () => [window.S4, window.KV_S4], 'sanghadisesa-5': () => [window.S5, window.KV_S5], 'sanghadisesa-6': () => [window.S6, window.KV_S6], 'sanghadisesa-7': () => [window.S7, window.KV_S7], 'sanghadisesa-8': () => [window.S8, window.KV_S8], 'sanghadisesa-9': () => [window.S9, window.KV_S9], 'sanghadisesa-10': () => [window.S10, window.KV_S10], 'sanghadisesa-11': () => [window.S11, window.KV_S11], 'sanghadisesa-12': () => [window.S12, window.KV_S12], 'sanghadisesa-13': () => [window.S13, window.KV_S13], 'aniyata-1': () => [window.A1, window.KV_A1], 'aniyata-2': () => [window.A2, window.KV_A2], 'nissaggiya-1': () => [window.N1, window.KV_N1], 'nissaggiya-2': () => [window.N2, window.KV_N2], 'nissaggiya-3': () => [window.N3, window.KV_N3], 'nissaggiya-4': () => [window.N4, window.KV_N4], 'nissaggiya-5': () => [window.N5, window.KV_N5], 'nissaggiya-6': () => [window.N6, window.KV_N6], 'nissaggiya-7': () => [window.N7, window.KV_N7], 'nissaggiya-8': () => [window.N8, window.KV_N8], 'nissaggiya-9': () => [window.N9, window.KV_N9], 'nissaggiya-10': () => [window.N10, window.KV_N10] };
+const PAGE_DATA = { 'parajika-1': () => [window.P1, window.KV_P1], 'parajika-2': () => [window.P2, window.KV_P2], 'parajika-3': () => [window.P3, window.KV_P3], 'parajika-4': () => [window.P4, window.KV_P4], 'sanghadisesa-1': () => [window.S1, window.KV_S1], 'sanghadisesa-2': () => [window.S2, window.KV_S2], 'sanghadisesa-3': () => [window.S3, window.KV_S3], 'sanghadisesa-4': () => [window.S4, window.KV_S4], 'sanghadisesa-5': () => [window.S5, window.KV_S5], 'sanghadisesa-6': () => [window.S6, window.KV_S6], 'sanghadisesa-7': () => [window.S7, window.KV_S7], 'sanghadisesa-8': () => [window.S8, window.KV_S8], 'sanghadisesa-9': () => [window.S9, window.KV_S9], 'sanghadisesa-10': () => [window.S10, window.KV_S10], 'sanghadisesa-11': () => [window.S11, window.KV_S11], 'sanghadisesa-12': () => [window.S12, window.KV_S12], 'sanghadisesa-13': () => [window.S13, window.KV_S13], 'aniyata-1': () => [window.A1, window.KV_A1], 'aniyata-2': () => [window.A2, window.KV_A2], 'nissaggiya-1': () => [window.N1, window.KV_N1], 'nissaggiya-2': () => [window.N2, window.KV_N2], 'nissaggiya-3': () => [window.N3, window.KV_N3], 'nissaggiya-4': () => [window.N4, window.KV_N4], 'nissaggiya-5': () => [window.N5, window.KV_N5], 'nissaggiya-6': () => [window.N6, window.KV_N6], 'nissaggiya-7': () => [window.N7, window.KV_N7], 'nissaggiya-8': () => [window.N8, window.KV_N8], 'nissaggiya-9': () => [window.N9, window.KV_N9], 'nissaggiya-10': () => [window.N10, window.KV_N10], 'nissaggiya-11': () => [window.N11, window.KV_N11], 'nissaggiya-12': () => [window.N12, window.KV_N12], 'nissaggiya-13': () => [window.N13, window.KV_N13], 'nissaggiya-14': () => [window.N14, window.KV_N14], 'nissaggiya-15': () => [window.N15, window.KV_N15], 'nissaggiya-16': () => [window.N16, window.KV_N16], 'nissaggiya-17': () => [window.N17, window.KV_N17], 'nissaggiya-18': () => [window.N18, window.KV_N18], 'nissaggiya-19': () => [window.N19, window.KV_N19], 'nissaggiya-20': () => [window.N20, window.KV_N20], 'nissaggiya-21': () => [window.N21, window.KV_N21], 'nissaggiya-22': () => [window.N22, window.KV_N22], 'nissaggiya-23': () => [window.N23, window.KV_N23], 'nissaggiya-24': () => [window.N24, window.KV_N24], 'nissaggiya-25': () => [window.N25, window.KV_N25], 'nissaggiya-26': () => [window.N26, window.KV_N26], 'nissaggiya-27': () => [window.N27, window.KV_N27], 'nissaggiya-28': () => [window.N28, window.KV_N28], 'nissaggiya-29': () => [window.N29, window.KV_N29], 'nissaggiya-30': () => [window.N30, window.KV_N30] };
 // page id → id prefix / data key: 'parajika-3' → 'p3', 'sanghadisesa-1' → 's1', 'aniyata-1' → 'a1'
 const KEYL = { parajika: 'p', sanghadisesa: 's', aniyata: 'a', nissaggiya: 'n' };
 const pkey = id => { const [g, n] = id.split('-'); return KEYL[g] + n; };
@@ -93,8 +93,8 @@ const paliWords = () => {
   if (PW) return PW;
   const W = new Set(), add = t => String(t).replace(/\*\*|\[\[|\]\]/g, '').split(/[\s,.;:?!‘’“”"'()\[\]…–—\-=]+/).forEach(w => w && W.add(w.replace(/ේ/g, 'ෙ').replace(/ෝ/g, 'ො')));
   const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') for (const k in o) { const v = o[k]; if (typeof v === 'string') { if (k === 'p' || k === 'pt' || /Pali$/.test(k)) add(v); } else walk(v); } };
-  ['BN', 'NID', 'P1', 'P2', 'P3', 'P4', 'A1', 'A2', 'N1', 'N2', 'N3', 'N4', 'N5', 'N6', 'N7', 'N8', 'N9', 'N10'].forEach(k => window[k] && walk(window[k]));
-  ['KV_N', 'KV_P1', 'KV_P2', 'KV_P3', 'KV_P4', 'KV_A1', 'KV_A2', 'KV_N1', 'KV_N2', 'KV_N3', 'KV_N4', 'KV_N5', 'KV_N6', 'KV_N7', 'KV_N8', 'KV_N9', 'KV_N10'].forEach(k => (window[k] || []).forEach(x => add(x.t || '')));
+  ['BN', 'NID', 'P1', 'P2', 'P3', 'P4', 'A1', 'A2', 'N1', 'N2', 'N3', 'N4', 'N5', 'N6', 'N7', 'N8', 'N9', 'N10', 'N11', 'N12', 'N13', 'N14', 'N15', 'N16', 'N17', 'N18', 'N19', 'N20', 'N21', 'N22', 'N23', 'N24', 'N25', 'N26', 'N27', 'N28', 'N29', 'N30'].forEach(k => window[k] && walk(window[k]));
+  ['KV_N', 'KV_P1', 'KV_P2', 'KV_P3', 'KV_P4', 'KV_A1', 'KV_A2', 'KV_N1', 'KV_N2', 'KV_N3', 'KV_N4', 'KV_N5', 'KV_N6', 'KV_N7', 'KV_N8', 'KV_N9', 'KV_N10', 'KV_N11', 'KV_N12', 'KV_N13', 'KV_N14', 'KV_N15', 'KV_N16', 'KV_N17', 'KV_N18', 'KV_N19', 'KV_N20', 'KV_N21', 'KV_N22', 'KV_N23', 'KV_N24', 'KV_N25', 'KV_N26', 'KV_N27', 'KV_N28', 'KV_N29', 'KV_N30'].forEach(k => (window[k] || []).forEach(x => add(x.t || '')));
   ['ජෙට්ඨමූල', 'කත්තික', 'ආසාළ්හ', 'ආභතං'].forEach(w => W.add(w));
   return PW = { W, L: [...W] };
 };
@@ -352,7 +352,7 @@ function pageNid(N, KV) {
 // ───────── මුල් පිටුව ─────────
 const UDN = { 'පාරාජික': 'Pārājika', 'සංඝාදිසේස': 'Saṅghādisesa', 'අනියත': 'Aniyata', 'නිස්සග්ගිය පාචිත්තිය': 'Nissaggiya Pācittiya', 'පාචිත්තිය': 'Pācittiya', 'පාටිදේසනීය': 'Pāṭidesanīya', 'සේඛිය': 'Sekhiya', 'අධිකරණසමථ': 'Adhikaraṇasamatha' };
 const UDDESA = [
-  ['පාරාජික', 4, 'parajika-uddesa', 4], ['සංඝාදිසේස', 13, 'sanghadisesa-uddesa', 13], ['අනියත', 2, 'aniyata-uddesa', 2], ['නිස්සග්ගිය පාචිත්තිය', 30, 'nissaggiya-uddesa', 10],
+  ['පාරාජික', 4, 'parajika-uddesa', 4], ['සංඝාදිසේස', 13, 'sanghadisesa-uddesa', 13], ['අනියත', 2, 'aniyata-uddesa', 2], ['නිස්සග්ගිය පාචිත්තිය', 30, 'nissaggiya-uddesa', 30],
   ['පාචිත්තිය', 92], ['පාටිදේසනීය', 4], ['සේඛිය', 75], ['අධිකරණසමථ', 7],
 ];
 function pageHome() {
@@ -449,14 +449,16 @@ function pageAnUddesa() {
     <div class="rule"><div class="lab">${T('නිගමන පාඨය', 'Closing text')}</div><div class="p">${paliInline(Z.p)}</div><div class="s">${blocks(Z.s)}</div></div>${kv(Z)}`;
 }
 
-// Nissaggiya Pācittiya opening and list (window.NP_OPEN; English window.NP_OPEN_EN laid over it). The closing comes after rule 30.
+// Nissaggiya Pācittiya opening, list and closing (window.NP_OPEN; English window.NP_OPEN_EN laid over it)
 function pageNpUddesa() {
   const X = lang === 'en' && window.NP_OPEN_EN, O = enOver(window.NP_OPEN, X || null), T = (si, en) => X ? en : si;
   const name = k => { const n = k.t.replace(/^\d+\.\s*/, ''); if (!X) return n; const r = roman(n.replace(/ සික්ඛාපදය$/, '')); return r[0].toUpperCase() + r.slice(1) + ' Sikkhāpada'; };
   return `<p class="eyebrow">${T('භික්ඛු පාතිමොක්ඛය', 'Bhikkhu Pātimokkha')}</p><h2 class="title">${T('නිස්සග්ගිය පාචිත්තිය උද්දේසය', 'Nissaggiya Pācittiya Uddesa')}</h2><p class="subtitle">${T('නිස්සග්ගියපාචිත්තියා', 'Nissaggiyapācittiyā')}</p>
     <p class="secsrc">${T('මූලාශ්‍රය', 'Source')}: <span style="color:var(--canon);font-weight:700">${T('භික්ඛුපාතිමොක්ඛ පාළිය', 'Bhikkhupātimokkha Pāḷi')}</span></p><div class="rule"><div class="lab">${T('උද්දේස පාඨය', 'Recitation text')}</div><div class="p">${paliInline(O.p)}</div><div class="s">${blocks(O.s)}</div></div>
     <article class="card kv"><div class="hd"><span class="num">${T('කඞ්ඛා', 'Kaṅkhā')}</span><h6>${inline(O.t)}</h6></div><div class="bd">${blocks(O.kv)}</div>${paliDetails(O.kvp, T('කඞ්ඛාවිතරණී පාළි පාඨය', tr('කඞ්ඛාවිතරණී පාළි පාඨය')), pTxt('නිස්සග්ගියකණ්ඩ'), false)}</article>
-    <div class="list4">${NAV[1].items.find(x => x.id === 'nissaggiya-uddesa').kids.map((k, i) => `<a href="#${k.id}" class="${k.soon ? 'off' : ''}"><span class="n">${i + 1}</span><span><b>${esc(name(k))}</b><br>${k.soon ? `<small style="color:var(--ink2)">${T('ළඟදී', tr('ළඟදී'))}</small>` : `<span class="pl">${esc(X ? roman(k.pl) : k.pl)}</span>`}</span></a>`).join('')}</div>`;
+    <div class="list4">${NAV[1].items.find(x => x.id === 'nissaggiya-uddesa').kids.map((k, i) => `<a href="#${k.id}" class="${k.soon ? 'off' : ''}"><span class="n">${i + 1}</span><span><b>${esc(name(k))}</b><br>${k.soon ? `<small style="color:var(--ink2)">${T('ළඟදී', tr('ළඟදී'))}</small>` : `<span class="pl">${esc(X ? roman(k.pl) : k.pl)}</span>`}</span></a>`).join('')}</div>
+    <h3 class="sec" id="np-end">${T('නිස්සග්ගිය පාචිත්තිය උද්දේසයේ අවසානය', 'The end of the Nissaggiya Pācittiya Uddesa')}</h3><p class="secsrc">${T('මූලාශ්‍රය', 'Source')}: <span style="color:var(--canon);font-weight:700">${T('පාරාජිකපාළි', 'Pārājikapāḷi')}</span></p>
+    <div class="rule"><div class="lab">${T('නිගමන පාඨය', 'Closing text')}</div><div class="p">${paliInline(O.e)}</div><div class="s">${blocks(O.es)}</div></div>`;
 }
 
 const PAGES = {
@@ -499,6 +501,26 @@ const PAGES = {
   'nissaggiya-8': () => pageRule(window.N8, window.KV_N8),
   'nissaggiya-9': () => pageRule(window.N9, window.KV_N9),
   'nissaggiya-10': () => pageRule(window.N10, window.KV_N10),
+  'nissaggiya-11': () => pageRule(window.N11, window.KV_N11),
+  'nissaggiya-12': () => pageRule(window.N12, window.KV_N12),
+  'nissaggiya-13': () => pageRule(window.N13, window.KV_N13),
+  'nissaggiya-14': () => pageRule(window.N14, window.KV_N14),
+  'nissaggiya-15': () => pageRule(window.N15, window.KV_N15),
+  'nissaggiya-16': () => pageRule(window.N16, window.KV_N16),
+  'nissaggiya-17': () => pageRule(window.N17, window.KV_N17),
+  'nissaggiya-18': () => pageRule(window.N18, window.KV_N18),
+  'nissaggiya-19': () => pageRule(window.N19, window.KV_N19),
+  'nissaggiya-20': () => pageRule(window.N20, window.KV_N20),
+  'nissaggiya-21': () => pageRule(window.N21, window.KV_N21),
+  'nissaggiya-22': () => pageRule(window.N22, window.KV_N22),
+  'nissaggiya-23': () => pageRule(window.N23, window.KV_N23),
+  'nissaggiya-24': () => pageRule(window.N24, window.KV_N24),
+  'nissaggiya-25': () => pageRule(window.N25, window.KV_N25),
+  'nissaggiya-26': () => pageRule(window.N26, window.KV_N26),
+  'nissaggiya-27': () => pageRule(window.N27, window.KV_N27),
+  'nissaggiya-28': () => pageRule(window.N28, window.KV_N28),
+  'nissaggiya-29': () => pageRule(window.N29, window.KV_N29),
+  'nissaggiya-30': () => pageRule(window.N30, window.KV_N30),
 };
 
 // ───────── පටුන ─────────

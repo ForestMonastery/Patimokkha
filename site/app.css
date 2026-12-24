@@ -360,6 +360,7 @@ mark.e{background:color-mix(in srgb,var(--ana) 10%,transparent)}
 mark.s{background:color-mix(in srgb,var(--duk) 12%,transparent)}
 .pada td.pc{width:28%}
 html:not([lang="si"]) .pada td{overflow-wrap:anywhere}
+.pada td strong{overflow-wrap:anywhere}
 html:not([lang="si"]) h2.title{overflow-wrap:break-word}
 
 /* අනුපඤ්ඤත්තියෙන් එක් කළ කොටස් */
