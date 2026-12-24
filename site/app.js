@@ -117,15 +117,17 @@ const DIAC = /[āīūṃṅñṭḍṇḷ]/i;
 const enWords = t => t.toLowerCase().split(/[^a-zāīūṃṅñṭḍṇḷ’']+/).filter(Boolean).map(w => w.replace(/[’']s?$/, ''));
 // Ordinary English words that the test below would take for Pāḷi (they occur only in bold, or are spelled like a Pāḷi word, e.g. pure, there).
 const EN_PLAIN = new Set('a c d f pure there implored instructed insulted sly bet reconciled prison greatness investigating impatient wreaths charges larger adjusts washcloth washcloths penetration demoness steadiness remembering lamp'.split(' '));
+const VI_ONLY = /[ăâđêôơưàảãáạằẳẵắặầẩẫấậèẻẽéẹềểễếệìỉĩíịòỏõóọồổỗốộờởỡớợùủũúụừửữứựỳỷỹýỵ]/i;
 const isPaliEn = seg => {
   if (!RPW) {
     RPW = new Set(); paliWords().W.forEach(w => RPW.add(roman(w).toLowerCase()));
     ENW = new Set(); Object.keys(window).filter(k => /_EN$/.test(k)).forEach(k => enWords(JSON.stringify(window[k]).replace(/\*\*.+?\*\*/g, ' ')).forEach(w => !DIAC.test(w) && !RPW.has(w) && ENW.add(w)));
   }
   if (/[\u0400-\u04ff\u3000-\u9fff\uff00-\uffef\u0900-\u097f]/.test(seg)) return false; // Russian, Chinese, Japanese or Hindi text inside the bold part
+  if (lang === 'vi' && VI_ONLY.test(seg)) return false; // a Vietnamese letter means it is not Pāḷi
   const ws = enWords(seg.replace(/<[^>]+>|&#39;|&quot;/g, ' '));
   if (!ws.some(w => DIAC.test(w)) && ws.some(w => EN_PLAIN.has(w))) return false;
-  return ws.length > 0 && ws.every(w => RPW.has(w) || DIAC.test(w) || (lang !== 'id' && !ENW.has(w))); // Indonesian is not in ENW, so there only real Pāḷi words count
+  return ws.length > 0 && ws.every(w => RPW.has(w) || DIAC.test(w) || (lang !== 'id' && lang !== 'vi' && !ENW.has(w))); // Indonesian and Vietnamese are not in ENW, so there only real Pāḷi words count
 };
 const isPaliHi = seg => {
   if (!DPW) {
@@ -693,7 +695,7 @@ const LX = {
   vi: {
     btn: 'VI', loc: 'vi-VN',
     note: 'Trang này chưa có bản dịch tiếng Việt, nên tạm hiển thị bằng tiếng Anh.',
-    rule: (u, t, n, of) => `${u} · ${t} (học giới ${n} / ${of})`,
+    rule: (u, t, n, of) => `${u} · ${t} (điều học ${n} / ${of})`,
     m: {
       'Pātimokkha Study': 'Học Pātimokkha', 'Based on the Kaṅkhāvitaraṇī commentary': 'Theo chú giải Kaṅkhāvitaraṇī',
       'Search in Sinhala or English letters': 'Tìm bằng chữ Latinh hoặc chữ Sinhala', 'Search': 'Tìm', 'Settings': 'Cài đặt', 'Contents': 'Mục lục',
@@ -716,11 +718,11 @@ const LX = {
       'Source:': 'Nguồn:', 'Source': 'Nguồn', 'Kaṅkhāvitaraṇī Pāḷi text': 'Văn Pāḷi Kaṅkhāvitaraṇī', 'Samantapāsādikā Pāḷi text': 'Văn Pāḷi Samantapāsādikā',
       'Pāḷi text': 'Văn Pāḷi', 'Samantapāsādikā ruling': 'Phán quyết của Samantapāsādikā', 'Collapse': 'Thu gọn', 'Expand': 'Mở rộng', 'Close': 'Đóng',
       'Vinaya Piṭaka': 'Tạng Luật (Vinaya Piṭaka)',
-      'Study the Bhikkhu Pātimokkha with the Kaṅkhāvitaraṇī: the Pāḷi text, the commentary and an English translation.': 'Học Giới bổn Tỳ-khưu (Bhikkhu Pātimokkha) theo chú giải Kaṅkhāvitaraṇī: văn Pāḷi, chú giải và bản dịch tiếng Anh.',
-      'Start reading': 'Bắt đầu đọc', 'Continue': 'Đọc tiếp', 'Rules prepared': 'Học giới đã soạn',
+      'Study the Bhikkhu Pātimokkha with the Kaṅkhāvitaraṇī: the Pāḷi text, the commentary and an English translation.': 'Học Giới bổn Tỳ-khưu (Bhikkhu Pātimokkha) theo chú giải Kaṅkhāvitaraṇī: văn Pāḷi, chú giải và bản dịch tiếng Việt.',
+      'Start reading': 'Bắt đầu đọc', 'Continue': 'Đọc tiếp', 'Rules prepared': 'Điều học đã soạn',
       'The three councils and the arrival of the Vinaya in Lanka, per the Samantapāsādikā': 'Ba kỳ kết tập và Luật truyền đến Laṅkā, theo Samantapāsādikā',
       'The Nidāna text and the Kaṅkhāvitaraṇī commentary': 'Văn Duyên khởi và chú giải Kaṅkhāvitaraṇī',
-      'rules': 'học giới', 'ready': 'đã xong', 'Colour key': 'Chú thích màu', 'Canonical Pāḷi': 'Pāḷi Tam tạng', 'Samantapāsādikā': 'Samantapāsādikā',
+      'rules': 'điều học', 'ready': 'đã xong', 'Colour key': 'Chú thích màu', 'Canonical Pāḷi': 'Pāḷi Tam tạng', 'Samantapāsādikā': 'Samantapāsādikā',
       'Pāḷi terms': 'Thuật ngữ Pāḷi', 'Pārājika': 'Bất cộng trụ (Pārājika)', 'Saṅghādisesa': 'Tăng tàn (Saṅghādisesa)', 'Thullaccaya': 'Trọng tội (Thullaccaya)',
       'Dukkaṭa': 'Tác ác (Dukkaṭa)', 'No offence': 'Vô tội (Anāpatti)',
       'Short story': 'Truyện tóm tắt', 'Short': 'Tóm tắt', 'Full': 'Đầy đủ', 'Word': 'Từ', 'Meaning': 'Ý nghĩa', 'Aspect': 'Phương diện', 'Details': 'Chi tiết',
