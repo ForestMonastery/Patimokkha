@@ -4,7 +4,7 @@
 import hashlib, json, os, sys, time, zipfile
 root = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else '.')
 SKIP = {'version.json', 'sw.js', 'kv-study-offline.zip', '.nojekyll'}
-SKIP |= {f'kv-study-offline-{l}.zip' for l in ['en','zh','hi','ja','id','ru']}
+SKIP |= {f'kv-study-offline-{l}.zip' for l in ['en','zh','hi','vi','ja','id','ru']}
 files = {}
 for d, _, fs in os.walk(root):
     if '/tools' in d[len(root):] or '/.git' in d[len(root):]: continue
@@ -18,10 +18,10 @@ json.dump({'v': v, 't': int(time.time() * 1000), 'files': files}, open(os.path.j
 import re
 FONT_LANG = {'fonts/noto-sans-jp-ui.woff2': 'ja', 'fonts/noto-sans-cyrillic.woff2': 'ru', 'fonts/noto-sans-devanagari.woff2': 'hi'}
 def wanted(rel, lang):
-    m = re.match(r'^data/.*-(en|zh|hi|ja|id|ru)\.js$', rel)
+    m = re.match(r'^data/.*-(en|zh|hi|vi|ja|id|ru)\.js$', rel)
     return m.group(1) == lang if m else (rel not in FONT_LANG or FONT_LANG[rel] == lang)
 # සිංහල (පෙරනිමි) සහ සෑම භාෂාවකටම වෙන වෙනම ZIP — තෝරාගත් භාෂාවේ ගොනු පමණක්
-for lang in ['si', 'en', 'zh', 'hi', 'ja', 'id', 'ru']:
+for lang in ['si', 'en', 'zh', 'hi', 'vi', 'ja', 'id', 'ru']:
     name = 'kv-study-offline.zip' if lang == 'si' else f'kv-study-offline-{lang}.zip'
     with zipfile.ZipFile(os.path.join(root, name), 'w', zipfile.ZIP_DEFLATED) as z:
         for rel in files:
