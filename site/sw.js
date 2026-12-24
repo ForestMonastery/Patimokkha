@@ -14,7 +14,7 @@ const LKEY = './__lang__';
 const getLang = async () => { const r = await (await caches.open(META)).match(LKEY); return r ? r.text() : 'si'; };
 const setLang = async l => (await caches.open(META)).put(LKEY, new Response(l));
 const FONT_LANG = { 'fonts/noto-sans-jp-ui.woff2': 'ja', 'fonts/noto-sans-cyrillic.woff2': 'ru', 'fonts/noto-sans-devanagari.woff2': 'hi' };
-const wanted = (f, lang) => { const m = /^data\/.*-(en|zh|hi|ja|id|ru)\.js$/.exec(f); return m ? m[1] === lang : !(f in FONT_LANG) || FONT_LANG[f] === lang; };
+const wanted = (f, lang) => { const m = /^data\/.*-(en|zh|hi|vi|ja|id|ru)\.js$/.exec(f); return m ? m[1] === lang : !(f in FONT_LANG) || FONT_LANG[f] === lang; };
 
 async function sync(full) {
   const lang = await getLang();

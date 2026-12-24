@@ -902,7 +902,7 @@ const applyLang = () => {
 };
 const setLang = l => { lang = l; store.set('pm-lang-chosen', '1'); window.pmAsk && window.pmAsk(); setZip(); INDEX = null; store.set('pm-lang', l); applyLang(); const p = main.dataset.page; main.dataset.page = ''; const y = scrollY; route(); if (p) scrollTo(0, y); };
 // පළමු වරට විවෘත කළ විට භාෂාව තෝරන popup එක (සැකසුම් තුළින් පසුව වෙනස් කළ හැක)
-const LANG_CHOICES = [['si', 'සිංහල'], ['en', 'English'], ['zh', '中文'], ['hi', 'हिन्दी'], ['ja', '日本語'], ['id', 'Bahasa Indonesia'], ['ru', 'Русский']];
+const LANG_CHOICES = [['si', 'සිංහල'], ['en', 'English'], ['zh', '中文'], ['hi', 'हिन्दी'], ['vi', 'Tiếng Việt'], ['ja', '日本語'], ['id', 'Bahasa Indonesia'], ['ru', 'Русский']];
 if (!store.get('pm-lang-chosen')) {
   const ov = document.createElement('div');
   ov.className = 'langpop'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
