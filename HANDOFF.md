@@ -50,6 +50,8 @@ The app is a static, offline-capable (PWA) **Sinhala study app for the Bhikkhu P
 - `GRP` and `KEYL` in app.js hold the rule groups (P, S, A); add the next group (Nissaggiya) there. `vvTitle()` is now worked out from the Sinhala data, so the English heading of section 3 is right for SD6–13 too.
 - The user plans an **English translation** and will give a separate prompt for it.
 
+- Stories (NS, 2026-12-25, every language): no step numbers. The full story shows only the step title and paragraphs, the short story only paragraphs (`.st-short>ol` hides the list numbers that are still in the data).
+
 ### Nissaggiya Pācittiya (30/30), Sinhala and English (Sinhala 2026-12-24, English 2026-12-25)
 - **NP1 Kathina** done: `data/nissaggiya1.js` (`window.N1`, `key: 'N1'`), `data/kv-n1-pali.js` (`window.KV_N1`); two stories (Chabbaggiya; Ānanda's extra robe, anupaññatti "dasāhaparamaṃ"); pada = 6 rows; section 3 is "ඇවැත් විනිශ්චය" (no vinītavatthu): forfeiture 463–467, offence table 468, anāpatti 469, not returning the robe 470. KV = 6 paragraphs.
 - **NP2–NP10** done in Sinhala, one file pair per rule (`nissaggiyaN.js`, `kv-nN-pali.js`), short and full story (the menus of the languages without a translation leave them out, and the home page counts only the rules translated into the chosen language):
