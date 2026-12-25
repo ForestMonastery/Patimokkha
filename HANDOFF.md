@@ -50,6 +50,7 @@ The app is a static, offline-capable (PWA) **Sinhala study app for the Bhikkhu P
 - `GRP` and `KEYL` in app.js hold the rule groups (P, S, A); add the next group (Nissaggiya) there. `vvTitle()` is now worked out from the Sinhala data, so the English heading of section 3 is right for SD6–13 too.
 - The user plans an **English translation** and will give a separate prompt for it.
 
+- uttarāsaṅga (NS, 2026-12-25): Sinhala “තනිපට සිවුර”, never “උතුරු සළුව” (it is a robe, not a cloth); English “upper robe”, zh/ja 上衣, hi ऊपरी चीवर, ru верхнее одеяние, id jubah atas, vi thượng y.
 - Stories (NS, 2026-12-25, every language): no step numbers. The full story shows only the step title and paragraphs, the short story only paragraphs (`.st-short>ol` hides the list numbers that are still in the data).
 
 ### Nissaggiya Pācittiya (30/30), Sinhala and English (Sinhala 2026-12-24, English 2026-12-25)
