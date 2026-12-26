@@ -1,0 +1,2 @@
+// Japanese of np-open-en.js (same keys and markdown shape); source: pipeline/zh/ja/np-open.txt
+window.NP_OPEN_JA = {"s":"大徳方よ、この三十の捨堕（nissaggiya pācittiya）の法が、誦出のために現れます。","t":"「Ime kho pana…」などの語","kv":"ここから先は、**「ime kho pana」**などは、すでに説明した方法のとおり（**vuttanayeneva**）にどこでも理解すべきです。","es":"大徳方よ、**三十の捨堕（nissaggiya pācittiya）の法**（**tiṃsa nissaggiyā pācittiyā dhammā**）が誦出されました。\n\nこれについて大徳方に問います。「**あなたがたはこれについて清浄ですか**」（**kaccittha parisuddhā**）。二度目も問います。「あなたがたはこれについて清浄ですか。」三度目も問います。「あなたがたはこれについて清浄ですか。」\n\n大徳方はこれについて清浄です。それゆえ沈黙しておられます。私はこのように了解します。"};
