@@ -298,7 +298,7 @@ function pageRule(P, KV) {
   const rest = (P.kvSp || []).filter(x => x.kv === -1);
   if (rest.length) h += `<h4 class="sub" id="${x}-kv-sp">${T('සමන්තපාසාදිකාවෙන් අමතර විනිශ්චය', 'Further rulings from the Samantapāsādikā', '《普端严》（Samantapāsādikā）补充裁定', 'समन्तपासादिका से अतिरिक्त विनिश्चय')}</h4>${rest.map(spCard).join('')}`;
 
-  if (x === 's13' && window.SD_END && (lang === 'si' || (lang === 'en' && window.SD_END_EN))) h += sdEndKv();
+  if (x === 's13' && window.SD_END && (lang === 'si' || sdTr())) h += sdEndKv();
   h += `</section><section class="tab" data-tab="s17" hidden>`;
   // 5. සප්තදසාකාරය
   h += `<h3 class="sec" id="${x}-s17">${tr('සප්තදසාකාරය')}</h3>${KVSRC}
@@ -418,21 +418,32 @@ function pageUddesaEnd() {
     ${spCard(E.sp)}`;
 }
 
-// Saṅghādisesa opening / closing: the English data (window.SD_END_EN) laid over the Sinhala
-const sdEn = () => lang === 'en' && window.SD_END_EN;
-const kaTag = () => sdEn() ? 'Kaṅkhā' : 'කඞ්ඛා';
+// Labels of the Saṅghādisesa, Aniyata and Nissaggiya opening / closing pages in Chinese, keyed by the English label
+const ZH_UD = {
+  'Bhikkhu Pātimokkha': '比丘波罗提木叉（Bhikkhu Pātimokkha）', 'Source': '出处', 'Recitation text': '诵文', 'Closing text': '结诵文',
+  'Saṅghādisesa Uddesa': '僧残诵（Saṅghādisesa Uddesa）', 'Aniyata Uddesa': '不定诵（Aniyata Uddesa）', 'Nissaggiya Pācittiya Uddesa': '舍堕诵（Nissaggiya Pācittiya Uddesa）',
+  'The end of the Saṅghādisesa Uddesa': '僧残诵的结尾', 'The end of the Aniyata Uddesa': '不定诵的结尾', 'The end of the Nissaggiya Pācittiya Uddesa': '舍堕诵的结尾',
+  'Commentary on the closing (Nigamanavaṇṇanā)': '结诵文的注释（Nigamanavaṇṇanā）', 'Kaṅkhāvitaraṇī commentary on this closing': '此结诵文的《疑惑度脱》（Kaṅkhāvitaraṇī）注释',
+  'Saṅghādisesa': '僧残',
+};
+// label: Sinhala when there is no translation X, otherwise English or its Chinese
+const udT = X => (si, en) => !X ? si : lang === 'zh' ? ZH_UD[en] || en : en;
+// The data laid over the Sinhala: window.<K>_EN, window.<K>_ZH
+const udX = K => lang !== 'si' && window[`${K}_${lang.toUpperCase()}`] || null;
+const sdTr = () => udX('SD_END');
+const kaTag = () => sdTr() ? 'Kaṅkhā' : 'කඞ්ඛා';
 function sdEndKv() {
   if (!window.SD_END) return '';
-  const E = enOver(window.SD_END, sdEn() || null);
-  return `<h4 class="sub" id="sd-end-kv">${sdEn() ? 'Commentary on the closing (Nigamanavaṇṇanā)' : 'නිගමනවණ්ණනා'}</h4>
-    ${E.cards.map((c, i) => `<article class="card kv"><div class="hd"><span class="num">${kaTag()}</span><h6>${inline(c.t)}</h6></div><div class="bd">${blocks(c.s)}</div>${paliDetails(c.p, sdEn() ? tr('කඞ්ඛාවිතරණී පාළි පාඨය') : 'කඞ්ඛාවිතරණී අට්ඨකථා පාළි පාඨය', pTxt(`නිගමනවණ්ණනා ${i + 1}`), false)}</article>`).join('')}`;
+  const E = enOver(window.SD_END, sdTr());
+  return `<h4 class="sub" id="sd-end-kv">${udT(sdTr())('නිගමනවණ්ණනා', 'Commentary on the closing (Nigamanavaṇṇanā)')}</h4>
+    ${E.cards.map((c, i) => `<article class="card kv"><div class="hd"><span class="num">${kaTag()}</span><h6>${inline(c.t)}</h6></div><div class="bd">${blocks(c.s)}</div>${paliDetails(c.p, sdTr() ? tr('කඞ්ඛාවිතරණී පාළි පාඨය') : 'කඞ්ඛාවිතරණී අට්ඨකථා පාළි පාඨය', pTxt(`නිගමනවණ්ණනා ${i + 1}`), false)}</article>`).join('')}`;
 }
 function pageSdEnd() {
   if (!window.SD_END) return '';
-  const E = enOver(window.SD_END, sdEn() || null), T = (si, en) => sdEn() ? en : si;
+  const E = enOver(window.SD_END, sdTr()), T = udT(sdTr());
   return `<h3 class="sec" id="sd-end">${T('සංඝාදිසේස උද්දේසයේ අවසානය', 'The end of the Saṅghādisesa Uddesa')}</h3><p class="secsrc">${T('මූලාශ්‍රය', 'Source')}: <span style="color:var(--canon);font-weight:700">${T('භික්ඛුපාතිමොක්ඛ පාළිය', 'Bhikkhupātimokkha Pāḷi')}</span></p>
     <div class="rule"><div class="lab">${T('නිගමන පාඨය', 'Closing text')}</div><div class="p">${paliInline(E.p)}</div><div class="s">${blocks(E.s)}</div></div>
-    <p class="secsrc">${st('නිගමනයේ කඞ්ඛාවිතරණී විවරණය', 'Kaṅkhāvitaraṇī commentary on this closing')}: <a href="#sanghadisesa-13">${sdEn() ? 'Saṅghādisesa' : tr('සංඝාදිසේස')} 13 › ${tr('කඞ්ඛාවිතරණී')}</a></p>`;
+    <p class="secsrc">${T('නිගමනයේ කඞ්ඛාවිතරණී විවරණය', 'Kaṅkhāvitaraṇī commentary on this closing')}: <a href="#sanghadisesa-13">${T('සංඝාදිසේස', 'Saṅghādisesa')} 13 › ${tr('කඞ්ඛාවිතරණී')}</a></p>`;
 }
 
 function pagePjUddesa() {
@@ -444,16 +455,16 @@ function pagePjUddesa() {
 }
 
 function pageSdUddesa() {
-  const U = (sdEn() || {}).ud, T = (si, en) => U ? en : si;
+  const U = (sdTr() || {}).ud, T = udT(U);
   return `<p class="eyebrow">${T('භික්ඛු පාතිමොක්ඛය', 'Bhikkhu Pātimokkha')}</p><h2 class="title">${T('සංඝාදිසේස උද්දේසය', 'Saṅghādisesa Uddesa')}</h2><p class="subtitle">${T('සඞ්ඝාදිසෙසුද්දෙසො', 'Saṅghādisesuddeso')}</p>
     <div class="rule"><div class="lab">${T('උද්දේස පාඨය', 'Recitation text')}</div><div class="p">${paliInline('ඉමෙ ඛො පනායස්මන්තො තෙරස සඞ්ඝාදිසෙසා ධම්මා උද්දෙසං ආගච්ඡන්ති.')}</div><div class="s">${U ? inline(U.s) : apTerms(inline('ආයුෂ්මතුනි, මේ සංඝාදිසේස ධර්ම දහතුන උද්දේසයට පැමිණෙත්.'))}</div></div>
     <article class="card kv"><div class="hd"><span class="num">${kaTag()}</span><h6>${U ? inline(U.t) : '“ඉමෙ ඛො පනායස්මන්තො…” පද විවරණය'}</h6></div><div class="bd">${blocks(U ? U.kv : "- **“ඉමෙ ඛො පන”** යනු දැන් කිය යුතු දේ ඉදිරියට ගෙන හැර දැක්වීම යි.\n- **“ආයස්මන්තො”** යනු රැස් ව සිටින භික්ෂූන් වහන්සේලා ප්‍රිය වචනයෙන් ඇමතීම යි.\n- **“තෙරස”** යනු ගණන් සීමාව (දහතුනක් බව) යි.\n- **“සඞ්ඝාදිසෙසා”** යනු මේ නම ඇත්තෝ ය.\n- **“ධම්මා”** යනු ආපත්තීහු ය.\n- **“උද්දෙසං ආගච්ඡන්ති”** යනු {{r|ඒ ඒ ආපත්තියේ ස්වරූපයෙන් ම උදෙසිය යුතු බවට පැමිණෙති}} යන්න යි. {{s|නිදානයේ මෙන් “යස්ස සියා ආපත්ති” (යමකුට ආපත්තියක් වේ නම්) යන පොදු වචනයෙන් පමණක් නොවේ.}}")}</div>${paliDetails("**ඉමෙ** **ඛො පනා**ති ඉදානි වත්තබ්බානං අභිමුඛීකරණං. **ආයස්මන්තො**ති සන්නිපතිතානං පියවචනෙන ආලපනං. **තෙරසා**ති ගණනපරිච්ඡෙදො. **සඞ්ඝාදිසෙසා**ති එවංනාමකා. **ධම්මා**ති ආපත්තියො. **උද්දෙසං ආගච්ඡන්තී**ති සරූපෙන උද්දිසිතබ්බතං ආගච්ඡන්ති, න නිදානෙ විය ‘‘යස්ස සියා ආපත්තී’’ති සාධාරණවචනමත්තෙන.", 'කඞ්ඛාවිතරණී පාළි පාඨය', pTxt('සඞ්ඝාදිසෙසකණ්ඩ'), false)}</article>
     <div class="list4 sd">${NAV[1].items[2].kids.map((k, i) => `<a href="#${k.id}" class="${k.soon ? 'off' : ''}"><span class="n">${i + 1}</span><span><b>${esc((U ? tr(k.t) : k.t).replace(/^\d+\.\s*/, ''))}</b>${k.soon ? '<br><small style="color:var(--ink2)">ළඟදී</small>' : `<br><span class="pl">${esc(U ? roman(k.pl) : k.pl)}</span>`}</span></a>`).join('')}</div>${pageSdEnd()}`;
 }
 
-// Aniyata opening, list and closing (window.AN_END; English window.AN_END_EN laid over it)
+// Aniyata opening, list and closing (window.AN_END; window.AN_END_EN / _ZH laid over it)
 function pageAnUddesa() {
-  const X = lang === 'en' && window.AN_END_EN, { open: O, end: Z } = enOver(window.AN_END, X || null), T = (si, en) => X ? en : si;
+  const X = udX('AN_END'), { open: O, end: Z } = enOver(window.AN_END, X), T = udT(X);
   const src = `<p class="secsrc">${T('මූලාශ්‍රය', 'Source')}: <span style="color:var(--canon);font-weight:700">${T('භික්ඛුපාතිමොක්ඛ පාළිය', 'Bhikkhupātimokkha Pāḷi')}</span></p>`;
   const kv = D => `<article class="card kv"><div class="hd"><span class="num">${T('කඞ්ඛා', 'Kaṅkhā')}</span><h6>${inline(D.t)}</h6></div><div class="bd">${blocks(D.kv)}</div>${paliDetails(D.kvp, T('කඞ්ඛාවිතරණී පාළි පාඨය', tr('කඞ්ඛාවිතරණී පාළි පාඨය')), pTxt('අනියතකණ්ඩ'), false)}</article>`;
   return `<p class="eyebrow">${T('භික්ඛු පාතිමොක්ඛය', 'Bhikkhu Pātimokkha')}</p><h2 class="title">${T('අනියත උද්දේසය', 'Aniyata Uddesa')}</h2><p class="subtitle">${T('අනියතුද්දෙසො', 'Aniyatuddeso')}</p>
@@ -463,10 +474,10 @@ function pageAnUddesa() {
     <div class="rule"><div class="lab">${T('නිගමන පාඨය', 'Closing text')}</div><div class="p">${paliInline(Z.p)}</div><div class="s">${blocks(Z.s)}</div></div>${kv(Z)}`;
 }
 
-// Nissaggiya Pācittiya opening, list and closing (window.NP_OPEN; English window.NP_OPEN_EN laid over it)
+// Nissaggiya Pācittiya opening, list and closing (window.NP_OPEN; window.NP_OPEN_EN / _ZH laid over it)
 function pageNpUddesa() {
-  const X = lang === 'en' && window.NP_OPEN_EN, O = enOver(window.NP_OPEN, X || null), T = (si, en) => X ? en : si;
-  const name = k => { const n = k.t.replace(/^\d+\.\s*/, ''); if (!X) return n; const r = roman(n.replace(/ සික්ඛාපදය$/, '')); return r[0].toUpperCase() + r.slice(1) + ' Sikkhāpada'; };
+  const X = udX('NP_OPEN'), O = enOver(window.NP_OPEN, X), T = udT(X);
+  const name = k => { const n = k.t.replace(/^\d+\.\s*/, ''); if (!X) return n; if (lang === 'zh') return tr(k.t).replace(/^\d+\.\s*/, ''); const r = roman(n.replace(/ සික්ඛාපදය$/, '')); return r[0].toUpperCase() + r.slice(1) + ' Sikkhāpada'; };
   return `<p class="eyebrow">${T('භික්ඛු පාතිමොක්ඛය', 'Bhikkhu Pātimokkha')}</p><h2 class="title">${T('නිස්සග්ගිය පාචිත්තිය උද්දේසය', 'Nissaggiya Pācittiya Uddesa')}</h2><p class="subtitle">${T('නිස්සග්ගියපාචිත්තියා', 'Nissaggiyapācittiyā')}</p>
     <p class="secsrc">${T('මූලාශ්‍රය', 'Source')}: <span style="color:var(--canon);font-weight:700">${T('භික්ඛුපාතිමොක්ඛ පාළිය', 'Bhikkhupātimokkha Pāḷi')}</span></p><div class="rule"><div class="lab">${T('උද්දේස පාඨය', 'Recitation text')}</div><div class="p">${paliInline(O.p)}</div><div class="s">${blocks(O.s)}</div></div>
     <article class="card kv"><div class="hd"><span class="num">${T('කඞ්ඛා', 'Kaṅkhā')}</span><h6>${inline(O.t)}</h6></div><div class="bd">${blocks(O.kv)}</div>${paliDetails(O.kvp, T('කඞ්ඛාවිතරණී පාළි පාඨය', tr('කඞ්ඛාවිතරණී පාළි පාඨය')), pTxt('නිස්සග්ගියකණ්ඩ'), false)}</article>
@@ -695,6 +706,39 @@ const ZH = {
   'Offline ZIP ගොනුව බාගන්න': '下载离线 ZIP', 'යාවත්කාලීන පරීක්ෂා කරන්න': '检查更新', 'යෙදුම install කරන ආකාරය': '如何安装应用',
   'හැඳින්වීම': '引言', 'භික්ඛු පාතිමොක්ඛය': '比丘波罗提木叉（Bhikkhu Pātimokkha）', 'බාහිර නිදානය': '外因缘（Bāhira Nidāna）', 'නිදාන උද්දේසය': '因缘诵（Nidāna Uddesa）',
   'පාරාජික උද්දේසය': '波罗夷诵（Pārājika Uddesa）', 'සංඝාදිසේස උද්දේසය': '僧残诵（Saṅghādisesa Uddesa）',
+  'අනියත උද්දේසය': '不定诵（Aniyata Uddesa）', 'නිස්සග්ගිය පාචිත්තිය උද්දේසය': '舍堕诵（Nissaggiya Pācittiya Uddesa）',
+  '1. පඨමඅනියත සික්ඛාපදය': '1. 第一不定学处（Paṭhama-aniyata）',
+  '2. දුතියඅනියත සික්ඛාපදය': '2. 第二不定学处（Dutiya-aniyata）',
+  '1. කථින සික්ඛාපදය': '1. 迦提那学处（Kathina）',
+  '2. උදොසිත සික්ඛාපදය': '2. 离衣宿学处（Udosita）',
+  '3. අකාලචීවර සික්ඛාපදය': '3. 非时衣学处（Akālacīvara）',
+  '4. පුරාණචීවර සික්ඛාපදය': '4. 旧衣学处（Purāṇacīvara）',
+  '5. චීවරපටිග්ගහණ සික්ඛාපදය': '5. 受取衣学处（Cīvarapaṭiggahaṇa）',
+  '6. අඤ්ඤාතකවිඤ්ඤත්ති සික්ඛාපදය': '6. 向非亲乞求学处（Aññātakaviññatti）',
+  '7. තතුත්තරි සික්ඛාපදය': '7. 过量受取学处（Tatuttari）',
+  '8. පඨමඋපක්ඛට සික්ඛාපදය': '8. 第一准备学处（Paṭhama-upakkhaṭa）',
+  '9. දුතියඋපක්ඛට සික්ඛාපදය': '9. 第二准备学处（Dutiya-upakkhaṭa）',
+  '10. රාජ සික්ඛාපදය': '10. 王学处（Rāja）',
+  '11. කොසිය සික්ඛාපදය': '11. 蚕丝学处（Kosiya）',
+  '12. සුද්ධකාළක සික්ඛාපදය': '12. 纯黑学处（Suddhakāḷaka）',
+  '13. ද්වෙභාග සික්ඛාපදය': '13. 二分学处（Dvebhāga）',
+  '14. ඡබ්බස්ස සික්ඛාපදය': '14. 六年学处（Chabbassa）',
+  '15. නිසීදනසන්ථත සික්ඛාපදය': '15. 坐垫敷具学处（Nisīdanasanthata）',
+  '16. එළකලොම සික්ඛාපදය': '16. 羊毛学处（Eḷakaloma）',
+  '17. එළකලොමධොවාපන සික්ඛාපදය': '17. 令洗羊毛学处（Eḷakalomadhovāpana）',
+  '18. රූපිය සික්ඛාපදය': '18. 金银学处（Rūpiya）',
+  '19. රූපියසංවොහාර සික්ඛාපදය': '19. 金银交易学处（Rūpiyasaṃvohāra）',
+  '20. කයවික්කය සික්ඛාපදය': '20. 买卖学处（Kayavikkaya）',
+  '21. පත්ත සික්ඛාපදය': '21. 钵学处（Patta）',
+  '22. ඌනපඤ්චබන්ධන සික්ඛාපදය': '22. 未满五补学处（Ūnapañcabandhana）',
+  '23. භෙසජ්ජ සික්ඛාපදය': '23. 药学处（Bhesajja）',
+  '24. වස්සිකසාටික සික්ඛාපදය': '24. 雨浴衣学处（Vassikasāṭika）',
+  '25. චීවරඅච්ඡින්දන සික්ඛාපදය': '25. 夺衣学处（Cīvara-acchindana）',
+  '26. සුත්තවිඤ්ඤත්ති සික්ඛාපදය': '26. 乞线学处（Suttaviññatti）',
+  '27. මහාපෙසකාර සික්ඛාපදය': '27. 大织师学处（Mahāpesakāra）',
+  '28. අච්චෙකචීවර සික්ඛාපදය': '28. 急施衣学处（Accekacīvara）',
+  '29. සාසඞ්ක සික්ඛාපදය': '29. 有危险学处（Sāsaṅka）',
+  '30. පරිණත සික්ඛාපදය': '30. 已转向学处（Pariṇata）',
   '1. සුක්කවිස්සට්ඨි සික්ඛාපදය': '1. 出精学处（Sukkavissaṭṭhi）',
   '2. කායසංසග්ග සික්ඛාපදය': '2. 身触学处（Kāyasaṃsagga）',
   '3. දුට්ඨුල්ලවාචා සික්ඛාපදය': '3. 粗恶语学处（Duṭṭhullavācā）',
@@ -712,6 +756,10 @@ const ZH = {
   '3. මනුස්සවිග්ගහ සික්ඛාපදය': '3. 断人命学处（Manussaviggaha）', '4. උත්තරිමනුස්සධම්ම සික්ඛාපදය': '4. 上人法学处（Uttarimanussadhamma）',
   'ළඟදී': '即将推出', 'මුල් පිටුව': '首页',
   'පාළි පාඨය': '巴利原文', 'කඞ්ඛාවිතරණී පාළි පාඨය': 'Kaṅkhāvitaraṇī 巴利原文', 'සමන්තපාසාදිකා පාළි පාඨය': 'Samantapāsādikā 巴利原文', 'සමන්තපාසාදිකා අට්ඨකථා විනිශ්චය': 'Samantapāsādikā 裁定',
+  'කථා වස්තුව': '缘起故事', 'පද භාජනීය': '词句解释', 'විනීතවත්ථු': '判例', 'ඇවැත් විනිශ්චය': '犯戒的判定',
+  'කඞ්ඛාවිතරණී වර්ණනාව': '《疑惑度脱》（Kaṅkhāvitaraṇī）注释', 'කඞ්ඛාවිතරණී': '疑惑度脱', 'සප්තදසාකාරය': '十七方面',
+  'නිදාන පාඨය': '序分原文', '1. නිදාන පාඨය': '1. 序分原文', 'මූලාශ්‍රය:': '出处:',
+  'පටුන හකුළන්න / දිග හරින්න': '收起 / 展开目录', 'මකන්න': '清除', 'අකුරු කුඩා කරන්න': '缩小字号', 'අකුරු විශාල කරන්න': '放大字号',
   'හකුළන්න': '收起', 'දිග හරින්න': '展开', 'වසන්න': '关闭',
 };
 // Home page in Chinese, keyed by the English text that pageHome passes to T().
