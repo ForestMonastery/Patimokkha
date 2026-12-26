@@ -67,13 +67,13 @@ const NAV = [
       { id: 'pacittiya-1', t: '1. මුසාවාද සික්ඛාපදය', pl: 'සම්පජානමුසාවාදෙ පාචිත්තියං.' },
       { id: 'pacittiya-2', t: '2. ඔමසවාද සික්ඛාපදය', pl: 'ඔමසවාදෙ පාචිත්තියං.' },
       { id: 'pacittiya-3', t: '3. පෙසුඤ්ඤ සික්ඛාපදය', pl: 'භික්ඛුපෙසුඤ්ඤෙ පාචිත්තියං.' },
-      { id: 'pacittiya-4', t: '4. පදසොධම්ම සික්ඛාපදය', soon: true },
-      { id: 'pacittiya-5', t: '5. පඨමසහසෙය්‍ය සික්ඛාපදය', soon: true },
-      { id: 'pacittiya-6', t: '6. දුතියසහසෙය්‍ය සික්ඛාපදය', soon: true },
-      { id: 'pacittiya-7', t: '7. ධම්මදෙසනා සික්ඛාපදය', soon: true },
-      { id: 'pacittiya-8', t: '8. භූතාරොචන සික්ඛාපදය', soon: true },
-      { id: 'pacittiya-9', t: '9. දුට්ඨුල්ලාරොචන සික්ඛාපදය', soon: true },
-      { id: 'pacittiya-10', t: '10. පථවීඛණන සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-4', t: '4. පදසොධම්ම සික්ඛාපදය', pl: 'යො පන භික්ඛු අනුපසම්පන්නං පදසො ධම්මං වාචෙය්‍ය පාචිත්තියං.' },
+      { id: 'pacittiya-5', t: '5. පඨමසහසෙය්‍ය සික්ඛාපදය', pl: 'යො පන භික්ඛු අනුපසම්පන්නෙන උත්තරිදිරත්තතිරත්තං සහසෙය්‍යං කප්පෙය්‍ය, පාචිත්තියං.' },
+      { id: 'pacittiya-6', t: '6. දුතියසහසෙය්‍ය සික්ඛාපදය', pl: 'යො පන භික්ඛු මාතුගාමෙන සහසෙය්‍යං කප්පෙය්‍ය පාචිත්තියං.' },
+      { id: 'pacittiya-7', t: '7. ධම්මදෙසනා සික්ඛාපදය', pl: 'යො පන භික්ඛු මාතුගාමස්ස උත්තරිඡප්පඤ්චවාචාහි ධම්මං දෙසෙය්‍ය, අඤ්ඤත්‍ර විඤ්ඤුනා පුරිසවිග්ගහෙන, පාචිත්තියං.' },
+      { id: 'pacittiya-8', t: '8. භූතාරොචන සික්ඛාපදය', pl: 'යො පන භික්ඛු අනුපසම්පන්නස්ස උත්තරිමනුස්සධම්මං ආරොචෙය්‍ය භූතස්මිං, පාචිත්තියං.' },
+      { id: 'pacittiya-9', t: '9. දුට්ඨුල්ලාරොචන සික්ඛාපදය', pl: 'යො පන භික්ඛු භික්ඛුස්ස දුට්ඨුල්ලං ආපත්තිං අනුපසම්පන්නස්ස ආරොචෙය්‍ය, අඤ්ඤත්‍ර භික්ඛුසම්මුතියා, පාචිත්තියං.' },
+      { id: 'pacittiya-10', t: '10. පථවීඛණන සික්ඛාපදය', pl: 'යො පන භික්ඛු පථවිං ඛණෙය්‍ය වා ඛණාපෙය්‍ය වා, පාචිත්තියං.' },
       { id: 'pacittiya-11', t: '11. භූතගාම සික්ඛාපදය', soon: true },
       { id: 'pacittiya-12', t: '12. අඤ්ඤවාදක සික්ඛාපදය', soon: true },
       { id: 'pacittiya-13', t: '13. උජ්ඣාපනක සික්ඛාපදය', soon: true },
@@ -168,7 +168,7 @@ const TOC = (x, P) => [
   [`${x}-kv`, 'කඞ්ඛාවිතරණී වර්ණනාව'],
   [`${x}-s17`, 'සප්තදසාකාරය'],
 ];
-const PAGE_DATA = { 'parajika-1': () => [window.P1, window.KV_P1], 'parajika-2': () => [window.P2, window.KV_P2], 'parajika-3': () => [window.P3, window.KV_P3], 'parajika-4': () => [window.P4, window.KV_P4], 'sanghadisesa-1': () => [window.S1, window.KV_S1], 'sanghadisesa-2': () => [window.S2, window.KV_S2], 'sanghadisesa-3': () => [window.S3, window.KV_S3], 'sanghadisesa-4': () => [window.S4, window.KV_S4], 'sanghadisesa-5': () => [window.S5, window.KV_S5], 'sanghadisesa-6': () => [window.S6, window.KV_S6], 'sanghadisesa-7': () => [window.S7, window.KV_S7], 'sanghadisesa-8': () => [window.S8, window.KV_S8], 'sanghadisesa-9': () => [window.S9, window.KV_S9], 'sanghadisesa-10': () => [window.S10, window.KV_S10], 'sanghadisesa-11': () => [window.S11, window.KV_S11], 'sanghadisesa-12': () => [window.S12, window.KV_S12], 'sanghadisesa-13': () => [window.S13, window.KV_S13], 'aniyata-1': () => [window.A1, window.KV_A1], 'aniyata-2': () => [window.A2, window.KV_A2], 'nissaggiya-1': () => [window.N1, window.KV_N1], 'nissaggiya-2': () => [window.N2, window.KV_N2], 'nissaggiya-3': () => [window.N3, window.KV_N3], 'nissaggiya-4': () => [window.N4, window.KV_N4], 'nissaggiya-5': () => [window.N5, window.KV_N5], 'nissaggiya-6': () => [window.N6, window.KV_N6], 'nissaggiya-7': () => [window.N7, window.KV_N7], 'nissaggiya-8': () => [window.N8, window.KV_N8], 'nissaggiya-9': () => [window.N9, window.KV_N9], 'nissaggiya-10': () => [window.N10, window.KV_N10], 'nissaggiya-11': () => [window.N11, window.KV_N11], 'nissaggiya-12': () => [window.N12, window.KV_N12], 'nissaggiya-13': () => [window.N13, window.KV_N13], 'nissaggiya-14': () => [window.N14, window.KV_N14], 'nissaggiya-15': () => [window.N15, window.KV_N15], 'nissaggiya-16': () => [window.N16, window.KV_N16], 'nissaggiya-17': () => [window.N17, window.KV_N17], 'nissaggiya-18': () => [window.N18, window.KV_N18], 'nissaggiya-19': () => [window.N19, window.KV_N19], 'nissaggiya-20': () => [window.N20, window.KV_N20], 'nissaggiya-21': () => [window.N21, window.KV_N21], 'nissaggiya-22': () => [window.N22, window.KV_N22], 'nissaggiya-23': () => [window.N23, window.KV_N23], 'nissaggiya-24': () => [window.N24, window.KV_N24], 'nissaggiya-25': () => [window.N25, window.KV_N25], 'nissaggiya-26': () => [window.N26, window.KV_N26], 'nissaggiya-27': () => [window.N27, window.KV_N27], 'nissaggiya-28': () => [window.N28, window.KV_N28], 'nissaggiya-29': () => [window.N29, window.KV_N29], 'nissaggiya-30': () => [window.N30, window.KV_N30], 'pacittiya-1': () => [window.C1, window.KV_C1], 'pacittiya-2': () => [window.C2, window.KV_C2], 'pacittiya-3': () => [window.C3, window.KV_C3] };
+const PAGE_DATA = { 'parajika-1': () => [window.P1, window.KV_P1], 'parajika-2': () => [window.P2, window.KV_P2], 'parajika-3': () => [window.P3, window.KV_P3], 'parajika-4': () => [window.P4, window.KV_P4], 'sanghadisesa-1': () => [window.S1, window.KV_S1], 'sanghadisesa-2': () => [window.S2, window.KV_S2], 'sanghadisesa-3': () => [window.S3, window.KV_S3], 'sanghadisesa-4': () => [window.S4, window.KV_S4], 'sanghadisesa-5': () => [window.S5, window.KV_S5], 'sanghadisesa-6': () => [window.S6, window.KV_S6], 'sanghadisesa-7': () => [window.S7, window.KV_S7], 'sanghadisesa-8': () => [window.S8, window.KV_S8], 'sanghadisesa-9': () => [window.S9, window.KV_S9], 'sanghadisesa-10': () => [window.S10, window.KV_S10], 'sanghadisesa-11': () => [window.S11, window.KV_S11], 'sanghadisesa-12': () => [window.S12, window.KV_S12], 'sanghadisesa-13': () => [window.S13, window.KV_S13], 'aniyata-1': () => [window.A1, window.KV_A1], 'aniyata-2': () => [window.A2, window.KV_A2], 'nissaggiya-1': () => [window.N1, window.KV_N1], 'nissaggiya-2': () => [window.N2, window.KV_N2], 'nissaggiya-3': () => [window.N3, window.KV_N3], 'nissaggiya-4': () => [window.N4, window.KV_N4], 'nissaggiya-5': () => [window.N5, window.KV_N5], 'nissaggiya-6': () => [window.N6, window.KV_N6], 'nissaggiya-7': () => [window.N7, window.KV_N7], 'nissaggiya-8': () => [window.N8, window.KV_N8], 'nissaggiya-9': () => [window.N9, window.KV_N9], 'nissaggiya-10': () => [window.N10, window.KV_N10], 'nissaggiya-11': () => [window.N11, window.KV_N11], 'nissaggiya-12': () => [window.N12, window.KV_N12], 'nissaggiya-13': () => [window.N13, window.KV_N13], 'nissaggiya-14': () => [window.N14, window.KV_N14], 'nissaggiya-15': () => [window.N15, window.KV_N15], 'nissaggiya-16': () => [window.N16, window.KV_N16], 'nissaggiya-17': () => [window.N17, window.KV_N17], 'nissaggiya-18': () => [window.N18, window.KV_N18], 'nissaggiya-19': () => [window.N19, window.KV_N19], 'nissaggiya-20': () => [window.N20, window.KV_N20], 'nissaggiya-21': () => [window.N21, window.KV_N21], 'nissaggiya-22': () => [window.N22, window.KV_N22], 'nissaggiya-23': () => [window.N23, window.KV_N23], 'nissaggiya-24': () => [window.N24, window.KV_N24], 'nissaggiya-25': () => [window.N25, window.KV_N25], 'nissaggiya-26': () => [window.N26, window.KV_N26], 'nissaggiya-27': () => [window.N27, window.KV_N27], 'nissaggiya-28': () => [window.N28, window.KV_N28], 'nissaggiya-29': () => [window.N29, window.KV_N29], 'nissaggiya-30': () => [window.N30, window.KV_N30], 'pacittiya-1': () => [window.C1, window.KV_C1], 'pacittiya-2': () => [window.C2, window.KV_C2], 'pacittiya-3': () => [window.C3, window.KV_C3], 'pacittiya-4': () => [window.C4, window.KV_C4], 'pacittiya-5': () => [window.C5, window.KV_C5], 'pacittiya-6': () => [window.C6, window.KV_C6], 'pacittiya-7': () => [window.C7, window.KV_C7], 'pacittiya-8': () => [window.C8, window.KV_C8], 'pacittiya-9': () => [window.C9, window.KV_C9], 'pacittiya-10': () => [window.C10, window.KV_C10] };
 // page id → id prefix / data key: 'parajika-3' → 'p3', 'sanghadisesa-1' → 's1', 'aniyata-1' → 'a1'
 const KEYL = { parajika: 'p', sanghadisesa: 's', aniyata: 'a', nissaggiya: 'n', pacittiya: 'c' };
 const pkey = id => { const [g, n] = id.split('-'); return KEYL[g] + n; };
@@ -187,8 +187,8 @@ const paliWords = () => {
   if (PW) return PW;
   const W = new Set(), add = t => String(t).replace(/\*\*|\[\[|\]\]/g, '').split(/[\s,.;:?!‘’“”"'()\[\]…–—\-=]+/).forEach(w => w && W.add(w.replace(/ේ/g, 'ෙ').replace(/ෝ/g, 'ො')));
   const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') for (const k in o) { const v = o[k]; if (typeof v === 'string') { if (k === 'p' || k === 'pt' || /Pali$/.test(k)) add(v); } else walk(v); } };
-  ['BN', 'NID', 'P1', 'P2', 'P3', 'P4', 'A1', 'A2', 'N1', 'N2', 'N3', 'N4', 'N5', 'N6', 'N7', 'N8', 'N9', 'N10', 'N11', 'N12', 'N13', 'N14', 'N15', 'N16', 'N17', 'N18', 'N19', 'N20', 'N21', 'N22', 'N23', 'N24', 'N25', 'N26', 'N27', 'N28', 'N29', 'N30', 'C1', 'C2', 'C3'].forEach(k => window[k] && walk(window[k]));
-  ['KV_N', 'KV_P1', 'KV_P2', 'KV_P3', 'KV_P4', 'KV_A1', 'KV_A2', 'KV_N1', 'KV_N2', 'KV_N3', 'KV_N4', 'KV_N5', 'KV_N6', 'KV_N7', 'KV_N8', 'KV_N9', 'KV_N10', 'KV_N11', 'KV_N12', 'KV_N13', 'KV_N14', 'KV_N15', 'KV_N16', 'KV_N17', 'KV_N18', 'KV_N19', 'KV_N20', 'KV_N21', 'KV_N22', 'KV_N23', 'KV_N24', 'KV_N25', 'KV_N26', 'KV_N27', 'KV_N28', 'KV_N29', 'KV_N30', 'KV_C1', 'KV_C2', 'KV_C3'].forEach(k => (window[k] || []).forEach(x => add(x.t || '')));
+  ['BN', 'NID', 'P1', 'P2', 'P3', 'P4', 'A1', 'A2', 'N1', 'N2', 'N3', 'N4', 'N5', 'N6', 'N7', 'N8', 'N9', 'N10', 'N11', 'N12', 'N13', 'N14', 'N15', 'N16', 'N17', 'N18', 'N19', 'N20', 'N21', 'N22', 'N23', 'N24', 'N25', 'N26', 'N27', 'N28', 'N29', 'N30', 'C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'C9', 'C10'].forEach(k => window[k] && walk(window[k]));
+  ['KV_N', 'KV_P1', 'KV_P2', 'KV_P3', 'KV_P4', 'KV_A1', 'KV_A2', 'KV_N1', 'KV_N2', 'KV_N3', 'KV_N4', 'KV_N5', 'KV_N6', 'KV_N7', 'KV_N8', 'KV_N9', 'KV_N10', 'KV_N11', 'KV_N12', 'KV_N13', 'KV_N14', 'KV_N15', 'KV_N16', 'KV_N17', 'KV_N18', 'KV_N19', 'KV_N20', 'KV_N21', 'KV_N22', 'KV_N23', 'KV_N24', 'KV_N25', 'KV_N26', 'KV_N27', 'KV_N28', 'KV_N29', 'KV_N30', 'KV_C1', 'KV_C2', 'KV_C3', 'KV_C4', 'KV_C5', 'KV_C6', 'KV_C7', 'KV_C8', 'KV_C9', 'KV_C10'].forEach(k => (window[k] || []).forEach(x => add(x.t || '')));
   ['ජෙට්ඨමූල', 'කත්තික', 'ආසාළ්හ', 'ආභතං'].forEach(w => W.add(w));
   return PW = { W, L: [...W] };
 };
@@ -449,7 +449,7 @@ function pageNid(N, KV) {
 const UDN = { 'පාරාජික': 'Pārājika', 'සංඝාදිසේස': 'Saṅghādisesa', 'අනියත': 'Aniyata', 'නිස්සග්ගිය පාචිත්තිය': 'Nissaggiya Pācittiya', 'පාචිත්තිය': 'Pācittiya', 'පාටිදේසනීය': 'Pāṭidesanīya', 'සේඛිය': 'Sekhiya', 'අධිකරණසමථ': 'Adhikaraṇasamatha' };
 const UDDESA = [
   ['පාරාජික', 4, 'parajika-uddesa', 4], ['සංඝාදිසේස', 13, 'sanghadisesa-uddesa', 13], ['අනියත', 2, 'aniyata-uddesa', 2], ['නිස්සග්ගිය පාචිත්තිය', 30, 'nissaggiya-uddesa', 30],
-  ['පාචිත්තිය', 92, 'pacittiya-uddesa', 3], ['පාටිදේසනීය', 4], ['සේඛිය', 75], ['අධිකරණසමථ', 7],
+  ['පාචිත්තිය', 92, 'pacittiya-uddesa', 10], ['පාටිදේසනීය', 4], ['සේඛිය', 75], ['අධිකරණසමථ', 7],
 ];
 function pageHome() {
   const en = lang !== 'si', T = (si, e) => LX[lang] ? ux(e) : lang === 'zh' ? ZH_EN[e] || e : lang === 'hi' ? HI_EN[e] || e : en ? e : si;
@@ -663,6 +663,13 @@ const PAGES = {
   'pacittiya-1': () => pageRule(window.C1, window.KV_C1),
   'pacittiya-2': () => pageRule(window.C2, window.KV_C2),
   'pacittiya-3': () => pageRule(window.C3, window.KV_C3),
+  'pacittiya-4': () => pageRule(window.C4, window.KV_C4),
+  'pacittiya-5': () => pageRule(window.C5, window.KV_C5),
+  'pacittiya-6': () => pageRule(window.C6, window.KV_C6),
+  'pacittiya-7': () => pageRule(window.C7, window.KV_C7),
+  'pacittiya-8': () => pageRule(window.C8, window.KV_C8),
+  'pacittiya-9': () => pageRule(window.C9, window.KV_C9),
+  'pacittiya-10': () => pageRule(window.C10, window.KV_C10),
 };
 
 // ───────── පටුන ─────────
