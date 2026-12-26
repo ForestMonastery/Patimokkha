@@ -24,6 +24,7 @@ The app is a static, offline-capable (PWA) **Sinhala study app for the Bhikkhu P
   - P1 Methunadhamma, P2 Adinnādāna, P3 Manussaviggaha, P4 Uttarimanussadhamma.
   - The uddesa page has the opening text (“තත්‍රිමෙ චත්තාරො…”), a KV card, the list of the four rules, and the closing section: “උද්දිට්ඨා ඛො ආයස්මන්තො…”, with a Sinhala translation, a KV card (the 24 pārājikas, saṃvāsa, kacci), and an Sp card (abhabba persons, anuloma-pārājikas).
   - The KV closing passage is also P4’s KV § 3.
+  - English of the uddesa page: `data/pu-end-en.js` (`window.PU_END_EN`, `ud` = opening, the rest = closing), added 2026-12-26. With it no page shows Sinhala text in English. HI, ZH, JA, RU, ID and VI still show this page in Sinhala. Button hints use `data-i18n-label` and `data-i18n-title`.
 
 ### Saṅghādisesa (in progress, 1 / 13)
 - Uddesa page `sanghadisesa-uddesa`: opening text “ඉමෙ ඛො පනායස්මන්තො තෙරස…”, a KV card and the list of the 13 rules. The closing section (“උද්දිට්ඨා ඛො… නව පඨමාපත්තිකා…”, parivāsa / mānatta) is added after rule 13.
