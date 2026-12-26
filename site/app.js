@@ -63,6 +63,100 @@ const NAV = [
       { id: 'nissaggiya-29', t: '29. සාසඞ්ක සික්ඛාපදය', pl: 'උපවස්සං ඛො පන කත්තිකපුණ්ණමං යානි ඛො පන තානි ආරඤ්ඤකානි සෙනාසනානි සාසඞ්කසම්මතානි සප්පටිභයානි …' },
       { id: 'nissaggiya-30', t: '30. පරිණත සික්ඛාපදය', pl: 'යො පන භික්ඛු ජානං සඞ්ඝිකං ලාභං පරිණතං අත්තනො පරිණාමෙය්‍ය …' },
     ]},
+    { id: 'pacittiya-uddesa', t: 'පාචිත්තිය උද්දේසය', kids: [
+      { id: 'pacittiya-1', t: '1. මුසාවාද සික්ඛාපදය', pl: 'සම්පජානමුසාවාදෙ පාචිත්තියං.' },
+      { id: 'pacittiya-2', t: '2. ඔමසවාද සික්ඛාපදය', pl: 'ඔමසවාදෙ පාචිත්තියං.' },
+      { id: 'pacittiya-3', t: '3. පෙසුඤ්ඤ සික්ඛාපදය', pl: 'භික්ඛුපෙසුඤ්ඤෙ පාචිත්තියං.' },
+      { id: 'pacittiya-4', t: '4. පදසොධම්ම සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-5', t: '5. පඨමසහසෙය්‍ය සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-6', t: '6. දුතියසහසෙය්‍ය සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-7', t: '7. ධම්මදෙසනා සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-8', t: '8. භූතාරොචන සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-9', t: '9. දුට්ඨුල්ලාරොචන සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-10', t: '10. පථවීඛණන සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-11', t: '11. භූතගාම සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-12', t: '12. අඤ්ඤවාදක සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-13', t: '13. උජ්ඣාපනක සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-14', t: '14. පඨමසෙනාසන සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-15', t: '15. දුතියසෙනාසන සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-16', t: '16. අනුපඛජ්ජ සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-17', t: '17. නික්කඩ්ඪන සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-18', t: '18. වෙහාසකුටි සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-19', t: '19. මහල්ලකවිහාර සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-20', t: '20. සප්පාණක සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-21', t: '21. ඔවාද සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-22', t: '22. අත්ථඞ්ගත සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-23', t: '23. භික්ඛුනුපස්සය සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-24', t: '24. ආමිස සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-25', t: '25. චීවරදාන සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-26', t: '26. චීවරසිබ්බන සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-27', t: '27. සංවිධාන සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-28', t: '28. නාවාභිරුහන සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-29', t: '29. පරිපාචිත සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-30', t: '30. රහොනිසජ්ජ සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-31', t: '31. ආවසථපිණ්ඩ සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-32', t: '32. ගණභොජන සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-33', t: '33. පරම්පරභොජන සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-34', t: '34. කාණමාතු සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-35', t: '35. පඨමපවාරණා සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-36', t: '36. දුතියපවාරණා සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-37', t: '37. විකාලභොජන සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-38', t: '38. සන්නිධිකාරක සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-39', t: '39. පණීතභොජන සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-40', t: '40. දන්තපොන සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-41', t: '41. අචෙලක සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-42', t: '42. උය්‍යොජන සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-43', t: '43. සභොජන සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-44', t: '44. රහොපටිච්ඡන්න සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-45', t: '45. රහොනිසජ්ජ සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-46', t: '46. චාරිත්ත සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-47', t: '47. මහානාම සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-48', t: '48. උය්‍යුත්තසෙනා සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-49', t: '49. සෙනාවාස සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-50', t: '50. උය්‍යොධික සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-51', t: '51. සුරාපාන සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-52', t: '52. අඞ්ගුලිපතොදක සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-53', t: '53. හසධම්ම සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-54', t: '54. අනාදරිය සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-55', t: '55. භිංසාපන සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-56', t: '56. ජොති සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-57', t: '57. නහාන සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-58', t: '58. දුබ්බණ්ණකරණ සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-59', t: '59. විකප්පන සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-60', t: '60. අපනිධාන සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-61', t: '61. සඤ්චිච්ච සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-62', t: '62. සප්පාණක සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-63', t: '63. උක්කොටන සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-64', t: '64. දුට්ඨුල්ල සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-65', t: '65. ඌනවීසතිවස්ස සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-66', t: '66. ථෙය්‍යසත්ථ සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-67', t: '67. සංවිධාන සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-68', t: '68. අරිට්ඨ සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-69', t: '69. උක්ඛිත්තසම්භොග සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-70', t: '70. කණ්ටක සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-71', t: '71. සහධම්මික සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-72', t: '72. විලෙඛන සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-73', t: '73. මොහන සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-74', t: '74. පහාර සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-75', t: '75. තලසත්තික සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-76', t: '76. අමූලක සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-77', t: '77. සඤ්චිච්ච සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-78', t: '78. උපස්සුති සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-79', t: '79. කම්මප්පටිබාහන සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-80', t: '80. ඡන්දංඅදත්වාගමන සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-81', t: '81. දුබ්බල සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-82', t: '82. පරිණාමන සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-83', t: '83. අන්තෙපුර සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-84', t: '84. රතන සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-85', t: '85. විකාලගාමප්පවෙසන සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-86', t: '86. සූචිඝර සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-87', t: '87. මඤ්චපීඨ සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-88', t: '88. තූලොනද්ධ සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-89', t: '89. නිසීදන සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-90', t: '90. කණ්ඩුප්පටිච්ඡාදි සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-91', t: '91. වස්සිකසාටික සික්ඛාපදය', soon: true },
+      { id: 'pacittiya-92', t: '92. නන්ද සික්ඛාපදය', soon: true },
+    ]},
   ]},
 ];
 const TABS = [['story', 'කථා වස්තුව'], ['kv', 'කඞ්ඛාවිතරණී'], ['s17', 'සප්තදසාකාරය']];
@@ -74,12 +168,12 @@ const TOC = (x, P) => [
   [`${x}-kv`, 'කඞ්ඛාවිතරණී වර්ණනාව'],
   [`${x}-s17`, 'සප්තදසාකාරය'],
 ];
-const PAGE_DATA = { 'parajika-1': () => [window.P1, window.KV_P1], 'parajika-2': () => [window.P2, window.KV_P2], 'parajika-3': () => [window.P3, window.KV_P3], 'parajika-4': () => [window.P4, window.KV_P4], 'sanghadisesa-1': () => [window.S1, window.KV_S1], 'sanghadisesa-2': () => [window.S2, window.KV_S2], 'sanghadisesa-3': () => [window.S3, window.KV_S3], 'sanghadisesa-4': () => [window.S4, window.KV_S4], 'sanghadisesa-5': () => [window.S5, window.KV_S5], 'sanghadisesa-6': () => [window.S6, window.KV_S6], 'sanghadisesa-7': () => [window.S7, window.KV_S7], 'sanghadisesa-8': () => [window.S8, window.KV_S8], 'sanghadisesa-9': () => [window.S9, window.KV_S9], 'sanghadisesa-10': () => [window.S10, window.KV_S10], 'sanghadisesa-11': () => [window.S11, window.KV_S11], 'sanghadisesa-12': () => [window.S12, window.KV_S12], 'sanghadisesa-13': () => [window.S13, window.KV_S13], 'aniyata-1': () => [window.A1, window.KV_A1], 'aniyata-2': () => [window.A2, window.KV_A2], 'nissaggiya-1': () => [window.N1, window.KV_N1], 'nissaggiya-2': () => [window.N2, window.KV_N2], 'nissaggiya-3': () => [window.N3, window.KV_N3], 'nissaggiya-4': () => [window.N4, window.KV_N4], 'nissaggiya-5': () => [window.N5, window.KV_N5], 'nissaggiya-6': () => [window.N6, window.KV_N6], 'nissaggiya-7': () => [window.N7, window.KV_N7], 'nissaggiya-8': () => [window.N8, window.KV_N8], 'nissaggiya-9': () => [window.N9, window.KV_N9], 'nissaggiya-10': () => [window.N10, window.KV_N10], 'nissaggiya-11': () => [window.N11, window.KV_N11], 'nissaggiya-12': () => [window.N12, window.KV_N12], 'nissaggiya-13': () => [window.N13, window.KV_N13], 'nissaggiya-14': () => [window.N14, window.KV_N14], 'nissaggiya-15': () => [window.N15, window.KV_N15], 'nissaggiya-16': () => [window.N16, window.KV_N16], 'nissaggiya-17': () => [window.N17, window.KV_N17], 'nissaggiya-18': () => [window.N18, window.KV_N18], 'nissaggiya-19': () => [window.N19, window.KV_N19], 'nissaggiya-20': () => [window.N20, window.KV_N20], 'nissaggiya-21': () => [window.N21, window.KV_N21], 'nissaggiya-22': () => [window.N22, window.KV_N22], 'nissaggiya-23': () => [window.N23, window.KV_N23], 'nissaggiya-24': () => [window.N24, window.KV_N24], 'nissaggiya-25': () => [window.N25, window.KV_N25], 'nissaggiya-26': () => [window.N26, window.KV_N26], 'nissaggiya-27': () => [window.N27, window.KV_N27], 'nissaggiya-28': () => [window.N28, window.KV_N28], 'nissaggiya-29': () => [window.N29, window.KV_N29], 'nissaggiya-30': () => [window.N30, window.KV_N30] };
+const PAGE_DATA = { 'parajika-1': () => [window.P1, window.KV_P1], 'parajika-2': () => [window.P2, window.KV_P2], 'parajika-3': () => [window.P3, window.KV_P3], 'parajika-4': () => [window.P4, window.KV_P4], 'sanghadisesa-1': () => [window.S1, window.KV_S1], 'sanghadisesa-2': () => [window.S2, window.KV_S2], 'sanghadisesa-3': () => [window.S3, window.KV_S3], 'sanghadisesa-4': () => [window.S4, window.KV_S4], 'sanghadisesa-5': () => [window.S5, window.KV_S5], 'sanghadisesa-6': () => [window.S6, window.KV_S6], 'sanghadisesa-7': () => [window.S7, window.KV_S7], 'sanghadisesa-8': () => [window.S8, window.KV_S8], 'sanghadisesa-9': () => [window.S9, window.KV_S9], 'sanghadisesa-10': () => [window.S10, window.KV_S10], 'sanghadisesa-11': () => [window.S11, window.KV_S11], 'sanghadisesa-12': () => [window.S12, window.KV_S12], 'sanghadisesa-13': () => [window.S13, window.KV_S13], 'aniyata-1': () => [window.A1, window.KV_A1], 'aniyata-2': () => [window.A2, window.KV_A2], 'nissaggiya-1': () => [window.N1, window.KV_N1], 'nissaggiya-2': () => [window.N2, window.KV_N2], 'nissaggiya-3': () => [window.N3, window.KV_N3], 'nissaggiya-4': () => [window.N4, window.KV_N4], 'nissaggiya-5': () => [window.N5, window.KV_N5], 'nissaggiya-6': () => [window.N6, window.KV_N6], 'nissaggiya-7': () => [window.N7, window.KV_N7], 'nissaggiya-8': () => [window.N8, window.KV_N8], 'nissaggiya-9': () => [window.N9, window.KV_N9], 'nissaggiya-10': () => [window.N10, window.KV_N10], 'nissaggiya-11': () => [window.N11, window.KV_N11], 'nissaggiya-12': () => [window.N12, window.KV_N12], 'nissaggiya-13': () => [window.N13, window.KV_N13], 'nissaggiya-14': () => [window.N14, window.KV_N14], 'nissaggiya-15': () => [window.N15, window.KV_N15], 'nissaggiya-16': () => [window.N16, window.KV_N16], 'nissaggiya-17': () => [window.N17, window.KV_N17], 'nissaggiya-18': () => [window.N18, window.KV_N18], 'nissaggiya-19': () => [window.N19, window.KV_N19], 'nissaggiya-20': () => [window.N20, window.KV_N20], 'nissaggiya-21': () => [window.N21, window.KV_N21], 'nissaggiya-22': () => [window.N22, window.KV_N22], 'nissaggiya-23': () => [window.N23, window.KV_N23], 'nissaggiya-24': () => [window.N24, window.KV_N24], 'nissaggiya-25': () => [window.N25, window.KV_N25], 'nissaggiya-26': () => [window.N26, window.KV_N26], 'nissaggiya-27': () => [window.N27, window.KV_N27], 'nissaggiya-28': () => [window.N28, window.KV_N28], 'nissaggiya-29': () => [window.N29, window.KV_N29], 'nissaggiya-30': () => [window.N30, window.KV_N30], 'pacittiya-1': () => [window.C1, window.KV_C1], 'pacittiya-2': () => [window.C2, window.KV_C2], 'pacittiya-3': () => [window.C3, window.KV_C3] };
 // page id → id prefix / data key: 'parajika-3' → 'p3', 'sanghadisesa-1' → 's1', 'aniyata-1' → 'a1'
-const KEYL = { parajika: 'p', sanghadisesa: 's', aniyata: 'a', nissaggiya: 'n' };
+const KEYL = { parajika: 'p', sanghadisesa: 's', aniyata: 'a', nissaggiya: 'n', pacittiya: 'c' };
 const pkey = id => { const [g, n] = id.split('-'); return KEYL[g] + n; };
 // rule groups by data-key letter: Sinhala / Roman / Chinese / Hindi name and number of rules
-const GRP = { P: ['පාරාජික', 'Pārājika', 'Pārājika', 'पाराजिक', 4], S: ['සංඝාදිසේස', 'Saṅghādisesa', 'Saṅghādisesa', 'संघादिसेस', 13], A: ['අනියත', 'Aniyata', 'Aniyata', 'अनियत', 2], N: ['නිස්සග්ගිය පාචිත්තිය', 'Nissaggiya Pācittiya', 'Nissaggiya Pācittiya', 'निस्सग्गिय पाचित्तिय', 30] };
+const GRP = { P: ['පාරාජික', 'Pārājika', 'Pārājika', 'पाराजिक', 4], S: ['සංඝාදිසේස', 'Saṅghādisesa', 'Saṅghādisesa', 'संघादिसेस', 13], A: ['අනියත', 'Aniyata', 'Aniyata', 'अनियत', 2], N: ['නිස්සග්ගිය පාචිත්තිය', 'Nissaggiya Pācittiya', 'Nissaggiya Pācittiya', 'निस्सग्गिय पाचित्तिय', 30], C: ['පාචිත්තිය', 'Pācittiya', 'Pācittiya', 'पाचित्तिय', 92] };
 const ruleKey = P => P.key || 'P' + P.no;
 const tocFor = id => PAGE_DATA[id] ? TOC(pkey(id), (PAGE_DATA[id]() || [])[0]) : id === 'bahira-nidana' && window.BN ? window.BN.tabs.map((t, i) => [`bn-${t.k}`, `${i + 1}. ${((lang === 'zh' ? window.BN_ZH : lang === 'hi' ? window.BN_HI : (LX[lang] && window[`BN_${lang.toUpperCase()}`]) || (lang === 'en' && window.BN_EN)) || { tabs: [] }).tabs[i]?.t || t.t}`])
   : id === 'nidana-uddesa' && window.NID ? [['nid-text', lang === 'zh' && window.NID_ZH ? '1. 序分原文（Nidāna）' : lang === 'hi' && window.NID_HI ? '1. निदान पाठ' : (LX[lang] && window[`NID_${lang.toUpperCase()}`]) || (lang === 'en' && window.NID_EN) ? ux('1. The Nidāna text') : '1. නිදාන පාඨය'], ...window.NID.kvGroups.map((g, i) => [`nid-kv-${i + 1}`, `2.${i + 1} ${((lang === 'zh' && window.NID_ZH) || (lang === 'hi' && window.NID_HI) || (LX[lang] && window[`NID_${lang.toUpperCase()}`]) || (lang === 'en' && window.NID_EN) || { kvGroups: [] }).kvGroups[i]?.h || g.h}`])] : null;
@@ -93,8 +187,8 @@ const paliWords = () => {
   if (PW) return PW;
   const W = new Set(), add = t => String(t).replace(/\*\*|\[\[|\]\]/g, '').split(/[\s,.;:?!‘’“”"'()\[\]…–—\-=]+/).forEach(w => w && W.add(w.replace(/ේ/g, 'ෙ').replace(/ෝ/g, 'ො')));
   const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') for (const k in o) { const v = o[k]; if (typeof v === 'string') { if (k === 'p' || k === 'pt' || /Pali$/.test(k)) add(v); } else walk(v); } };
-  ['BN', 'NID', 'P1', 'P2', 'P3', 'P4', 'A1', 'A2', 'N1', 'N2', 'N3', 'N4', 'N5', 'N6', 'N7', 'N8', 'N9', 'N10', 'N11', 'N12', 'N13', 'N14', 'N15', 'N16', 'N17', 'N18', 'N19', 'N20', 'N21', 'N22', 'N23', 'N24', 'N25', 'N26', 'N27', 'N28', 'N29', 'N30'].forEach(k => window[k] && walk(window[k]));
-  ['KV_N', 'KV_P1', 'KV_P2', 'KV_P3', 'KV_P4', 'KV_A1', 'KV_A2', 'KV_N1', 'KV_N2', 'KV_N3', 'KV_N4', 'KV_N5', 'KV_N6', 'KV_N7', 'KV_N8', 'KV_N9', 'KV_N10', 'KV_N11', 'KV_N12', 'KV_N13', 'KV_N14', 'KV_N15', 'KV_N16', 'KV_N17', 'KV_N18', 'KV_N19', 'KV_N20', 'KV_N21', 'KV_N22', 'KV_N23', 'KV_N24', 'KV_N25', 'KV_N26', 'KV_N27', 'KV_N28', 'KV_N29', 'KV_N30'].forEach(k => (window[k] || []).forEach(x => add(x.t || '')));
+  ['BN', 'NID', 'P1', 'P2', 'P3', 'P4', 'A1', 'A2', 'N1', 'N2', 'N3', 'N4', 'N5', 'N6', 'N7', 'N8', 'N9', 'N10', 'N11', 'N12', 'N13', 'N14', 'N15', 'N16', 'N17', 'N18', 'N19', 'N20', 'N21', 'N22', 'N23', 'N24', 'N25', 'N26', 'N27', 'N28', 'N29', 'N30', 'C1', 'C2', 'C3'].forEach(k => window[k] && walk(window[k]));
+  ['KV_N', 'KV_P1', 'KV_P2', 'KV_P3', 'KV_P4', 'KV_A1', 'KV_A2', 'KV_N1', 'KV_N2', 'KV_N3', 'KV_N4', 'KV_N5', 'KV_N6', 'KV_N7', 'KV_N8', 'KV_N9', 'KV_N10', 'KV_N11', 'KV_N12', 'KV_N13', 'KV_N14', 'KV_N15', 'KV_N16', 'KV_N17', 'KV_N18', 'KV_N19', 'KV_N20', 'KV_N21', 'KV_N22', 'KV_N23', 'KV_N24', 'KV_N25', 'KV_N26', 'KV_N27', 'KV_N28', 'KV_N29', 'KV_N30', 'KV_C1', 'KV_C2', 'KV_C3'].forEach(k => (window[k] || []).forEach(x => add(x.t || '')));
   ['ජෙට්ඨමූල', 'කත්තික', 'ආසාළ්හ', 'ආභතං'].forEach(w => W.add(w));
   return PW = { W, L: [...W] };
 };
@@ -223,7 +317,8 @@ const tableHTML = (t, cls = '') => `<div class="tbl">${t.cap ? `<p class="cap">$
 
 const paliDetails = (txt, label, ref, open, verse) => `<details class="pali"${open ? ' open' : ''}><summary>${esc(label)}${ref ? `<small>${esc(ref)}</small>` : ''}</summary><div class="palibox${verse ? ' verse' : ''}">${paliInline(txt)}</div></details>`;
 
-const spCard = n => `<aside class="sp"><div class="hd">සමන්තපාසාදිකා අට්ඨකථා විනිශ්චය<b>${inline(n.t)}</b></div><div class="bd">${blocks(n.s)}</div>${paliDetails(n.p, 'සමන්තපාසාදිකා පාළි පාඨය', pTxt('පාරාජිකකණ්ඩ-අට්ඨකථා'), false)}</aside>`;
+let spSrc = 'පාරාජිකකණ්ඩ-අට්ඨකථා'; // small label under the Samantapāsādikā cards; pageRule sets it
+const spCard = n => `<aside class="sp"><div class="hd">සමන්තපාසාදිකා අට්ඨකථා විනිශ්චය<b>${inline(n.t)}</b></div><div class="bd">${blocks(n.s)}</div>${paliDetails(n.p, 'සමන්තපාසාදිකා පාළි පාඨය', pTxt(spSrc), false)}</aside>`;
 
 // English: lay the English data (window.PN_EN, same indexes) over the Sinhala data; keys it lacks (Pāḷi) stay.
 const enOver = (a, e) => e == null ? a : typeof e === 'string' ? e : Array.isArray(a) ? a.map((x, i) => enOver(x, e[i])) : a && typeof a === 'object' ? Object.fromEntries(Object.keys(a).map(k => [k, enOver(a[k], e[k])])) : a;
@@ -251,11 +346,12 @@ const KIND = { par: 'පාරාජිකා', thu: 'ථුල්ලච්ච�
 // ───────── පළමු පාරාජිකය ─────────
 function pageRule(P, KV) {
   const K = ruleKey(P), x = K.toLowerCase(), [gs, ge, gz, gh, gn] = GRP[K[0]], vvT = vvTitle(P);
+  spSrc = K[0] === 'C' ? 'පාචිත්තිය-අට්ඨකථා' : 'පාරාජිකකණ්ඩ-අට්ඨකථා';
   // English / Chinese / Hindi: text from window.PN_EN / window.PN_ZH / window.PN_HI (same indexes as PN); Pāḷi stays as it is. Rules without it stay Sinhala (or English for zh/hi).
   const Z = lang === 'zh' && window[`${K}_ZH`], H = lang === 'hi' && window[`${K}_HI`], G = LX[lang] && window[`${K}_${lang.toUpperCase()}`], E = Z || H || G || (lang === 'en' && window[`${K}_EN`]), T = (si, en, zh, hi) => Z && zh != null ? zh : H && hi != null ? hi : E ? ux(en) : si;
   if (E) P = enOver(P, E);
   const SRC = (c, si, en, zh, hi) => `<p class="secsrc">${T('මූලාශ්‍රය', 'Source', '出处', 'स्रोत')}: <span style="color:var(--${c});font-weight:700">${T(si, en, zh, hi)}</span></p>`;
-  const CANON = SRC('canon', 'පාරාජිකපාළි', 'Pārājikapāḷi (canonical text)', '《波罗夷巴利》（Pārājikapāḷi 原文）', 'पाराजिकपाळि (मूल पालि पाठ)'), KVSRC = SRC('kv', 'කඞ්ඛාවිතරණී අට්ඨකථා', 'Kaṅkhāvitaraṇī Commentary', '《疑惑度脱》（Kaṅkhāvitaraṇī）', 'कङ्खावितरणी अट्ठकथा');
+  const CANON = K[0] === 'C' ? SRC('canon', 'පාචිත්තියපාළි', 'Pācittiyapāḷi (canonical text)', '《波逸提巴利》（Pācittiyapāḷi 原文）', 'पाचित्तियपाळि (मूल पालि पाठ)') : SRC('canon', 'පාරාජිකපාළි', 'Pārājikapāḷi (canonical text)', '《波罗夷巴利》（Pārājikapāḷi 原文）', 'पाराजिकपाळि (मूल पालि पाठ)'), KVSRC = SRC('kv', 'කඞ්ඛාවිතරණී අට්ඨකථා', 'Kaṅkhāvitaraṇī Commentary', '《疑惑度脱》（Kaṅkhāvitaraṇī）', 'कङ्खावितरणी अट्ठकथा');
   let h = (E && !Z && !H && !G ? zhNote() : '') + `<p class="eyebrow">${E && LX[lang] ? LX[lang].rule(tr(`${gs} උද්දේසය`), P.title, P.no, gn) : T(`${gs} උද්දේසය · ${P.title} (ශික්ෂාපද ${P.no} / ${gn})`, `${ge} Uddesa · ${P.title} (training rule ${P.no} of ${gn})`, `${gz} 诵出 · ${P.title}（第 ${P.no} / ${gn} 条学处）`, `${gh} उद्देस · ${P.title} (सिक्खापद ${P.no} / ${gn})`)}</p>
   <h2 class="title">${esc(P.name)}</h2>`;
 
@@ -353,7 +449,7 @@ function pageNid(N, KV) {
 const UDN = { 'පාරාජික': 'Pārājika', 'සංඝාදිසේස': 'Saṅghādisesa', 'අනියත': 'Aniyata', 'නිස්සග්ගිය පාචිත්තිය': 'Nissaggiya Pācittiya', 'පාචිත්තිය': 'Pācittiya', 'පාටිදේසනීය': 'Pāṭidesanīya', 'සේඛිය': 'Sekhiya', 'අධිකරණසමථ': 'Adhikaraṇasamatha' };
 const UDDESA = [
   ['පාරාජික', 4, 'parajika-uddesa', 4], ['සංඝාදිසේස', 13, 'sanghadisesa-uddesa', 13], ['අනියත', 2, 'aniyata-uddesa', 2], ['නිස්සග්ගිය පාචිත්තිය', 30, 'nissaggiya-uddesa', 30],
-  ['පාචිත්තිය', 92], ['පාටිදේසනීය', 4], ['සේඛිය', 75], ['අධිකරණසමථ', 7],
+  ['පාචිත්තිය', 92, 'pacittiya-uddesa', 3], ['පාටිදේසනීය', 4], ['සේඛිය', 75], ['අධිකරණසමථ', 7],
 ];
 function pageHome() {
   const en = lang !== 'si', T = (si, e) => LX[lang] ? ux(e) : lang === 'zh' ? ZH_EN[e] || e : lang === 'hi' ? HI_EN[e] || e : en ? e : si;
@@ -383,7 +479,7 @@ function pageHome() {
 
   ${secH(tr('භික්ඛු පාතිමොක්ඛය'), 'kv')}
   ${feat('nidana-uddesa', tr('නිදාන උද්දේසය'), T('නිදාන පාඨය සහ කඞ්ඛාවිතරණී නිදානවණ්ණනාව', 'The Nidāna text and the Kaṅkhāvitaraṇī commentary'), 'wheel')}
-  <div class="hm-grid">${uddesa.filter(u => !['sanghadisesa-uddesa', 'aniyata-uddesa'].includes(u[2]) || hasTr(NAV[1].items.find(x => x.id === u[2]))).map(u => u[2] === 'nissaggiya-uddesa' && !hasTr(NAV[1].items.find(x => x.id === u[2])) ? u.slice(0, 2) : u).map(([n, c, id, d]) => { const ready = d > 0, inner = `<span class="hm-n">${c}</span><b>${esc(lang === 'si' ? n : lang === 'hi' ? deva(n) : UDN[n] || n)}</b><small>${T('සික්ඛාපද', 'rules')} ${c}</small><span class="hm-st${ready ? ' on' : ''}">${ready ? `${d} / ${c} ${T('සූදානම්', 'ready')}` : tr('ළඟදී')}</span>`; return id ? `<a class="hm-c${ready ? '' : ' off'}" href="#${id}">${inner}</a>` : `<div class="hm-c off">${inner}</div>`; }).join('')}</div>
+  <div class="hm-grid">${uddesa.filter(u => !['sanghadisesa-uddesa', 'aniyata-uddesa'].includes(u[2]) || hasTr(NAV[1].items.find(x => x.id === u[2]))).map(u => ['nissaggiya-uddesa', 'pacittiya-uddesa'].includes(u[2]) && !hasTr(NAV[1].items.find(x => x.id === u[2])) ? u.slice(0, 2) : u).map(([n, c, id, d]) => { const ready = d > 0, inner = `<span class="hm-n">${c}</span><b>${esc(lang === 'si' ? n : lang === 'hi' ? deva(n) : UDN[n] || n)}</b><small>${T('සික්ඛාපද', 'rules')} ${c}</small><span class="hm-st${ready ? ' on' : ''}">${ready ? `${d} / ${c} ${T('සූදානම්', 'ready')}` : tr('ළඟදී')}</span>`; return id ? `<a class="hm-c${ready ? '' : ' off'}" href="#${id}">${inner}</a>` : `<div class="hm-c off">${inner}</div>`; }).join('')}</div>
 
   ${secH(T('වර්ණ සංකේත', 'Colour key'), 'pali')}
   <div class="hm-key">
@@ -494,6 +590,18 @@ function pageNpUddesa() {
     <div class="rule"><div class="lab">${T('නිගමන පාඨය', 'Closing text')}</div><div class="p">${paliInline(O.e)}</div><div class="s">${blocks(O.es)}</div></div>`;
 }
 
+// Pācittiya opening, list by vagga and closing (window.PC_OPEN; Sinhala only so far)
+const PC_VAGGA = [['මුසාවාද', 10], ['භූතගාම', 10], ['ඔවාද', 10], ['භොජන', 10], ['අචෙලක', 10], ['සුරාපාන', 10], ['සප්පාණක', 10], ['සහධම්මික', 12], ['රතන', 10]];
+function pagePcUddesa() {
+  const O = window.PC_OPEN, kids = NAV[1].items.find(x => x.id === 'pacittiya-uddesa').kids, src = '<p class="secsrc">මූලාශ්‍රය: <span style="color:var(--canon);font-weight:700">පාචිත්තියපාළි</span></p>';
+  let n = 0;
+  return `<p class="eyebrow">භික්ඛු පාතිමොක්ඛය</p><h2 class="title">පාචිත්තිය උද්දේසය</h2><p class="subtitle">සුද්ධපාචිත්තියා</p>
+    ${src}<div class="rule"><div class="lab">උද්දේස පාඨය</div><div class="p">${paliInline(O.p)}</div><div class="s">${blocks(O.s)}</div></div>
+    ${PC_VAGGA.map(([v, c], vi) => { const ks = kids.slice(n, n + c), from = n; n += c; return `<h3 class="sec" id="pc-v${vi + 1}"><span class="n">${vi + 1}</span>${v} වග්ගය</h3><div class="list4">${ks.map((k, i) => `<a href="#${k.id}" class="${k.soon ? 'off' : ''}"><span class="n">${from + i + 1}</span><span><b>${esc(k.t.replace(/^\d+\.\s*/, ''))}</b><br>${k.soon ? '<small style="color:var(--ink2)">ළඟදී</small>' : `<span class="pl">${esc(k.pl)}</span>`}</span></a>`).join('')}</div>`; }).join('')}
+    <h3 class="sec" id="pc-end">පාචිත්තිය උද්දේසයේ අවසානය</h3>${src}
+    <div class="rule"><div class="lab">නිගමන පාඨය</div><div class="p">${paliInline(O.e)}</div><div class="s">${blocks(O.es)}</div></div>`;
+}
+
 const PAGES = {
   'home': pageHome,
   'bahira-nidana': () => pageBN(window.BN),
@@ -551,6 +659,10 @@ const PAGES = {
   'nissaggiya-28': () => pageRule(window.N28, window.KV_N28),
   'nissaggiya-29': () => pageRule(window.N29, window.KV_N29),
   'nissaggiya-30': () => pageRule(window.N30, window.KV_N30),
+  'pacittiya-uddesa': pagePcUddesa,
+  'pacittiya-1': () => pageRule(window.C1, window.KV_C1),
+  'pacittiya-2': () => pageRule(window.C2, window.KV_C2),
+  'pacittiya-3': () => pageRule(window.C3, window.KV_C3),
 };
 
 // ───────── පටුන ─────────
@@ -561,7 +673,7 @@ const topOf = cur => { for (const g of NAV) for (const it of g.items) if (it.id 
 const hasTr = it => {
   if (lang === 'si') return true;
   const U = lang.toUpperCase(), w = k => !!window[`${k}_${U}`];
-  const m = it.id.match(/^(parajika|sanghadisesa|aniyata|nissaggiya)-(\d+)$/);
+  const m = it.id.match(/^(parajika|sanghadisesa|aniyata|nissaggiya|pacittiya)-(\d+)$/);
   const own = m ? w(pkey(it.id).toUpperCase()) : it.id === 'bahira-nidana' ? w('BN') : it.id === 'nidana-uddesa' ? w('NID') : false;
   return own || (it.kids || []).some(hasTr);
 };
@@ -574,7 +686,7 @@ function drawNav(cur) {
     const open = navOpen === it.id;
     return `<div class="nx${open ? ' open' : ''}"><div class="nrow">${link(it)}<button class="ntog" data-tog="${it.id}" aria-expanded="${open}" aria-label="${tr(open ? 'හකුළන්න' : 'දිග හරින්න')}"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>${open ? body : ''}</div>`;
   };
-  side.innerHTML = `<a href="#home" class="nhome ${cur === 'home' ? 'on' : ''}">${tr('මුල් පිටුව')}</a>` + NAV.map(g => { const its = g.items.filter(hasTr); return its.length ? `<div class="grp">${tr(g.grp)}</div>${its.map(it => item(it.kids ? { ...it, kids: it.kids.filter(hasTr) } : it)).join('')}` : ''; }).join('');
+  side.innerHTML = `<a href="#home" class="nhome ${cur === 'home' ? 'on' : ''}">${tr('මුල් පිටුව')}</a>` + NAV.map(g => { const its = g.items.filter(hasTr); return its.length ? `<div class="grp">${tr(g.grp)}</div>${its.map(it => item(it.kids ? { ...it, kids: it.kids.filter(k => hasTr(k) && !(k.soon && it.id === 'pacittiya-uddesa')) } : it)).join('')}` : ''; }).join('');
 }
 
 let spy;
@@ -651,7 +763,7 @@ const EN = {
   'යෙදුම install කරන්න': 'Install the app', 'Install කරන ආකාරය (Android · iPhone · Windows)': 'How to install (Android · iPhone · Windows)',
   'Offline ZIP ගොනුව බාගන්න': 'Download offline ZIP', 'යාවත්කාලීන පරීක්ෂා කරන්න': 'Check for updates', 'යෙදුම install කරන ආකාරය': 'How to install the app',
   'හැඳින්වීම': 'Introduction', 'භික්ඛු පාතිමොක්ඛය': 'Bhikkhu Pātimokkha', 'බාහිර නිදානය': 'Bāhira Nidāna', 'නිදාන උද්දේසය': 'Nidāna Uddesa',
-  'පාරාජික උද්දේසය': 'Pārājika Uddesa', 'සංඝාදිසේස උද්දේසය': 'Saṅghādisesa Uddesa', 'අනියත උද්දේසය': 'Aniyata Uddesa', 'නිස්සග්ගිය පාචිත්තිය උද්දේසය': 'Nissaggiya Pācittiya Uddesa',
+  'පාරාජික උද්දේසය': 'Pārājika Uddesa', 'සංඝාදිසේස උද්දේසය': 'Saṅghādisesa Uddesa', 'අනියත උද්දේසය': 'Aniyata Uddesa', 'නිස්සග්ගිය පාචිත්තිය උද්දේසය': 'Nissaggiya Pācittiya Uddesa', 'පාචිත්තිය උද්දේසය': 'Pācittiya Uddesa',
   '1. පඨමඅනියත සික්ඛාපදය': '1. Paṭhama-aniyata Sikkhāpada', '2. දුතියඅනියත සික්ඛාපදය': '2. Dutiya-aniyata Sikkhāpada', '1. කථින සික්ඛාපදය': '1. Kathina Sikkhāpada',
   '2. උදොසිත සික්ඛාපදය': '2. Udosita Sikkhāpada',
   '3. අකාලචීවර සික්ඛාපදය': '3. Akālacīvara Sikkhāpada',
