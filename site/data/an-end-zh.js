@@ -1,0 +1,2 @@
+// Simplified Chinese of an-end-en.js (same keys and markdown shape); source: pipeline/zh/tr/an-end.txt
+window.AN_END_ZH = {"open":{"s":"诸位尊者，以下二不定法（aniyata）来诵出。","t":"“Ime kho pana…”等","kv":"在不定诵（Aniyata Uddesa）中，**“ime kho pana”**等，正如已解释的（**vuttanayameva**）。"},"end":{"s":"诸位尊者，**二不定法**（aniyata）已经诵出。\n\n于此我问诸位尊者：“**你们于此清净吗？**”（**kaccittha parisuddhā**）第二次我再问：“你们于此清净吗？”第三次我再问：“你们于此清净吗？”\n\n诸位尊者于此清净，所以默然；我如此忆持。","t":"“Uddiṭṭhā kho…”等","kv":"**“Uddiṭṭhā kho”**等，在一切处都应正如已解释的而了知。\n\n!! 名为《疑惑度脱》（Kaṅkhāvitaraṇī）的波罗提木叉注中，不定的注释至此结束。"}};

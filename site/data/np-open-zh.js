@@ -1,0 +1,2 @@
+// Simplified Chinese of np-open-en.js (same keys and markdown shape); source: pipeline/zh/tr/np-open.txt
+window.NP_OPEN_ZH = {"s":"诸位尊者，以下三十舍堕（nissaggiya pācittiya）法来诵出。","t":"“Ime kho pana…”等","kv":"从此以后，**“ime kho pana”**等，在一切处都应正依已解释的方法而了知（**vuttanayeneva**）。","es":"诸位尊者，**三十舍堕法**（**tiṃsa nissaggiyā pācittiyā dhammā**）已经诵出。\n\n于此我问诸位尊者：“**你们于此清净吗？**”（**kaccittha parisuddhā**）第二次我再问：“你们于此清净吗？”第三次我再问：“你们于此清净吗？”\n\n诸位尊者于此清净，所以默然；我如此忆持。"};
