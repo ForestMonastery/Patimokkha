@@ -75,13 +75,14 @@ The app is a static, offline-capable (PWA) **Sinhala study app for the Bhikkhu P
 - Later nissaggiya rules can point to NP1 for the forfeiture procedure (KV: the same for all nissaggiyas), adhiṭṭhāna, vikappanā and the vipatti summary.
 - Readings to keep: a hole on the inner side (*orato*) of the margin breaks the adhiṭṭhāna of the three robes, one towards the edge (*parato*) does not; *muṭṭhipañcaka* / *muṭṭhittika* are kept as Pāḷi terms with "මිටි රියන්" beside them; *upacikā* = termites.
 
-### Suddha Pācittiya (3/92), Sinhala (started 2026-12-26)
-- Rules 1 Musāvāda, 2 Omasavāda and 3 Pesuñña are done. The other 89 stand in the menu as `soon: true`, grouped by the nine vaggas on `#pacittiya-uddesa` (opening and closing text: `data/pc-open.js`, `window.PC_OPEN`).
+### Suddha Pācittiya (10/92), Sinhala (started 2026-12-26)
+- The Musāvāda vagga, rules 1–10, is done. The other 82 stand in the menu as `soon: true`, grouped by the nine vaggas on `#pacittiya-uddesa` (opening and closing text: `data/pc-open.js`, `window.PC_OPEN`).
 - Key letter is **C** (P is Pārājika): `data/pacittiyaN.js` (`window.CN`), `data/kv-cN-pali.js` (`window.KV_CN`), page id `pacittiya-N`.
 - Sources: the KV is in the upload (`9af96ff6…`, lines 4733–5961). The uploads hold only the Pārājika volumes of the Pāḷi and the Samantapāsādikā, so the Pācittiyapāḷi and the Pācittiya-aṭṭhakathā come from tipitaka.org (VRI, Roman edition, converted to Sinhala script): `sources/pacittiya-mula.md`, `sources/pacittiya-attha.md`, converter `sources/conv.py`. Slips of that edition are listed in `FIXP` in `pc.py`.
 - Pipeline `pipeline/pc/`: `python3 dump.py N [mks]` prints the numbered source paragraphs; write `cN.py` (copy the layout of `c2.py`); `python3 build.py <site/data>`; `python3 wire.py <site> N` adds the rule to app.js and index.html; `python3 chk.py N` lists bracketed Pāḷi that is not word for word in the sources; `node test.js <site> N… [--shots]` checks the pages.
-- Shared wording in `pc.py`: `AS17` (sañ/cit/lok/kus for a sacittaka lokavajja akusala rule), `ADIN` (adinnādāna samuṭṭhāna), `NOVV`, `ul`, `ol`, `bul`.
-- Words: omasavāda = අවමන් කොට බැණීම, pesuñña = කේලම, aññāpadesa = අනෙකෙකු මුවා කොට, davakamyatā = විහිළුවට, dubbhāsita stays as දුබ්භාසිත.
+- Shared wording in `pc.py`: `AS17` (sañ/cit/lok/kus for a sacittaka lokavajja akusala rule), `ADIN` (adinnādāna samuṭṭhāna), `NOVV`, `ul`, `ol`, `bul`; `ref(R,i,j)` (printed mūla paragraph numbers for the headings), `YOP` (the yo pana row), `PADS` (padasodhamma) and `ELAK` (eḷakaloma) samuṭṭhāna, `WAV`/`KAY` (vacī/kāya kamma rows), `ANT`, `RL` (rule box), `MUL`/`ANU1`/`ANU` (rule labels), `NID`.
+- `NOVV` must be followed by a sentence before a table, or the table is not rendered (`raw` in `test.js` must be 0).
+- Words: omasavāda = අවමන් කොට බැණීම, pesuñña = කේලම, aññāpadesa = අනෙකෙකු මුවා කොට, davakamyatā = විහිළුවට, dubbhāsita stays as දුබ්භාසිත; sahaseyyā = සහසෙය්‍යාව, mātugāma = ස්ත්‍රිය, viññū purisaviggaha = දැනුමැති පිරිමියා, duṭṭhulla āpatti = දුටුල්ල ඇවැත, bhikkhusammuti = භික්ෂු සම්මුතිය, jātā/ajātā pathavī = ජාත/අජාත පොළොව.
 - `spSrc` in app.js is the small source label under the Samantapāsādikā cards (Pācittiya pages: පාචිත්තිය-අට්ඨකථා).
 - The Claude artifact was last updated on 2026-12-23 and lacks the Nissaggiya and Pācittiya rules; the live site is the current version.
 
