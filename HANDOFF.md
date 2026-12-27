@@ -111,11 +111,18 @@ The app is a static, offline-capable (PWA) **Sinhala study app for the Bhikkhu P
 
 
 ### Adhikaraṇasamatha (7/7) and the end of the Bhikkhu Pātimokkha, Sinhala (done 2026-12-27)
-- One page, `#adhikaranasamatha-uddesa` (`pageAsUddesa()`), with no rule pages. Data: `data/as-open.js` (`window.AS`: `open`, `seven`, `list` (name, Pāḷi, which adhikaraṇa it settles), `cards` (5 KV cards), `end` and `nig` (recitation plus a KV card each), `fin` (the end note)). It is in the nav, the home grid (7/7), the TOC and search (Sinhala only); other languages show “ළඟදී” on the home card and hide the nav item, as for the other new sections.
+- One page, `#adhikaranasamatha-uddesa` (`pageAsUddesa()`), with no rule pages. Data: `data/as-open.js` (`window.AS`: `open`, `seven`, `list` (name, Pāḷi, which adhikaraṇa it settles), `cards` (5 KV cards), `end` and `nig` (recitation plus a KV card each), `fin` (the end note)). It is in the nav, the home grid (7/7), the TOC and search, in Sinhala and English; other languages show “ළඟදී” on the home card and hide the nav item.
 - Sources: the recitation in the upload `9af96ff6…`, lines 1513–1573 (seven lines, closing, the nigamana of the whole Pātimokkha); the KV “අධිකරණසමථවණ්ණනා”, lines 6383–6420, ten paragraphs, all translated. Built by `pipeline/as/as.py <site/data>` (translations are written in the script).
 - The KV says the four adhikaraṇas are settled by 2 (vivāda), 4 (anuvāda), 3 (āpatti) and 1 (kicca) samathas; the page shows that as a 3-column table. For the full detail the KV itself points to the Samathakkhandhaka and the Samantapāsādikā, which are not added.
 - Words: sammukhāvinaya = සම්මුඛාවිනය, paṭiññātakaraṇa = පටිඤ්ඤාතකරණය, sammukhatā = සම්මුඛතාව, salākaggāhāpaka = සලාක ගන්වන්නා, ubbāhikā = උබ්බාහිකාව.
 - With this the KV Bhikkhu Pātimokkha is complete in Sinhala (nidāna to the nigamana).
+
+### English for Pāṭidesanīya, Sekhiya and Adhikaraṇasamatha (done 2026-12-27)
+- With this the whole Bhikkhu Pātimokkha (nidāna to the nigamana) is in Sinhala and English. NS asked for it rule by rule and approved the merge in advance.
+- Rule pages: `data/patidesaniyaN-en.js` (`window.DN_EN`), `data/sekhiyaN-en.js` (`window.EN_EN`), made unit by unit like the Pācittiya in `pipeline/en/se/` (`ext.js`, `pre.js` (102 units reused from pc/np), `tr/D1.txt`… `tr/E75.txt`, `names.json`, `build.js <site> KEY…`, `SITE=<site> node cmp.js KEY`, `test.js <site> D1 E5 … [--shots]`, `./todo.sh KEY`). Keys are D1–D4 and E1–E75.
+- Uddesa pages: `data/pd-open-en.js` (`PD_OPEN_EN`), `data/se-open-en.js` (`SE_OPEN_EN`), `data/as-open-en.js` (`AS_EN`, same shape as `AS`; `list` entries are `[name, null, adhikaraṇa]` so the Pāḷi stays). `pageAsUddesa()` now uses `udX('AS')`/`enOver` like the other uddesa pages; `hasTr` returns `w('AS')` for it, and the home grid counts a page with no kids as complete when `hasTr` holds. TOC and search work in English too.
+- English names of the 75 sekhiya rules are in the `EN` map in app.js (romanised Pāḷi names). `EN_PLAIN` gained: unbecoming, unsafe, one, two, three, four, farmers, reinstatement, rear.
+- Words: antaraghare = in inhabited areas; anādariya = disrespect; sikkhā karaṇīyā = this is a training to be done; chatta = sunshade; daṇḍa = staff; sattha = blade; āvudha = bow (weapon); pādukā = sandals; upāhana = shoes; yāna = vehicle; pallatthikā = clasping the knees; veṭhitasīsa = with the head wrapped; oguṇṭhitasīsa = with the head covered; chapaka = outcaste; harita = green plants. Samathas (Brahmali): resolution face-to-face, resolution through recollection, resolution because of past insanity, acting according to what has been admitted, majority decision, further penalty, covering over as if with grass; adhikaraṇa = legal issue (arising from disputes, accusations, offences, business).
 ---
 
 ## 2. Sources (uploaded by the user)
