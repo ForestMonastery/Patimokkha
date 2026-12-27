@@ -92,6 +92,14 @@ The app is a static, offline-capable (PWA) **Sinhala study app for the Bhikkhu P
 - `spSrc` in app.js is the small source label under the Samantapāsādikā cards (Pācittiya pages: පාචිත්තිය-අට්ඨකථා).
 - The Claude artifact was last updated on 2026-12-23 and lacks the Nissaggiya and Pācittiya rules; the live site is the current version.
 
+### Pāṭidesanīya (4/4), Sinhala (2026-12-27)
+- Key letter is **D**: `data/patidesaniyaN.js` (`window.DN`), `data/kv-dN-pali.js` (`window.KV_DN`), page ids `patidesaniya-N`. The uddesa page is `#patidesaniya-uddesa` (`pagePdUddesa()`), with the opening and closing in `data/pd-open.js` (`window.PD_OPEN`); the KV has no commentary on them. Other languages do not show the section until `DN_XX` files exist.
+- Sources: KV in the upload `9af96ff6…`, lines 5963–6018; the Pāḷi and the Samantapāsādikā from tipitaka.org (VRI, converted to Sinhala script): `sources/patidesaniya-mula.md`, `sources/patidesaniya-attha.md`, converter `sources/conv-patidesaniya.py`. Slips of that edition are in `FIXD` in `pd.py`.
+- Pipeline `pipeline/pd/`: `pd.py` (shared wording, on top of `pc.py`), `dN.py`, `dump.py`, `build.py <site/data>`, `chk.py`, `wire.py <site>` (run once), `test.js <site> N… [--shots]`.
+- The KV and the Sp differ in two places, and the pages say so: rule 2 (the KV only says "like the kathina rule"; the Sp calls it kiriyākiriya, which the page gives), rule 3 (the KV says "like eḷakaloma", so kāyakamma; the Sp as printed adds vacīkamma).
+- Rule 4: the KV points to the cīvaravippavāsa rule for "āraññakāni"; that passage of Nissaggiya 29 is added to `K1` and shown under a heading that names it.
+- Words: vosāsati = විධාන කරයි, apasādeti = ඉවත් කරයි, sekkhasammuti = සේඛ සම්මුතිය, paṭisaṃvidita = දන්වන ලද, paṭikkamana = ආසන ශාලාව, gharūpacāra = ගෙයි උපචාරය, sahadhammika = සහධාර්මික.
+
 ---
 
 ## 2. Sources (uploaded by the user)
