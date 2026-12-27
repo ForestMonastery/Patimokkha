@@ -210,7 +210,7 @@ let RPW = null, ENW = null, DPW = null;
 const DIAC = /[āīūṃṅñṭḍṇḷ]/i;
 const enWords = t => t.toLowerCase().split(/[^a-zāīūṃṅñṭḍṇḷ’']+/).filter(Boolean).map(w => w.replace(/[’']s?$/, ''));
 // Ordinary English words that the test below would take for Pāḷi (they occur only in bold, or are spelled like a Pāḷi word, e.g. pure, there).
-const EN_PLAIN = new Set('a c d f pure there implored instructed insulted sly bet reconciled prison greatness investigating impatient wreaths charges larger adjusts washcloth washcloths penetration demoness steadiness remembering lamp'.split(' '));
+const EN_PLAIN = new Set('a c d f nearest it grows upwards insignificant disobedient pure there implored instructed insulted sly bet reconciled prison greatness investigating impatient wreaths charges larger adjusts washcloth washcloths penetration demoness steadiness remembering lamp belief stumbling joking farming calculating no composed'.split(' '));
 const VI_ONLY = /[ăâđêôơưàảãáạằẳẵắặầẩẫấậèẻẽéẹềểễếệìỉĩíịòỏõóọồổỗốộờởỡớợùủũúụừửữứựỳỷỹýỵ]/i;
 const isPaliEn = seg => {
   if (!RPW) {
@@ -318,6 +318,8 @@ const tableHTML = (t, cls = '') => `<div class="tbl">${t.cap ? `<p class="cap">$
 const paliDetails = (txt, label, ref, open, verse) => `<details class="pali"${open ? ' open' : ''}><summary>${esc(label)}${ref ? `<small>${esc(ref)}</small>` : ''}</summary><div class="palibox${verse ? ' verse' : ''}">${paliInline(txt)}</div></details>`;
 
 let spSrc = 'පාරාජිකකණ්ඩ-අට්ඨකථා'; // small label under the Samantapāsādikā cards; pageRule sets it
+// Samantapāsādikā notes of a story: the story's own and those kept with one of its stages
+const stSp = st => [...st.stages.flatMap(g => g.sp || []), ...(st.sp || [])];
 const spCard = n => `<aside class="sp"><div class="hd">සමන්තපාසාදිකා අට්ඨකථා විනිශ්චය<b>${inline(n.t)}</b></div><div class="bd">${blocks(n.s)}</div>${paliDetails(n.p, 'සමන්තපාසාදිකා පාළි පාඨය', pTxt(spSrc), false)}</aside>`;
 
 // English: lay the English data (window.PN_EN, same indexes) over the Sinhala data; keys it lacks (Pāḷi) stay.
@@ -365,7 +367,7 @@ function pageRule(P, KV) {
     if (SS && SS[si]) h += `<div class="canon st-short">${blocks(SS[si])}</div>`;
     h += `<div class="canon${SS ? ' st-full' : ''}">`;
     st.stages.forEach(sg => { h += `<h5 class="stage">${sg.h}</h5>${blocks(sg.b)}`; });
-    h += `</div>${ruleBox(st.rule, E, Z, H)}${SS ? '<div class="st-full">' : ''}${(st.sp || []).map(spCard).join('')}${SS ? '</div>' : ''}`;
+    h += `</div>${ruleBox(st.rule, E, Z, H)}${SS ? '<div class="st-full">' : ''}${stSp(st).map(spCard).join('')}${SS ? '</div>' : ''}`;
   });
 
   // 2. පද භාජනීය
@@ -590,16 +592,18 @@ function pageNpUddesa() {
     <div class="rule"><div class="lab">${T('නිගමන පාඨය', 'Closing text')}</div><div class="p">${paliInline(O.e)}</div><div class="s">${blocks(O.es)}</div></div>`;
 }
 
-// Pācittiya opening, list by vagga and closing (window.PC_OPEN; Sinhala only so far)
+// Pācittiya opening, list by vagga and closing (window.PC_OPEN; window.PC_OPEN_EN laid over it)
 const PC_VAGGA = [['මුසාවාද', 10], ['භූතගාම', 10], ['ඔවාද', 10], ['භොජන', 10], ['අචෙලක', 10], ['සුරාපාන', 10], ['සප්පාණක', 10], ['සහධම්මික', 12], ['රතන', 10]];
 function pagePcUddesa() {
-  const O = window.PC_OPEN, kids = NAV[1].items.find(x => x.id === 'pacittiya-uddesa').kids, src = '<p class="secsrc">මූලාශ්‍රය: <span style="color:var(--canon);font-weight:700">පාචිත්තියපාළි</span></p>';
+  const X = udX('PC_OPEN'), O = enOver(window.PC_OPEN, X), T = udT(X), kids = NAV[1].items.find(x => x.id === 'pacittiya-uddesa').kids;
+  const name = t => { if (!X) return t; const r = roman(t); return r[0].toUpperCase() + r.slice(1); }, rule = k => { const n = k.t.replace(/^\d+\.\s*/, ''); return X ? name(n.replace(/ සික්ඛාපදය$/, '')) + ' Sikkhāpada' : n; };
+  const src = `<p class="secsrc">${T('මූලාශ්‍රය', 'Source')}: <span style="color:var(--canon);font-weight:700">${T('පාචිත්තියපාළි', 'Pācittiyapāḷi')}</span></p>`;
   let n = 0;
-  return `<p class="eyebrow">භික්ඛු පාතිමොක්ඛය</p><h2 class="title">පාචිත්තිය උද්දේසය</h2><p class="subtitle">සුද්ධපාචිත්තියා</p>
-    ${src}<div class="rule"><div class="lab">උද්දේස පාඨය</div><div class="p">${paliInline(O.p)}</div><div class="s">${blocks(O.s)}</div></div>
-    ${PC_VAGGA.map(([v, c], vi) => { const ks = kids.slice(n, n + c), from = n; n += c; return `<h3 class="sec" id="pc-v${vi + 1}"><span class="n">${vi + 1}</span>${v} වග්ගය</h3><div class="list4">${ks.map((k, i) => `<a href="#${k.id}" class="${k.soon ? 'off' : ''}"><span class="n">${from + i + 1}</span><span><b>${esc(k.t.replace(/^\d+\.\s*/, ''))}</b><br>${k.soon ? '<small style="color:var(--ink2)">ළඟදී</small>' : `<span class="pl">${esc(k.pl)}</span>`}</span></a>`).join('')}</div>`; }).join('')}
-    <h3 class="sec" id="pc-end">පාචිත්තිය උද්දේසයේ අවසානය</h3>${src}
-    <div class="rule"><div class="lab">නිගමන පාඨය</div><div class="p">${paliInline(O.e)}</div><div class="s">${blocks(O.es)}</div></div>`;
+  return `<p class="eyebrow">${T('භික්ඛු පාතිමොක්ඛය', 'Bhikkhu Pātimokkha')}</p><h2 class="title">${T('පාචිත්තිය උද්දේසය', 'Pācittiya Uddesa')}</h2><p class="subtitle">${T('සුද්ධපාචිත්තියා', 'Suddhapācittiyā')}</p>
+    ${src}<div class="rule"><div class="lab">${T('උද්දේස පාඨය', 'Recitation text')}</div><div class="p">${paliInline(O.p)}</div><div class="s">${blocks(O.s)}</div></div>
+    ${PC_VAGGA.map(([v, c], vi) => { const ks = kids.slice(n, n + c), from = n; n += c; return `<h3 class="sec" id="pc-v${vi + 1}"><span class="n">${vi + 1}</span>${name(v)} ${T('වග්ගය', 'Vagga')}</h3><div class="list4">${ks.map((k, i) => `<a href="#${k.id}" class="${k.soon ? 'off' : ''}"><span class="n">${from + i + 1}</span><span><b>${esc(rule(k))}</b><br>${k.soon ? `<small style="color:var(--ink2)">${T('ළඟදී', tr('ළඟදී'))}</small>` : `<span class="pl">${esc(X ? pTxt(k.pl) : k.pl)}</span>`}</span></a>`).join('')}</div>`; }).join('')}
+    <h3 class="sec" id="pc-end">${T('පාචිත්තිය උද්දේසයේ අවසානය', 'The end of the Pācittiya Uddesa')}</h3>${src}
+    <div class="rule"><div class="lab">${T('නිගමන පාඨය', 'Closing text')}</div><div class="p">${paliInline(O.e)}</div><div class="s">${blocks(O.es)}</div></div>`;
 }
 
 const PAGES = {
@@ -883,6 +887,98 @@ const EN = {
   '28. අච්චෙකචීවර සික්ඛාපදය': '28. Accekacīvara Sikkhāpada',
   '29. සාසඞ්ක සික්ඛාපදය': '29. Sāsaṅka Sikkhāpada',
   '30. පරිණත සික්ඛාපදය': '30. Pariṇata Sikkhāpada',
+  '1. මුසාවාද සික්ඛාපදය': '1. Musāvāda Sikkhāpada',
+  '2. ඔමසවාද සික්ඛාපදය': '2. Omasavāda Sikkhāpada',
+  '3. පෙසුඤ්ඤ සික්ඛාපදය': '3. Pesuñña Sikkhāpada',
+  '4. පදසොධම්ම සික්ඛාපදය': '4. Padasodhamma Sikkhāpada',
+  '5. පඨමසහසෙය්‍ය සික්ඛාපදය': '5. Paṭhamasahaseyya Sikkhāpada',
+  '6. දුතියසහසෙය්‍ය සික්ඛාපදය': '6. Dutiyasahaseyya Sikkhāpada',
+  '7. ධම්මදෙසනා සික්ඛාපදය': '7. Dhammadesanā Sikkhāpada',
+  '8. භූතාරොචන සික්ඛාපදය': '8. Bhūtārocana Sikkhāpada',
+  '9. දුට්ඨුල්ලාරොචන සික්ඛාපදය': '9. Duṭṭhullārocana Sikkhāpada',
+  '10. පථවීඛණන සික්ඛාපදය': '10. Pathavīkhaṇana Sikkhāpada',
+  '11. භූතගාම සික්ඛාපදය': '11. Bhūtagāma Sikkhāpada',
+  '12. අඤ්ඤවාදක සික්ඛාපදය': '12. Aññavādaka Sikkhāpada',
+  '13. උජ්ඣාපනක සික්ඛාපදය': '13. Ujjhāpanaka Sikkhāpada',
+  '14. පඨමසෙනාසන සික්ඛාපදය': '14. Paṭhamasenāsana Sikkhāpada',
+  '15. දුතියසෙනාසන සික්ඛාපදය': '15. Dutiyasenāsana Sikkhāpada',
+  '16. අනුපඛජ්ජ සික්ඛාපදය': '16. Anupakhajja Sikkhāpada',
+  '17. නික්කඩ්ඪන සික්ඛාපදය': '17. Nikkaḍḍhana Sikkhāpada',
+  '18. වෙහාසකුටි සික්ඛාපදය': '18. Vehāsakuṭi Sikkhāpada',
+  '19. මහල්ලකවිහාර සික්ඛාපදය': '19. Mahallakavihāra Sikkhāpada',
+  '20. සප්පාණක සික්ඛාපදය': '20. Sappāṇaka Sikkhāpada',
+  '21. ඔවාද සික්ඛාපදය': '21. Ovāda Sikkhāpada',
+  '22. අත්ථඞ්ගත සික්ඛාපදය': '22. Atthaṅgata Sikkhāpada',
+  '23. භික්ඛුනුපස්සය සික්ඛාපදය': '23. Bhikkhunupassaya Sikkhāpada',
+  '24. ආමිස සික්ඛාපදය': '24. Āmisa Sikkhāpada',
+  '25. චීවරදාන සික්ඛාපදය': '25. Cīvaradāna Sikkhāpada',
+  '26. චීවරසිබ්බන සික්ඛාපදය': '26. Cīvarasibbana Sikkhāpada',
+  '27. සංවිධාන සික්ඛාපදය': '27. Saṃvidhāna Sikkhāpada',
+  '28. නාවාභිරුහන සික්ඛාපදය': '28. Nāvābhiruhana Sikkhāpada',
+  '29. පරිපාචිත සික්ඛාපදය': '29. Paripācita Sikkhāpada',
+  '30. රහොනිසජ්ජ සික්ඛාපදය': '30. Rahonisajja Sikkhāpada',
+  '31. ආවසථපිණ්ඩ සික්ඛාපදය': '31. Āvasathapiṇḍa Sikkhāpada',
+  '32. ගණභොජන සික්ඛාපදය': '32. Gaṇabhojana Sikkhāpada',
+  '33. පරම්පරභොජන සික්ඛාපදය': '33. Paramparabhojana Sikkhāpada',
+  '34. කාණමාතු සික්ඛාපදය': '34. Kāṇamātu Sikkhāpada',
+  '35. පඨමපවාරණා සික්ඛාපදය': '35. Paṭhamapavāraṇā Sikkhāpada',
+  '36. දුතියපවාරණා සික්ඛාපදය': '36. Dutiyapavāraṇā Sikkhāpada',
+  '37. විකාලභොජන සික්ඛාපදය': '37. Vikālabhojana Sikkhāpada',
+  '38. සන්නිධිකාරක සික්ඛාපදය': '38. Sannidhikāraka Sikkhāpada',
+  '39. පණීතභොජන සික්ඛාපදය': '39. Paṇītabhojana Sikkhāpada',
+  '40. දන්තපොන සික්ඛාපදය': '40. Dantapona Sikkhāpada',
+  '41. අචෙලක සික්ඛාපදය': '41. Acelaka Sikkhāpada',
+  '42. උය්‍යොජන සික්ඛාපදය': '42. Uyyojana Sikkhāpada',
+  '43. සභොජන සික්ඛාපදය': '43. Sabhojana Sikkhāpada',
+  '44. රහොපටිච්ඡන්න සික්ඛාපදය': '44. Rahopaṭicchanna Sikkhāpada',
+  '45. රහොනිසජ්ජ සික්ඛාපදය': '45. Rahonisajja Sikkhāpada',
+  '46. චාරිත්ත සික්ඛාපදය': '46. Cāritta Sikkhāpada',
+  '47. මහානාම සික්ඛාපදය': '47. Mahānāma Sikkhāpada',
+  '48. උය්‍යුත්තසෙනා සික්ඛාපදය': '48. Uyyuttasenā Sikkhāpada',
+  '49. සෙනාවාස සික්ඛාපදය': '49. Senāvāsa Sikkhāpada',
+  '50. උය්‍යොධික සික්ඛාපදය': '50. Uyyodhika Sikkhāpada',
+  '51. සුරාපාන සික්ඛාපදය': '51. Surāpāna Sikkhāpada',
+  '52. අඞ්ගුලිපතොදක සික්ඛාපදය': '52. Aṅgulipatodaka Sikkhāpada',
+  '53. හසධම්ම සික්ඛාපදය': '53. Hasadhamma Sikkhāpada',
+  '54. අනාදරිය සික්ඛාපදය': '54. Anādariya Sikkhāpada',
+  '55. භිංසාපන සික්ඛාපදය': '55. Bhiṃsāpana Sikkhāpada',
+  '56. ජොති සික්ඛාපදය': '56. Joti Sikkhāpada',
+  '57. නහාන සික්ඛාපදය': '57. Nahāna Sikkhāpada',
+  '58. දුබ්බණ්ණකරණ සික්ඛාපදය': '58. Dubbaṇṇakaraṇa Sikkhāpada',
+  '59. විකප්පන සික්ඛාපදය': '59. Vikappana Sikkhāpada',
+  '60. අපනිධාන සික්ඛාපදය': '60. Apanidhāna Sikkhāpada',
+  '61. සඤ්චිච්ච සික්ඛාපදය': '61. Sañcicca Sikkhāpada',
+  '62. සප්පාණක සික්ඛාපදය': '62. Sappāṇaka Sikkhāpada',
+  '63. උක්කොටන සික්ඛාපදය': '63. Ukkoṭana Sikkhāpada',
+  '64. දුට්ඨුල්ල සික්ඛාපදය': '64. Duṭṭhulla Sikkhāpada',
+  '65. ඌනවීසතිවස්ස සික්ඛාපදය': '65. Ūnavīsativassa Sikkhāpada',
+  '66. ථෙය්‍යසත්ථ සික්ඛාපදය': '66. Theyyasattha Sikkhāpada',
+  '67. සංවිධාන සික්ඛාපදය': '67. Saṃvidhāna Sikkhāpada',
+  '68. අරිට්ඨ සික්ඛාපදය': '68. Ariṭṭha Sikkhāpada',
+  '69. උක්ඛිත්තසම්භොග සික්ඛාපදය': '69. Ukkhittasambhoga Sikkhāpada',
+  '70. කණ්ටක සික්ඛාපදය': '70. Kaṇṭaka Sikkhāpada',
+  '71. සහධම්මික සික්ඛාපදය': '71. Sahadhammika Sikkhāpada',
+  '72. විලෙඛන සික්ඛාපදය': '72. Vilekhana Sikkhāpada',
+  '73. මොහන සික්ඛාපදය': '73. Mohana Sikkhāpada',
+  '74. පහාර සික්ඛාපදය': '74. Pahāra Sikkhāpada',
+  '75. තලසත්තික සික්ඛාපදය': '75. Talasattika Sikkhāpada',
+  '76. අමූලක සික්ඛාපදය': '76. Amūlaka Sikkhāpada',
+  '77. සඤ්චිච්ච සික්ඛාපදය': '77. Sañcicca Sikkhāpada',
+  '78. උපස්සුති සික්ඛාපදය': '78. Upassuti Sikkhāpada',
+  '79. කම්මප්පටිබාහන සික්ඛාපදය': '79. Kammappaṭibāhana Sikkhāpada',
+  '80. ඡන්දංඅදත්වාගමන සික්ඛාපදය': '80. Chandaṃadatvāgamana Sikkhāpada',
+  '81. දුබ්බල සික්ඛාපදය': '81. Dubbala Sikkhāpada',
+  '82. පරිණාමන සික්ඛාපදය': '82. Pariṇāmana Sikkhāpada',
+  '83. අන්තෙපුර සික්ඛාපදය': '83. Antepura Sikkhāpada',
+  '84. රතන සික්ඛාපදය': '84. Ratana Sikkhāpada',
+  '85. විකාලගාමප්පවෙසන සික්ඛාපදය': '85. Vikālagāmappavesana Sikkhāpada',
+  '86. සූචිඝර සික්ඛාපදය': '86. Sūcighara Sikkhāpada',
+  '87. මඤ්චපීඨ සික්ඛාපදය': '87. Mañcapīṭha Sikkhāpada',
+  '88. තූලොනද්ධ සික්ඛාපදය': '88. Tūlonaddha Sikkhāpada',
+  '89. නිසීදන සික්ඛාපදය': '89. Nisīdana Sikkhāpada',
+  '90. කණ්ඩුප්පටිච්ඡාදි සික්ඛාපදය': '90. Kaṇḍuppaṭicchādi Sikkhāpada',
+  '91. වස්සිකසාටික සික්ඛාපදය': '91. Vassikasāṭika Sikkhāpada',
+  '92. නන්ද සික්ඛාපදය': '92. Nanda Sikkhāpada',
   '1. සුක්කවිස්සට්ඨි සික්ඛාපදය': '1. Sukkavissaṭṭhi Sikkhāpada',
   '2. කායසංසග්ග සික්ඛාපදය': '2. Kāyasaṃsagga Sikkhāpada',
   '3. දුට්ඨුල්ලවාචා සික්ඛාපදය': '3. Duṭṭhullavācā Sikkhāpada',
@@ -1476,7 +1572,7 @@ const buildIndex = () => {
     P.pada.forEach(r => add(pg, `${x}-pada`, `${c} › ${tr('පද භාජනීය')}`, r.w, r.s, r.p));
     (P.vinita || []).forEach((g, gi) => add(pg, `${x}-vv-${gi + 1}`, `${c} › ${tr(vvTitle(P))}`, g.h, g.b, g.p));
     P.kvGroups.forEach(g => g.items.forEach(it => add(pg, `kv-${it.i + 1}`, `${c} › ${g.h}`, it.t, it.s, KV[it.i].t)));
-    [...(P.padaSp || []), ...(P.kvSp || []), ...P.stories.flatMap(s => s.sp || []), ...(P.vinita || []).flatMap(g => g.sp || [])].forEach(n => add(pg, n.kv >= 0 ? `kv-${n.kv + 1}` : `${x}-kv`, `${c} › සමන්තපාසාදිකා`, n.t, n.s, n.p));
+    [...(P.padaSp || []), ...(P.kvSp || []), ...P.stories.flatMap(stSp), ...(P.vinita || []).flatMap(g => g.sp || [])].forEach(n => add(pg, n.kv >= 0 ? `kv-${n.kv + 1}` : `${x}-kv`, `${c} › සමන්තපාසාදිකා`, n.t, n.s, n.p));
     P.s17.forEach((r, i) => add(pg, `${x}-s17`, `${c} › ${tr('සප්තදසාකාරය')}`, `${i + 1}. ${r.t}`, r.s, r.p));
     const Z = lang === 'zh' && window[`${K}_ZH`] || lang === 'hi' && window[`${K}_HI`] || LX[lang] && window[`${K}_${lang.toUpperCase()}`];
     if (Z) {
@@ -1485,7 +1581,7 @@ const buildIndex = () => {
       Q.pada.forEach(r => add(pg, `${x}-pada`, `${c} › ${tr('පද භාජනීය')}`, r.w, r.s));
       (Q.vinita || []).forEach((g, gi) => add(pg, `${x}-vv-${gi + 1}`, `${c} › ${tr('විනීතවත්ථු')}`, g.h, g.b));
       Q.kvGroups.forEach(g => g.items.forEach(it => add(pg, `kv-${it.i + 1}`, `${c} › ${g.h}`, it.t, it.s)));
-      [...(Q.padaSp || []), ...(Q.kvSp || []), ...Q.stories.flatMap(s => s.sp || []), ...(Q.vinita || []).flatMap(g => g.sp || [])].forEach(n => add(pg, n.kv >= 0 ? `kv-${n.kv + 1}` : `${x}-kv`, `${c} › ${lang === 'hi' ? 'समन्तपासादिका' : 'Samantapāsādikā'}`, n.t, n.s));
+      [...(Q.padaSp || []), ...(Q.kvSp || []), ...Q.stories.flatMap(stSp), ...(Q.vinita || []).flatMap(g => g.sp || [])].forEach(n => add(pg, n.kv >= 0 ? `kv-${n.kv + 1}` : `${x}-kv`, `${c} › ${lang === 'hi' ? 'समन्तपासादिका' : 'Samantapāsādikā'}`, n.t, n.s));
       Q.s17.forEach((r, i) => add(pg, `${x}-s17`, `${c} › ${tr('සප්තදසාකාරය')}`, `${i + 1}. ${r.t}`, r.s));
     }
   }
