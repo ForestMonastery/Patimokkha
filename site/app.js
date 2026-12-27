@@ -318,6 +318,8 @@ const tableHTML = (t, cls = '') => `<div class="tbl">${t.cap ? `<p class="cap">$
 const paliDetails = (txt, label, ref, open, verse) => `<details class="pali"${open ? ' open' : ''}><summary>${esc(label)}${ref ? `<small>${esc(ref)}</small>` : ''}</summary><div class="palibox${verse ? ' verse' : ''}">${paliInline(txt)}</div></details>`;
 
 let spSrc = 'පාරාජිකකණ්ඩ-අට්ඨකථා'; // small label under the Samantapāsādikā cards; pageRule sets it
+// Samantapāsādikā notes of a story: the story's own and those kept with one of its stages
+const stSp = st => [...st.stages.flatMap(g => g.sp || []), ...(st.sp || [])];
 const spCard = n => `<aside class="sp"><div class="hd">සමන්තපාසාදිකා අට්ඨකථා විනිශ්චය<b>${inline(n.t)}</b></div><div class="bd">${blocks(n.s)}</div>${paliDetails(n.p, 'සමන්තපාසාදිකා පාළි පාඨය', pTxt(spSrc), false)}</aside>`;
 
 // English: lay the English data (window.PN_EN, same indexes) over the Sinhala data; keys it lacks (Pāḷi) stay.
@@ -365,7 +367,7 @@ function pageRule(P, KV) {
     if (SS && SS[si]) h += `<div class="canon st-short">${blocks(SS[si])}</div>`;
     h += `<div class="canon${SS ? ' st-full' : ''}">`;
     st.stages.forEach(sg => { h += `<h5 class="stage">${sg.h}</h5>${blocks(sg.b)}`; });
-    h += `</div>${ruleBox(st.rule, E, Z, H)}${SS ? '<div class="st-full">' : ''}${(st.sp || []).map(spCard).join('')}${SS ? '</div>' : ''}`;
+    h += `</div>${ruleBox(st.rule, E, Z, H)}${SS ? '<div class="st-full">' : ''}${stSp(st).map(spCard).join('')}${SS ? '</div>' : ''}`;
   });
 
   // 2. පද භාජනීය
@@ -1570,7 +1572,7 @@ const buildIndex = () => {
     P.pada.forEach(r => add(pg, `${x}-pada`, `${c} › ${tr('පද භාජනීය')}`, r.w, r.s, r.p));
     (P.vinita || []).forEach((g, gi) => add(pg, `${x}-vv-${gi + 1}`, `${c} › ${tr(vvTitle(P))}`, g.h, g.b, g.p));
     P.kvGroups.forEach(g => g.items.forEach(it => add(pg, `kv-${it.i + 1}`, `${c} › ${g.h}`, it.t, it.s, KV[it.i].t)));
-    [...(P.padaSp || []), ...(P.kvSp || []), ...P.stories.flatMap(s => s.sp || []), ...(P.vinita || []).flatMap(g => g.sp || [])].forEach(n => add(pg, n.kv >= 0 ? `kv-${n.kv + 1}` : `${x}-kv`, `${c} › සමන්තපාසාදිකා`, n.t, n.s, n.p));
+    [...(P.padaSp || []), ...(P.kvSp || []), ...P.stories.flatMap(stSp), ...(P.vinita || []).flatMap(g => g.sp || [])].forEach(n => add(pg, n.kv >= 0 ? `kv-${n.kv + 1}` : `${x}-kv`, `${c} › සමන්තපාසාදිකා`, n.t, n.s, n.p));
     P.s17.forEach((r, i) => add(pg, `${x}-s17`, `${c} › ${tr('සප්තදසාකාරය')}`, `${i + 1}. ${r.t}`, r.s, r.p));
     const Z = lang === 'zh' && window[`${K}_ZH`] || lang === 'hi' && window[`${K}_HI`] || LX[lang] && window[`${K}_${lang.toUpperCase()}`];
     if (Z) {
@@ -1579,7 +1581,7 @@ const buildIndex = () => {
       Q.pada.forEach(r => add(pg, `${x}-pada`, `${c} › ${tr('පද භාජනීය')}`, r.w, r.s));
       (Q.vinita || []).forEach((g, gi) => add(pg, `${x}-vv-${gi + 1}`, `${c} › ${tr('විනීතවත්ථු')}`, g.h, g.b));
       Q.kvGroups.forEach(g => g.items.forEach(it => add(pg, `kv-${it.i + 1}`, `${c} › ${g.h}`, it.t, it.s)));
-      [...(Q.padaSp || []), ...(Q.kvSp || []), ...Q.stories.flatMap(s => s.sp || []), ...(Q.vinita || []).flatMap(g => g.sp || [])].forEach(n => add(pg, n.kv >= 0 ? `kv-${n.kv + 1}` : `${x}-kv`, `${c} › ${lang === 'hi' ? 'समन्तपासादिका' : 'Samantapāsādikā'}`, n.t, n.s));
+      [...(Q.padaSp || []), ...(Q.kvSp || []), ...Q.stories.flatMap(stSp), ...(Q.vinita || []).flatMap(g => g.sp || [])].forEach(n => add(pg, n.kv >= 0 ? `kv-${n.kv + 1}` : `${x}-kv`, `${c} › ${lang === 'hi' ? 'समन्तपासादिका' : 'Samantapāsādikā'}`, n.t, n.s));
       Q.s17.forEach((r, i) => add(pg, `${x}-s17`, `${c} › ${tr('සප්තදසාකාරය')}`, `${i + 1}. ${r.t}`, r.s));
     }
   }
