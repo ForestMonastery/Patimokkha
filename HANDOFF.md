@@ -100,6 +100,15 @@ The app is a static, offline-capable (PWA) **Sinhala study app for the Bhikkhu P
 - Rule 4: the KV points to the cīvaravippavāsa rule for "āraññakāni"; that passage of Nissaggiya 29 is added to `K1` and shown under a heading that names it.
 - Words: vosāsati = විධාන කරයි, apasādeti = ඉවත් කරයි, sekkhasammuti = සේඛ සම්මුතිය, paṭisaṃvidita = දන්වන ලද, paṭikkamana = ආසන ශාලාව, gharūpacāra = ගෙයි උපචාරය, sahadhammika = සහධාර්මික.
 
+### Sekhiya (10/75), Sinhala (in progress, vagga by vagga, from 2026-12-27)
+- Key letter is **E**: `data/sekhiyaN.js` (`window.EN`, N = the rule number), `data/kv-eN-pali.js` (`window.KV_EN`), page ids `sekhiya-N`. The uddesa page `#sekhiya-uddesa` (`pageSeUddesa()`, `SE_VAGGA`) lists all 75 by vagga; rules not yet written are `soon`. Opening and closing: `data/se-open.js` (`window.SE_OPEN`). Other languages do not show the section until `EN_XX` files exist.
+- Done: Parimaṇḍala vagga (1–10). NS approves each vagga before it is merged.
+- Sources: KV in the upload `9af96ff6…`, lines 6020–6381; the Pāḷi and the Samantapāsādikā in `sources/sekhiya-mula.md`, `sources/sekhiya-attha.md`, made by `sources/conv-sekhiya.py` from the Sinhala-script files of tipitaka.org's official GitHub repository (`VipassanaTech/tipitaka-xml`, `sinh/vin02m1.mul.xml`, `sinh/vin02a1.att.xml`); all 75 rules are there.
+- Pipeline `pipeline/se/`: `se.py` (cuts the sources, all 75 names, shared wording), `v1.py` (one file per vagga, filling `RULES[n]`; `pair()` makes the going / sitting rules), `rules.py` (collects the vaggas), `dump.py A B` (source paragraphs), `build.py <site/data>`, `wire.py <site>` (safe to run again; rules must be added in order), `chk.py [N…]`, `test.js <site> N…  [--shots]`. Do not import a module called `build` from here: `np/build.py` comes first on the path and writes files.
+- Rule 1 carries what is common to all 75 (why no number is given, dukkaṭa through disrespect, the no-offence cases, the three factors, the table of samuṭṭhānas). `sev()` gives the 17 rows of the 53 rules of the paṭhamapārājika kind; rules 11–14, 37, 43, 57–72 need the samuṭṭhāna of that table (samanubhāsana, theyyasattha, dhammadesanā).
+- Readings to keep: the feeling is dukkha only (Samantapāsādikā); the Pāḷi of rules 5 and 6 does not list *āpadāsu*, but the KV says the no-offence cases are as in rule 1, and the pages say so.
+- Words: antaraghare = ගම තුළ, nivāseti = අඳියි, pārupati = පොරවයි, anādariya = අනාදරය, suppaṭicchanna = මනා ව වැසුණු, susaṃvuta = මනා ව සංවර, okkhittacakkhu = බිමට හෙළූ ඇස් ඇති, yugamatta = වියගසක් පමණ, ukkhittakāya = (සිවුර) ඔසවා ගෙන, vāsūpagata = වාසය පිණිස පැමිණි.
+
 ---
 
 ## 2. Sources (uploaded by the user)
