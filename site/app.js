@@ -210,7 +210,7 @@ let RPW = null, ENW = null, DPW = null;
 const DIAC = /[āīūṃṅñṭḍṇḷ]/i;
 const enWords = t => t.toLowerCase().split(/[^a-zāīūṃṅñṭḍṇḷ’']+/).filter(Boolean).map(w => w.replace(/[’']s?$/, ''));
 // Ordinary English words that the test below would take for Pāḷi (they occur only in bold, or are spelled like a Pāḷi word, e.g. pure, there).
-const EN_PLAIN = new Set('a c d f pure there implored instructed insulted sly bet reconciled prison greatness investigating impatient wreaths charges larger adjusts washcloth washcloths penetration demoness steadiness remembering lamp belief stumbling joking farming calculating no composed'.split(' '));
+const EN_PLAIN = new Set('a c d f nearest it grows upwards insignificant disobedient pure there implored instructed insulted sly bet reconciled prison greatness investigating impatient wreaths charges larger adjusts washcloth washcloths penetration demoness steadiness remembering lamp belief stumbling joking farming calculating no composed'.split(' '));
 const VI_ONLY = /[ăâđêôơưàảãáạằẳẵắặầẩẫấậèẻẽéẹềểễếệìỉĩíịòỏõóọồổỗốộờởỡớợùủũúụừửữứựỳỷỹýỵ]/i;
 const isPaliEn = seg => {
   if (!RPW) {
