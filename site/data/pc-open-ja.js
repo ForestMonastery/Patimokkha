@@ -1,0 +1,2 @@
+// Japanese of pc-open-en.js (same keys and markdown shape)
+window.PC_OPEN_JA = {"s":"大徳方よ、この**九十二の波逸提（pācittiya）の法**（**dvenavuti pācittiyā dhammā**）が、誦出のために現れます。","es":"大徳方よ、**九十二の波逸提（pācittiya）の法**（**dvenavuti pācittiyā dhammā**）が誦出されました。\n\nこれについて大徳方に問います。「**あなたがたはこれについて清浄ですか**」（**kaccittha parisuddhā**）。二度目も問います。「あなたがたはこれについて清浄ですか。」三度目も問います。「あなたがたはこれについて清浄ですか。」\n\n大徳方はこれについて清浄です。それゆえ沈黙しておられます。私はこのように了解します。"};
