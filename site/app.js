@@ -673,6 +673,18 @@ const UD_X = {
     'The conclusion of the Pātimokkha': 'Penutup Pātimokkha', 'The end of the uddesa': 'Akhir uddesa', 'Final note': 'Catatan akhir',
     'Kaṅkhāvitaraṇī Pāḷi text': 'Teks Pāḷi Kaṅkhāvitaraṇī',
   },
+  ru: {
+    'Source': 'Источник', 'Recitation text': 'Текст для чтения', 'Closing text': 'Заключительный текст',
+    'Bhikkhu Pātimokkha': 'Бхиккху-патимоккха (Bhikkhu Pātimokkha)', 'Aniyata Uddesa': 'Анията (Aniyata Uddesa)', 'Nissaggiya Pācittiya Uddesa': 'Ниссаггия-пачиттия (Nissaggiya Pācittiya Uddesa)',
+    'Pācittiya Uddesa': 'Пачиттия (Pācittiya Uddesa)', 'The end of the Aniyata Uddesa': 'Конец раздела Aniyata', 'The end of the Nissaggiya Pācittiya Uddesa': 'Конец раздела Nissaggiya Pācittiya',
+    'The end of the Pācittiya Uddesa': 'Конец раздела Pācittiya', 'Commentary on the closing (Nigamanavaṇṇanā)': 'Комментарий к заключению (Nigamanavaṇṇanā)', 'Kaṅkhāvitaraṇī commentary on this closing': 'Комментарий Kaṅkhāvitaraṇī к этому заключению',
+    'Pāṭidesanīya Uddesa': 'Патидесания (Pāṭidesanīya Uddesa)', 'The end of the Pāṭidesanīya Uddesa': 'Конец раздела Pāṭidesanīya', 'Sekhiya Uddesa': 'Секхия (Sekhiya Uddesa)',
+    'The end of the Sekhiya Uddesa': 'Конец раздела Sekhiya', 'Adhikaraṇasamatha Uddesa': 'Адхикаранасаматха (Adhikaraṇasamatha Uddesa)', 'The end of the Adhikaraṇasamatha Uddesa': 'Конец раздела Adhikaraṇasamatha',
+    'The seven settlements of legal issues': 'Семь способов улаживания дел', 'The seven settlements': 'Семь способов улаживания', 'Settlement': 'Способ улаживания',
+    'Legal issue it settles': 'Улаживаемое дело', 'Kaṅkhāvitaraṇī commentary': 'Комментарий Kaṅkhāvitaraṇī', 'The conclusion of the Bhikkhu Pātimokkha': 'Заключение Бхиккху-патимоккхи',
+    'The conclusion of the Pātimokkha': 'Заключение Патимоккхи', 'The end of the uddesa': 'Конец раздела', 'Final note': 'Заключительное примечание',
+    'Kaṅkhāvitaraṇī Pāḷi text': 'Палийский текст Kaṅkhāvitaraṇī',
+  },
 };
 const udT = X => (si, en) => !X ? si : (UD_X[lang] && UD_X[lang][en]) || (lang === 'zh' ? ZH_UD[en] : lang === 'hi' ? HI_UD[en] : LX[lang] ? LX[lang].m[en] : 0) || en;
 // The data laid over the Sinhala: window.<K>_EN, _ZH, _HI
