@@ -661,6 +661,18 @@ const UD_X = {
     'Kaṅkhāvitaraṇī commentary': '『カンカーヴィタラニー』注', 'The conclusion of the Bhikkhu Pātimokkha': '比丘波羅提木叉の結び', 'The conclusion of the Pātimokkha': '波羅提木叉の結び',
     'The end of the uddesa': '誦出の終わり', 'Final note': '終わりの注記', 'Kaṅkhāvitaraṇī Pāḷi text': '『カンカーヴィタラニー』パーリ原文',
   },
+  id: {
+    'Source': 'Sumber', 'Recitation text': 'Teks bacaan', 'Closing text': 'Teks penutup',
+    'Bhikkhu Pātimokkha': 'Bhikkhu Pātimokkha', 'Aniyata Uddesa': 'Aniyata Uddesa', 'Nissaggiya Pācittiya Uddesa': 'Nissaggiya Pācittiya Uddesa',
+    'Pācittiya Uddesa': 'Pācittiya Uddesa', 'The end of the Aniyata Uddesa': 'Akhir Aniyata Uddesa', 'The end of the Nissaggiya Pācittiya Uddesa': 'Akhir Nissaggiya Pācittiya Uddesa',
+    'The end of the Pācittiya Uddesa': 'Akhir Pācittiya Uddesa', 'Commentary on the closing (Nigamanavaṇṇanā)': 'Komentar atas penutup (Nigamanavaṇṇanā)', 'Kaṅkhāvitaraṇī commentary on this closing': 'Komentar Kaṅkhāvitaraṇī atas penutup ini',
+    'Pāṭidesanīya Uddesa': 'Pāṭidesanīya Uddesa', 'The end of the Pāṭidesanīya Uddesa': 'Akhir Pāṭidesanīya Uddesa', 'Sekhiya Uddesa': 'Sekhiya Uddesa',
+    'The end of the Sekhiya Uddesa': 'Akhir Sekhiya Uddesa', 'Adhikaraṇasamatha Uddesa': 'Adhikaraṇasamatha Uddesa', 'The end of the Adhikaraṇasamatha Uddesa': 'Akhir Adhikaraṇasamatha Uddesa',
+    'The seven settlements of legal issues': 'Tujuh cara penyelesaian perkara', 'The seven settlements': 'Tujuh cara penyelesaian', 'Settlement': 'Cara penyelesaian',
+    'Legal issue it settles': 'Perkara yang diselesaikan', 'Kaṅkhāvitaraṇī commentary': 'Komentar Kaṅkhāvitaraṇī', 'The conclusion of the Bhikkhu Pātimokkha': 'Penutup Bhikkhu Pātimokkha',
+    'The conclusion of the Pātimokkha': 'Penutup Pātimokkha', 'The end of the uddesa': 'Akhir uddesa', 'Final note': 'Catatan akhir',
+    'Kaṅkhāvitaraṇī Pāḷi text': 'Teks Pāḷi Kaṅkhāvitaraṇī',
+  },
 };
 const udT = X => (si, en) => !X ? si : (UD_X[lang] && UD_X[lang][en]) || (lang === 'zh' ? ZH_UD[en] : lang === 'hi' ? HI_UD[en] : LX[lang] ? LX[lang].m[en] : 0) || en;
 // The data laid over the Sinhala: window.<K>_EN, _ZH, _HI
