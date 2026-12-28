@@ -638,6 +638,18 @@ const UD_X = {
     'Kaṅkhāvitaraṇī Pāḷi text': 'कङ्खावितरणी का पाळि पाठ', 'Pāṭidesanīyā': 'पाटिदेसनीया', 'Sekhiyā': 'सेखिया',
     'Satta adhikaraṇasamathā': 'सत्त अधिकरणसमथा', 'Kaṅkhāvitaraṇī — Adhikaraṇasamathavaṇṇanā': 'कङ्खावितरणी — अधिकरणसमथवण्णना', 'Kaṅkhāvitaraṇī': 'कङ्खावितरणी',
   },
+  vi: {
+    'Source': 'Nguồn', 'Recitation text': 'Bài tụng đọc', 'Closing text': 'Bài kết',
+    'Bhikkhu Pātimokkha': 'Bhikkhu Pātimokkha (Giới bổn Tỳ-khưu)', 'Aniyata Uddesa': 'Phần Bất định (Aniyata Uddesa)', 'Nissaggiya Pācittiya Uddesa': 'Phần Nissaggiya Pācittiya (Nissaggiya Pācittiya Uddesa)',
+    'Pācittiya Uddesa': 'Phần Pācittiya (Pācittiya Uddesa)', 'The end of the Aniyata Uddesa': 'Kết thúc phần Bất định', 'The end of the Nissaggiya Pācittiya Uddesa': 'Kết thúc phần Nissaggiya Pācittiya',
+    'The end of the Pācittiya Uddesa': 'Kết thúc phần Pācittiya', 'Commentary on the closing (Nigamanavaṇṇanā)': 'Chú giải bài kết (Nigamanavaṇṇanā)', 'Kaṅkhāvitaraṇī commentary on this closing': 'Chú giải Kaṅkhāvitaraṇī về bài kết này',
+    'Pāṭidesanīya Uddesa': 'Phần Pāṭidesanīya (Pāṭidesanīya Uddesa)', 'The end of the Pāṭidesanīya Uddesa': 'Kết thúc phần Pāṭidesanīya', 'Sekhiya Uddesa': 'Phần Sekhiya (Sekhiya Uddesa)',
+    'The end of the Sekhiya Uddesa': 'Kết thúc phần Sekhiya', 'Adhikaraṇasamatha Uddesa': 'Phần Adhikaraṇasamatha (Adhikaraṇasamatha Uddesa)', 'The end of the Adhikaraṇasamatha Uddesa': 'Kết thúc phần Adhikaraṇasamatha',
+    'The seven settlements of legal issues': 'Bảy cách dàn xếp tranh tụng', 'The seven settlements': 'Bảy cách dàn xếp', 'Settlement': 'Cách dàn xếp',
+    'Legal issue it settles': 'Sự tranh tụng được dàn xếp', 'Kaṅkhāvitaraṇī commentary': 'Chú giải Kaṅkhāvitaraṇī', 'The conclusion of the Bhikkhu Pātimokkha': 'Phần kết của Bhikkhu Pātimokkha',
+    'The conclusion of the Pātimokkha': 'Phần kết của Pātimokkha', 'The end of the uddesa': 'Kết thúc phần tụng đọc', 'Final note': 'Ghi chú cuối',
+    'Kaṅkhāvitaraṇī Pāḷi text': 'Văn Pāḷi của Kaṅkhāvitaraṇī',
+  },
 };
 const udT = X => (si, en) => !X ? si : (UD_X[lang] && UD_X[lang][en]) || (lang === 'zh' ? ZH_UD[en] : lang === 'hi' ? HI_UD[en] : LX[lang] ? LX[lang].m[en] : 0) || en;
 // The data laid over the Sinhala: window.<K>_EN, _ZH, _HI
