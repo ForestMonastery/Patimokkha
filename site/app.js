@@ -650,6 +650,17 @@ const UD_X = {
     'The conclusion of the Pātimokkha': 'Phần kết của Pātimokkha', 'The end of the uddesa': 'Kết thúc phần tụng đọc', 'Final note': 'Ghi chú cuối',
     'Kaṅkhāvitaraṇī Pāḷi text': 'Văn Pāḷi của Kaṅkhāvitaraṇī',
   },
+  ja: {
+    'Source': '出典', 'Recitation text': '誦出の本文', 'Closing text': '結びの本文',
+    'Aniyata Uddesa': '不定の誦出（Aniyata Uddesa）', 'Nissaggiya Pācittiya Uddesa': '捨堕の誦出（Nissaggiya Pācittiya Uddesa）', 'Pācittiya Uddesa': '波逸提の誦出（Pācittiya Uddesa）',
+    'The end of the Aniyata Uddesa': '不定の誦出の終わり', 'The end of the Nissaggiya Pācittiya Uddesa': '捨堕の誦出の終わり', 'The end of the Pācittiya Uddesa': '波逸提の誦出の終わり',
+    'Commentary on the closing (Nigamanavaṇṇanā)': '結びの注釈（Nigamanavaṇṇanā）', 'Kaṅkhāvitaraṇī commentary on this closing': 'この結びについての『カンカーヴィタラニー』注', 'Pāṭidesanīya Uddesa': '悔過の誦出（Pāṭidesanīya Uddesa）',
+    'The end of the Pāṭidesanīya Uddesa': '悔過の誦出の終わり', 'Sekhiya Uddesa': '衆学の誦出（Sekhiya Uddesa）', 'The end of the Sekhiya Uddesa': '衆学の誦出の終わり',
+    'Adhikaraṇasamatha Uddesa': '滅諍の誦出（Adhikaraṇasamatha Uddesa）', 'The end of the Adhikaraṇasamatha Uddesa': '滅諍の誦出の終わり', 'The seven settlements of legal issues': '七つの滅諍',
+    'The seven settlements': '七つの滅諍', 'Settlement': '鎮め方', 'Legal issue it settles': '鎮められる諍事',
+    'Kaṅkhāvitaraṇī commentary': '『カンカーヴィタラニー』注', 'The conclusion of the Bhikkhu Pātimokkha': '比丘波羅提木叉の結び', 'The conclusion of the Pātimokkha': '波羅提木叉の結び',
+    'The end of the uddesa': '誦出の終わり', 'Final note': '終わりの注記', 'Kaṅkhāvitaraṇī Pāḷi text': '『カンカーヴィタラニー』パーリ原文',
+  },
 };
 const udT = X => (si, en) => !X ? si : (UD_X[lang] && UD_X[lang][en]) || (lang === 'zh' ? ZH_UD[en] : lang === 'hi' ? HI_UD[en] : LX[lang] ? LX[lang].m[en] : 0) || en;
 // The data laid over the Sinhala: window.<K>_EN, _ZH, _HI
