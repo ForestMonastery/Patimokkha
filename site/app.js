@@ -259,7 +259,7 @@ const pkey = id => { const [g, n] = id.split('-'); return KEYL[g] + n; };
 // rule groups by data-key letter: Sinhala / Roman / Chinese / Hindi name and number of rules
 const GRP = { P: ['පාරාජික', 'Pārājika', 'Pārājika', 'पाराजिक', 4], S: ['සංඝාදිසේස', 'Saṅghādisesa', 'Saṅghādisesa', 'संघादिसेस', 13], A: ['අනියත', 'Aniyata', 'Aniyata', 'अनियत', 2], N: ['නිස්සග්ගිය පාචිත්තිය', 'Nissaggiya Pācittiya', 'Nissaggiya Pācittiya', 'निस्सग्गिय पाचित्तिय', 30], C: ['පාචිත්තිය', 'Pācittiya', 'Pācittiya', 'पाचित्तिय', 92], D: ['පාටිදේසනීය', 'Pāṭidesanīya', 'Pāṭidesanīya', 'पाटिदेसनीय', 4], E: ['සේඛියා', 'Sekhiya', 'Sekhiya', 'सेखिय', 75] };
 const ruleKey = P => P.key || 'P' + P.no;
-const tocFor = id => id === 'adhikaranasamatha-uddesa' ? (window.AS && (lang === 'si' ? [['as-seven', '1. අධිකරණසමථ සත'], ['as-kv', '2. කඞ්ඛාවිතරණී වර්ණනාව'], ['as-end', '3. උද්දේසයේ අවසානය'], ['as-nig', '4. පාතිමොක්ඛ නිගමනය']] : udX('AS') ? [['as-seven', '1. The seven settlements'], ['as-kv', '2. Kaṅkhāvitaraṇī commentary'], ['as-end', '3. The end of the uddesa'], ['as-nig', '4. The conclusion of the Pātimokkha']] : null)) || null : PAGE_DATA[id] ? TOC(pkey(id), (PAGE_DATA[id]() || [])[0]) : id === 'bahira-nidana' && window.BN ? window.BN.tabs.map((t, i) => [`bn-${t.k}`, `${i + 1}. ${((lang === 'zh' ? window.BN_ZH : lang === 'hi' ? window.BN_HI : (LX[lang] && window[`BN_${lang.toUpperCase()}`]) || (lang === 'en' && window.BN_EN)) || { tabs: [] }).tabs[i]?.t || t.t}`])
+const tocFor = id => id === 'adhikaranasamatha-uddesa' ? (window.AS && (lang === 'si' ? [['as-seven', '1. අධිකරණසමථ සත'], ['as-kv', '2. කඞ්ඛාවිතරණී වර්ණනාව'], ['as-end', '3. උද්දේසයේ අවසානය'], ['as-nig', '4. පාතිමොක්ඛ නිගමනය']] : udX('AS') ? [['as-seven', 'The seven settlements'], ['as-kv', 'Kaṅkhāvitaraṇī commentary'], ['as-end', 'The end of the uddesa'], ['as-nig', 'The conclusion of the Pātimokkha']].map(([k, t], i) => [k, `${i + 1}. ${udT(true)('', t)}`]) : null)) || null : PAGE_DATA[id] ? TOC(pkey(id), (PAGE_DATA[id]() || [])[0]) : id === 'bahira-nidana' && window.BN ? window.BN.tabs.map((t, i) => [`bn-${t.k}`, `${i + 1}. ${((lang === 'zh' ? window.BN_ZH : lang === 'hi' ? window.BN_HI : (LX[lang] && window[`BN_${lang.toUpperCase()}`]) || (lang === 'en' && window.BN_EN)) || { tabs: [] }).tabs[i]?.t || t.t}`])
   : id === 'nidana-uddesa' && window.NID ? [['nid-text', lang === 'zh' && window.NID_ZH ? '1. 序分原文（Nidāna）' : lang === 'hi' && window.NID_HI ? '1. निदान पाठ' : (LX[lang] && window[`NID_${lang.toUpperCase()}`]) || (lang === 'en' && window.NID_EN) ? ux('1. The Nidāna text') : '1. නිදාන පාඨය'], ...window.NID.kvGroups.map((g, i) => [`nid-kv-${i + 1}`, `2.${i + 1} ${((lang === 'zh' && window.NID_ZH) || (lang === 'hi' && window.NID_HI) || (LX[lang] && window[`NID_${lang.toUpperCase()}`]) || (lang === 'en' && window.NID_EN) || { kvGroups: [] }).kvGroups[i]?.h || g.h}`])] : null;
 
 // ───────── සලකුණු → HTML ─────────
@@ -619,7 +619,74 @@ const HI_UD = {
   'Saṅghādisesuddeso': 'सङ्घादिसेसुद्देसो', 'Aniyatuddeso': 'अनियतुद्देसो', 'Nissaggiyapācittiyā': 'निस्सग्गियपाचित्तिया',
 };
 // label: Sinhala when there is no translation X, otherwise English or its Chinese / Hindi
-const udT = X => (si, en) => !X ? si : (lang === 'zh' ? ZH_UD[en] : lang === 'hi' ? HI_UD[en] : 0) || en;
+// headings of the uddesa pages in the other languages, by their English text
+const UD_X = {
+  zh: {
+    'Pāṭidesanīya Uddesa': '悔过诵（Pāṭidesanīya Uddesa）', 'The end of the Pāṭidesanīya Uddesa': '悔过诵的结尾', 'Sekhiya Uddesa': '众学诵（Sekhiya Uddesa）',
+    'The end of the Sekhiya Uddesa': '众学诵的结尾', 'Adhikaraṇasamatha Uddesa': '灭诤诵（Adhikaraṇasamatha Uddesa）', 'The end of the Adhikaraṇasamatha Uddesa': '灭诤诵的结尾',
+    'The seven settlements of legal issues': '七种灭诤', 'The seven settlements': '七种灭诤', 'Settlement': '灭诤',
+    'Legal issue it settles': '所止息的诤事', 'Kaṅkhāvitaraṇī commentary': '《疑惑度脱》注释', 'The conclusion of the Bhikkhu Pātimokkha': '比丘波罗提木叉的结语',
+    'The conclusion of the Pātimokkha': '波罗提木叉的结语', 'The end of the uddesa': '诵的结尾', 'Final note': '最后的注记',
+    'Kaṅkhāvitaraṇī Pāḷi text': '《疑惑度脱》巴利原文',
+  },
+  hi: {
+    'Pāṭidesanīya Uddesa': 'पाटिदेसनीय उद्देस (Pāṭidesanīya Uddesa)', 'The end of the Pāṭidesanīya Uddesa': 'पाटिदेसनीय उद्देस का समापन', 'Sekhiya Uddesa': 'सेखिय उद्देस (Sekhiya Uddesa)',
+    'The end of the Sekhiya Uddesa': 'सेखिय उद्देस का समापन', 'Adhikaraṇasamatha Uddesa': 'अधिकरणसमथ उद्देस (Adhikaraṇasamatha Uddesa)', 'The end of the Adhikaraṇasamatha Uddesa': 'अधिकरणसमथ उद्देस का समापन',
+    'The seven settlements of legal issues': 'अधिकरणों के सात समथ', 'The seven settlements': 'सात समथ', 'Settlement': 'समथ',
+    'Legal issue it settles': 'जिस अधिकरण का शमन करता है', 'Kaṅkhāvitaraṇī commentary': 'कङ्खावितरणी की वण्णना', 'The conclusion of the Bhikkhu Pātimokkha': 'भिक्खुपातिमोक्ख का उपसंहार',
+    'The conclusion of the Pātimokkha': 'पातिमोक्ख का उपसंहार', 'The end of the uddesa': 'उद्देस का समापन', 'Final note': 'अंतिम टिप्पणी',
+    'Kaṅkhāvitaraṇī Pāḷi text': 'कङ्खावितरणी का पाळि पाठ', 'Pāṭidesanīyā': 'पाटिदेसनीया', 'Sekhiyā': 'सेखिया',
+    'Satta adhikaraṇasamathā': 'सत्त अधिकरणसमथा', 'Kaṅkhāvitaraṇī — Adhikaraṇasamathavaṇṇanā': 'कङ्खावितरणी — अधिकरणसमथवण्णना', 'Kaṅkhāvitaraṇī': 'कङ्खावितरणी',
+  },
+  vi: {
+    'Source': 'Nguồn', 'Recitation text': 'Bài tụng đọc', 'Closing text': 'Bài kết',
+    'Bhikkhu Pātimokkha': 'Bhikkhu Pātimokkha (Giới bổn Tỳ-khưu)', 'Aniyata Uddesa': 'Phần Bất định (Aniyata Uddesa)', 'Nissaggiya Pācittiya Uddesa': 'Phần Nissaggiya Pācittiya (Nissaggiya Pācittiya Uddesa)',
+    'Pācittiya Uddesa': 'Phần Pācittiya (Pācittiya Uddesa)', 'The end of the Aniyata Uddesa': 'Kết thúc phần Bất định', 'The end of the Nissaggiya Pācittiya Uddesa': 'Kết thúc phần Nissaggiya Pācittiya',
+    'The end of the Pācittiya Uddesa': 'Kết thúc phần Pācittiya', 'Commentary on the closing (Nigamanavaṇṇanā)': 'Chú giải bài kết (Nigamanavaṇṇanā)', 'Kaṅkhāvitaraṇī commentary on this closing': 'Chú giải Kaṅkhāvitaraṇī về bài kết này',
+    'Pāṭidesanīya Uddesa': 'Phần Pāṭidesanīya (Pāṭidesanīya Uddesa)', 'The end of the Pāṭidesanīya Uddesa': 'Kết thúc phần Pāṭidesanīya', 'Sekhiya Uddesa': 'Phần Sekhiya (Sekhiya Uddesa)',
+    'The end of the Sekhiya Uddesa': 'Kết thúc phần Sekhiya', 'Adhikaraṇasamatha Uddesa': 'Phần Adhikaraṇasamatha (Adhikaraṇasamatha Uddesa)', 'The end of the Adhikaraṇasamatha Uddesa': 'Kết thúc phần Adhikaraṇasamatha',
+    'The seven settlements of legal issues': 'Bảy cách dàn xếp tranh tụng', 'The seven settlements': 'Bảy cách dàn xếp', 'Settlement': 'Cách dàn xếp',
+    'Legal issue it settles': 'Sự tranh tụng được dàn xếp', 'Kaṅkhāvitaraṇī commentary': 'Chú giải Kaṅkhāvitaraṇī', 'The conclusion of the Bhikkhu Pātimokkha': 'Phần kết của Bhikkhu Pātimokkha',
+    'The conclusion of the Pātimokkha': 'Phần kết của Pātimokkha', 'The end of the uddesa': 'Kết thúc phần tụng đọc', 'Final note': 'Ghi chú cuối',
+    'Kaṅkhāvitaraṇī Pāḷi text': 'Văn Pāḷi của Kaṅkhāvitaraṇī',
+  },
+  ja: {
+    'Source': '出典', 'Recitation text': '誦出の本文', 'Closing text': '結びの本文',
+    'Aniyata Uddesa': '不定の誦出（Aniyata Uddesa）', 'Nissaggiya Pācittiya Uddesa': '捨堕の誦出（Nissaggiya Pācittiya Uddesa）', 'Pācittiya Uddesa': '波逸提の誦出（Pācittiya Uddesa）',
+    'The end of the Aniyata Uddesa': '不定の誦出の終わり', 'The end of the Nissaggiya Pācittiya Uddesa': '捨堕の誦出の終わり', 'The end of the Pācittiya Uddesa': '波逸提の誦出の終わり',
+    'Commentary on the closing (Nigamanavaṇṇanā)': '結びの注釈（Nigamanavaṇṇanā）', 'Kaṅkhāvitaraṇī commentary on this closing': 'この結びについての『カンカーヴィタラニー』注', 'Pāṭidesanīya Uddesa': '悔過の誦出（Pāṭidesanīya Uddesa）',
+    'The end of the Pāṭidesanīya Uddesa': '悔過の誦出の終わり', 'Sekhiya Uddesa': '衆学の誦出（Sekhiya Uddesa）', 'The end of the Sekhiya Uddesa': '衆学の誦出の終わり',
+    'Adhikaraṇasamatha Uddesa': '滅諍の誦出（Adhikaraṇasamatha Uddesa）', 'The end of the Adhikaraṇasamatha Uddesa': '滅諍の誦出の終わり', 'The seven settlements of legal issues': '七つの滅諍',
+    'The seven settlements': '七つの滅諍', 'Settlement': '鎮め方', 'Legal issue it settles': '鎮められる諍事',
+    'Kaṅkhāvitaraṇī commentary': '『カンカーヴィタラニー』注', 'The conclusion of the Bhikkhu Pātimokkha': '比丘波羅提木叉の結び', 'The conclusion of the Pātimokkha': '波羅提木叉の結び',
+    'The end of the uddesa': '誦出の終わり', 'Final note': '終わりの注記', 'Kaṅkhāvitaraṇī Pāḷi text': '『カンカーヴィタラニー』パーリ原文',
+  },
+  id: {
+    'Source': 'Sumber', 'Recitation text': 'Teks bacaan', 'Closing text': 'Teks penutup',
+    'Bhikkhu Pātimokkha': 'Bhikkhu Pātimokkha', 'Aniyata Uddesa': 'Aniyata Uddesa', 'Nissaggiya Pācittiya Uddesa': 'Nissaggiya Pācittiya Uddesa',
+    'Pācittiya Uddesa': 'Pācittiya Uddesa', 'The end of the Aniyata Uddesa': 'Akhir Aniyata Uddesa', 'The end of the Nissaggiya Pācittiya Uddesa': 'Akhir Nissaggiya Pācittiya Uddesa',
+    'The end of the Pācittiya Uddesa': 'Akhir Pācittiya Uddesa', 'Commentary on the closing (Nigamanavaṇṇanā)': 'Komentar atas penutup (Nigamanavaṇṇanā)', 'Kaṅkhāvitaraṇī commentary on this closing': 'Komentar Kaṅkhāvitaraṇī atas penutup ini',
+    'Pāṭidesanīya Uddesa': 'Pāṭidesanīya Uddesa', 'The end of the Pāṭidesanīya Uddesa': 'Akhir Pāṭidesanīya Uddesa', 'Sekhiya Uddesa': 'Sekhiya Uddesa',
+    'The end of the Sekhiya Uddesa': 'Akhir Sekhiya Uddesa', 'Adhikaraṇasamatha Uddesa': 'Adhikaraṇasamatha Uddesa', 'The end of the Adhikaraṇasamatha Uddesa': 'Akhir Adhikaraṇasamatha Uddesa',
+    'The seven settlements of legal issues': 'Tujuh cara penyelesaian perkara', 'The seven settlements': 'Tujuh cara penyelesaian', 'Settlement': 'Cara penyelesaian',
+    'Legal issue it settles': 'Perkara yang diselesaikan', 'Kaṅkhāvitaraṇī commentary': 'Komentar Kaṅkhāvitaraṇī', 'The conclusion of the Bhikkhu Pātimokkha': 'Penutup Bhikkhu Pātimokkha',
+    'The conclusion of the Pātimokkha': 'Penutup Pātimokkha', 'The end of the uddesa': 'Akhir uddesa', 'Final note': 'Catatan akhir',
+    'Kaṅkhāvitaraṇī Pāḷi text': 'Teks Pāḷi Kaṅkhāvitaraṇī',
+  },
+  ru: {
+    'Source': 'Источник', 'Recitation text': 'Текст для чтения', 'Closing text': 'Заключительный текст',
+    'Bhikkhu Pātimokkha': 'Бхиккху-патимоккха (Bhikkhu Pātimokkha)', 'Aniyata Uddesa': 'Анията (Aniyata Uddesa)', 'Nissaggiya Pācittiya Uddesa': 'Ниссаггия-пачиттия (Nissaggiya Pācittiya Uddesa)',
+    'Pācittiya Uddesa': 'Пачиттия (Pācittiya Uddesa)', 'The end of the Aniyata Uddesa': 'Конец раздела Aniyata', 'The end of the Nissaggiya Pācittiya Uddesa': 'Конец раздела Nissaggiya Pācittiya',
+    'The end of the Pācittiya Uddesa': 'Конец раздела Pācittiya', 'Commentary on the closing (Nigamanavaṇṇanā)': 'Комментарий к заключению (Nigamanavaṇṇanā)', 'Kaṅkhāvitaraṇī commentary on this closing': 'Комментарий Kaṅkhāvitaraṇī к этому заключению',
+    'Pāṭidesanīya Uddesa': 'Патидесания (Pāṭidesanīya Uddesa)', 'The end of the Pāṭidesanīya Uddesa': 'Конец раздела Pāṭidesanīya', 'Sekhiya Uddesa': 'Секхия (Sekhiya Uddesa)',
+    'The end of the Sekhiya Uddesa': 'Конец раздела Sekhiya', 'Adhikaraṇasamatha Uddesa': 'Адхикаранасаматха (Adhikaraṇasamatha Uddesa)', 'The end of the Adhikaraṇasamatha Uddesa': 'Конец раздела Adhikaraṇasamatha',
+    'The seven settlements of legal issues': 'Семь способов улаживания дел', 'The seven settlements': 'Семь способов улаживания', 'Settlement': 'Способ улаживания',
+    'Legal issue it settles': 'Улаживаемое дело', 'Kaṅkhāvitaraṇī commentary': 'Комментарий Kaṅkhāvitaraṇī', 'The conclusion of the Bhikkhu Pātimokkha': 'Заключение Бхиккху-патимоккхи',
+    'The conclusion of the Pātimokkha': 'Заключение Патимоккхи', 'The end of the uddesa': 'Конец раздела', 'Final note': 'Заключительное примечание',
+    'Kaṅkhāvitaraṇī Pāḷi text': 'Палийский текст Kaṅkhāvitaraṇī',
+  },
+};
+const udT = X => (si, en) => !X ? si : (UD_X[lang] && UD_X[lang][en]) || (lang === 'zh' ? ZH_UD[en] : lang === 'hi' ? HI_UD[en] : LX[lang] ? LX[lang].m[en] : 0) || en;
 // The data laid over the Sinhala: window.<K>_EN, _ZH, _HI
 const udX = K => lang !== 'si' && window[`${K}_${lang.toUpperCase()}`] || null;
 const sdTr = () => udX('SD_END');
@@ -699,7 +766,7 @@ function pagePcUddesa() {
 // Pāṭidesanīya opening, list and closing (window.PD_OPEN; window.PD_OPEN_EN laid over it)
 function pagePdUddesa() {
   const X = udX('PD_OPEN'), O = enOver(window.PD_OPEN, X), T = udT(X), kids = NAV[1].items.find(x => x.id === 'patidesaniya-uddesa').kids;
-  const rule = k => { const n = k.t.replace(/^\d+\.\s*/, ''); if (!X) return n; const r = roman(n.replace(/ සික්ඛාපදය$/, '')); return r[0].toUpperCase() + r.slice(1) + ' Sikkhāpada'; };
+  const rule = k => { const n = k.t.replace(/^\d+\.\s*/, ''); if (!X) return n; if (SE_VG[lang]) return tr(k.t).replace(/^\d+\.\s*/, ''); const r = roman(n.replace(/ සික්ඛාපදය$/, '')); return r[0].toUpperCase() + r.slice(1) + ' Sikkhāpada'; };
   const src = `<p class="secsrc">${T('මූලාශ්‍රය', 'Source')}: <span style="color:var(--canon);font-weight:700">${T('පාචිත්තියපාළි', 'Pācittiyapāḷi')}</span></p>`;
   return `<p class="eyebrow">${T('භික්ඛු පාතිමොක්ඛය', 'Bhikkhu Pātimokkha')}</p><h2 class="title">${T('පාටිදේසනීය උද්දේසය', 'Pāṭidesanīya Uddesa')}</h2><p class="subtitle">${T('පාටිදෙසනීයා', 'Pāṭidesanīyā')}</p>
     ${src}<div class="rule"><div class="lab">${T('උද්දේස පාඨය', 'Recitation text')}</div><div class="p">${paliInline(O.p)}</div><div class="s">${blocks(O.s)}</div></div>
@@ -710,14 +777,18 @@ function pagePdUddesa() {
 
 // Sekhiya opening, the seven vaggas and the closing (window.SE_OPEN; window.SE_OPEN_EN laid over it)
 const SE_VAGGA = [['පරිමණ්ඩල', 10], ['උජ්ජග්ඝික', 10], ['ඛම්භකත', 10], ['සක්කච්ච', 10], ['කබළ', 10], ['සුරුසුරු', 10], ['පාදුක', 15]];
+const SE_VG = {
+  zh: ['齐整品（Parimaṇḍala Vagga）', '大声笑品（Ujjagghika Vagga）', '叉腰品（Khambhakata Vagga）', '恭敬品（Sakkacca Vagga）', '饭团品（Kabaḷa Vagga）', '稀溜声品（Surusuru Vagga）', '木屐品（Pāduka Vagga）'],
+  hi: ['परिमण्डल वग्ग', 'उज्जग्घिक वग्ग', 'खम्भकत वग्ग', 'सक्कच्च वग्ग', 'कबळ वग्ग', 'सुरुसुरु वग्ग', 'पादुक वग्ग'],
+};
 function pageSeUddesa() {
   const X = udX('SE_OPEN'), O = enOver(window.SE_OPEN, X), T = udT(X), kids = NAV[1].items.find(x => x.id === 'sekhiya-uddesa').kids;
-  const name = t => { if (!X) return t; const r = roman(t); return r[0].toUpperCase() + r.slice(1); }, rule = k => { const n = k.t.replace(/^\d+\.\s*/, ''); return X ? name(n.replace(/ සික්ඛාපදය$/, '')) + ' Sikkhāpada' : n; };
+  const name = t => { if (!X) return t; const r = roman(t); return r[0].toUpperCase() + r.slice(1); }, rule = k => { const n = k.t.replace(/^\d+\.\s*/, ''); return !X ? n : SE_VG[lang] ? tr(k.t).replace(/^\d+\.\s*/, '') : name(n.replace(/ සික්ඛාපදය$/, '')) + ' Sikkhāpada'; };
   const src = `<p class="secsrc">${T('මූලාශ්‍රය', 'Source')}: <span style="color:var(--canon);font-weight:700">${T('පාචිත්තියපාළි', 'Pācittiyapāḷi')}</span></p>`;
   let n = 0;
   return `<p class="eyebrow">${T('භික්ඛු පාතිමොක්ඛය', 'Bhikkhu Pātimokkha')}</p><h2 class="title">${T('සේඛියා උද්දේසය', 'Sekhiya Uddesa')}</h2><p class="subtitle">${T('සෙඛියා', 'Sekhiyā')}</p>
     ${src}<div class="rule"><div class="lab">${T('උද්දේස පාඨය', 'Recitation text')}</div><div class="p">${paliInline(O.p)}</div><div class="s">${blocks(O.s)}</div></div>
-    ${SE_VAGGA.map(([v, c], vi) => { const ks = kids.slice(n, n + c), from = n; n += c; return `<h3 class="sec" id="se-v${vi + 1}"><span class="n">${vi + 1}</span>${name(v)} ${T('වග්ගය', 'Vagga')}</h3><div class="list4">${ks.map((k, i) => `<a href="#${k.id}" class="${k.soon ? 'off' : ''}"><span class="n">${from + i + 1}</span><span><b>${esc(rule(k))}</b><br>${k.soon ? `<small style="color:var(--ink2)">${T('ළඟදී', tr('ළඟදී'))}</small>` : `<span class="pl">${esc(X ? pTxt(k.pl) : k.pl)}</span>`}</span></a>`).join('')}</div>`; }).join('')}
+    ${SE_VAGGA.map(([v, c], vi) => { const ks = kids.slice(n, n + c), from = n; n += c; return `<h3 class="sec" id="se-v${vi + 1}"><span class="n">${vi + 1}</span>${X && SE_VG[lang] ? SE_VG[lang][vi] : `${name(v)} ${T('වග්ගය', 'Vagga')}`}</h3><div class="list4">${ks.map((k, i) => `<a href="#${k.id}" class="${k.soon ? 'off' : ''}"><span class="n">${from + i + 1}</span><span><b>${esc(rule(k))}</b><br>${k.soon ? `<small style="color:var(--ink2)">${T('ළඟදී', tr('ළඟදී'))}</small>` : `<span class="pl">${esc(X ? pTxt(k.pl) : k.pl)}</span>`}</span></a>`).join('')}</div>`; }).join('')}
     <h3 class="sec" id="se-end">${T('සේඛියා උද්දේසයේ අවසානය', 'The end of the Sekhiya Uddesa')}</h3>${src}
     <div class="rule"><div class="lab">${T('නිගමන පාඨය', 'Closing text')}</div><div class="p">${paliInline(O.e)}</div><div class="s">${blocks(O.es)}</div></div>`;
 }
@@ -1434,6 +1505,88 @@ const ZH = {
   '90. කණ්ඩුප්පටිච්ඡාදි සික්ඛාපදය': '90. 覆疮衣学处（Kaṇḍuppaṭicchādi）',
   '91. වස්සිකසාටික සික්ඛාපදය': '91. 雨浴衣学处（Vassikasāṭika）',
   '92. නන්ද සික්ඛාපදය': '92. 难陀长老学处（Nandatthera）',
+  '1. පඨමපාටිදෙසනීය සික්ඛාපදය': '1. 第一悔过学处（Paṭhamapāṭidesanīya）',
+  '2. දුතියපාටිදෙසනීය සික්ඛාපදය': '2. 第二悔过学处（Dutiyapāṭidesanīya）',
+  '3. තතියපාටිදෙසනීය සික්ඛාපදය': '3. 第三悔过学处（Tatiyapāṭidesanīya）',
+  '4. චතුත්ථපාටිදෙසනීය සික්ඛාපදය': '4. 第四悔过学处（Catutthapāṭidesanīya）',
+  '1. පරිමණ්ඩල සික්ඛාපදය': '1. 齐整穿下衣学处（Parimaṇḍala）',
+  '2. දුතියපරිමණ්ඩල සික්ඛාපදය': '2. 齐整披衣学处（Dutiyaparimaṇḍala）',
+  '3. පඨමසුප්පටිච්ඡන්න සික්ඛාපදය': '3. 第一善覆学处（Paṭhamasuppaṭicchanna）',
+  '4. දුතියසුප්පටිච්ඡන්න සික්ඛාපදය': '4. 第二善覆学处（Dutiyasuppaṭicchanna）',
+  '5. පඨමසුසංවුත සික්ඛාපදය': '5. 第一善自约束学处（Paṭhamasusaṃvuta）',
+  '6. දුතියසුසංවුත සික්ඛාපදය': '6. 第二善自约束学处（Dutiyasusaṃvuta）',
+  '7. පඨමඔක්ඛිත්තචක්ඛු සික්ඛාපදය': '7. 第一眼睛垂视学处（Paṭhamaokkhittacakkhu）',
+  '8. දුතියඔක්ඛිත්තචක්ඛු සික්ඛාපදය': '8. 第二眼睛垂视学处（Dutiyaokkhittacakkhu）',
+  '9. පඨමඋක්ඛිත්තක සික්ඛාපදය': '9. 第一撩起衣学处（Paṭhamaukkhittaka）',
+  '10. දුතියඋක්ඛිත්තක සික්ඛාපදය': '10. 第二撩起衣学处（Dutiyaukkhittaka）',
+  '11. පඨමඋජ්ජග්ඝික සික්ඛාපදය': '11. 第一大声笑学处（Paṭhamaujjagghika）',
+  '12. දුතියඋජ්ජග්ඝික සික්ඛාපදය': '12. 第二大声笑学处（Dutiyaujjagghika）',
+  '13. පඨමඋච්චසද්ද සික්ඛාපදය': '13. 第一高声学处（Paṭhamauccasadda）',
+  '14. දුතියඋච්චසද්ද සික්ඛාපදය': '14. 第二高声学处（Dutiyauccasadda）',
+  '15. පඨමකායප්පචාලක සික්ඛාපදය': '15. 第一摇身学处（Paṭhamakāyappacālaka）',
+  '16. දුතියකායප්පචාලක සික්ඛාපදය': '16. 第二摇身学处（Dutiyakāyappacālaka）',
+  '17. පඨමබාහුප්පචාලක සික්ඛාපදය': '17. 第一摇臂学处（Paṭhamabāhuppacālaka）',
+  '18. දුතියබාහුප්පචාලක සික්ඛාපදය': '18. 第二摇臂学处（Dutiyabāhuppacālaka）',
+  '19. පඨමසීසප්පචාලක සික්ඛාපදය': '19. 第一摇头学处（Paṭhamasīsappacālaka）',
+  '20. දුතියසීසප්පචාලක සික්ඛාපදය': '20. 第二摇头学处（Dutiyasīsappacālaka）',
+  '21. පඨමඛම්භකත සික්ඛාපදය': '21. 第一叉腰学处（Paṭhamakhambhakata）',
+  '22. දුතියඛම්භකත සික්ඛාපදය': '22. 第二叉腰学处（Dutiyakhambhakata）',
+  '23. පඨමඔගුණ්ඨිත සික්ඛාපදය': '23. 第一蒙头学处（Paṭhamaoguṇṭhita）',
+  '24. දුතියඔගුණ්ඨිත සික්ඛාපදය': '24. 第二蒙头学处（Dutiyaoguṇṭhita）',
+  '25. උක්කුටික සික්ඛාපදය': '25. 脚尖脚跟行走学处（Ukkuṭika）',
+  '26. පල්ලත්ථික සික්ඛාපදය': '26. 抱膝学处（Pallatthika）',
+  '27. සක්කච්චපටිග්ගහණ සික්ඛාපදය': '27. 恭敬接受学处（Sakkaccapaṭiggahaṇa）',
+  '28. පත්තසඤ්ඤීපටිග්ගහණ සික්ඛාපදය': '28. 注意钵接受学处（Pattasaññīpaṭiggahaṇa）',
+  '29. සමසූපකපටිග්ගහණ සික්ඛාපදය': '29. 相称羹接受学处（Samasūpakapaṭiggahaṇa）',
+  '30. සමතිත්තික සික්ඛාපදය': '30. 齐平接受学处（Samatittika）',
+  '31. සක්කච්චභුඤ්ජන සික්ඛාපදය': '31. 恭敬食用学处（Sakkaccabhuñjana）',
+  '32. පත්තසඤ්ඤීභුඤ්ජන සික්ඛාපදය': '32. 注意钵食用学处（Pattasaññībhuñjana）',
+  '33. සපදාන සික්ඛාපදය': '33. 依次食用学处（Sapadāna）',
+  '34. සමසූපක සික්ඛාපදය': '34. 相称羹食用学处（Samasūpaka）',
+  '35. ථූපකත සික්ඛාපදය': '35. 从顶上捣压学处（Thūpakata）',
+  '36. ඔදනප්පටිච්ඡාදන සික්ඛාපදය': '36. 用饭盖羹学处（Odanappaṭicchādana）',
+  '37. සූපොදනවිඤ්ඤත්ති සික්ඛාපදය': '37. 乞求羹饭学处（Sūpodanaviññatti）',
+  '38. උජ්ඣානසඤ්ඤී සික්ඛාපදය': '38. 找过失学处（Ujjhānasaññī）',
+  '39. කබළ සික්ඛාපදය': '39. 饭团学处（Kabaḷa）',
+  '40. ආලොප සික්ඛාපදය': '40. 饭口学处（Ālopa）',
+  '41. පඨමඅනාහට සික්ඛාපදය': '41. 未送到嘴边学处（Paṭhamaanāhaṭa）',
+  '42. දුතියඅනාහට සික්ඛාපදය': '42. 食用时放手入口学处（Dutiyaanāhaṭa）',
+  '43. සකබළ සික්ඛාපදය': '43. 口含饭团学处（Sakabaḷa）',
+  '44. පිණ්ඩුක්ඛෙපක සික්ඛාපදය': '44. 抛食团学处（Piṇḍukkhepaka）',
+  '45. කබළාවච්ඡෙදක සික්ඛාපදය': '45. 咬断饭团学处（Kabaḷāvacchedaka）',
+  '46. අවගණ්ඩකාරක සික්ඛාපදය': '46. 鼓腮学处（Avagaṇḍakāraka）',
+  '47. හත්ථනිද්ධුනක සික්ඛාපදය': '47. 甩手学处（Hatthaniddhunaka）',
+  '48. සිත්ථාවකාරක සික්ඛාපදය': '48. 撒落饭粒学处（Sitthāvakāraka）',
+  '49. ජිව්හානිච්ඡාරක සික්ඛාපදය': '49. 伸舌学处（Jivhānicchāraka）',
+  '50. චපුචපුකාරක සික්ඛාපදය': '50. 咂噗声学处（Capucapukāraka）',
+  '51. සුරුසුරුකාරක සික්ඛාපදය': '51. 稀溜声学处（Surusurukāraka）',
+  '52. හත්ථනිල්ලෙහක සික්ඛාපදය': '52. 舔手学处（Hatthanillehaka）',
+  '53. පත්තනිල්ලෙහක සික්ඛාපදය': '53. 舔钵学处（Pattanillehaka）',
+  '54. ඔට්ඨනිල්ලෙහක සික්ඛාපදය': '54. 舔唇学处（Oṭṭhanillehaka）',
+  '55. සාමිස සික්ඛාපදය': '55. 沾食之手学处（Sāmisa）',
+  '56. සසිත්ථක සික්ඛාපදය': '56. 带饭粒洗钵水学处（Sasitthaka）',
+  '57. ඡත්තපාණි සික්ඛාපදය': '57. 持伞者学处（Chattapāṇi）',
+  '58. දණ්ඩපාණි සික්ඛාපදය': '58. 持杖者学处（Daṇḍapāṇi）',
+  '59. සත්ථපාණි සික්ඛාපදය': '59. 持刀剑者学处（Satthapāṇi）',
+  '60. ආවුධපාණි සික්ඛාපදය': '60. 持弓者学处（Āvudhapāṇi）',
+  '61. පාදුක සික්ඛාපදය': '61. 木屐学处（Pāduka）',
+  '62. උපාහන සික්ඛාපදය': '62. 鞋学处（Upāhana）',
+  '63. යාන සික්ඛාපදය': '63. 乘具学处（Yāna）',
+  '64. සයන සික්ඛාපදය': '64. 卧处学处（Sayana）',
+  '65. ධම්මදෙසනාපල්ලත්ථික සික්ඛාපදය': '65. 抱膝而坐者学处（Dhammadesanāpallatthika）',
+  '66. වෙඨිත සික්ඛාපදය': '66. 缠头者学处（Veṭhita）',
+  '67. ධම්මදෙසනාඔගුණ්ඨිත සික්ඛාපදය': '67. 蒙头者学处（Dhammadesanāoguṇṭhita）',
+  '68. ඡමා සික්ඛාපදය': '68. 坐地学处（Chamā）',
+  '69. නීචාසන සික්ඛාපදය': '69. 低座学处（Nīcāsana）',
+  '70. ඨිත සික්ඛාපදය': '70. 站着学处（Ṭhita）',
+  '71. පච්ඡතොගමන සික්ඛාපදය': '71. 走在后面学处（Pacchatogamana）',
+  '72. උප්පථෙනගමන සික්ඛාපදය': '72. 走在路外学处（Uppathenagamana）',
+  '73. ඨිතොඋච්චාර සික්ඛාපදය': '73. 站着大便学处（Ṭhitouccāra）',
+  '74. හරිතෙඋච්චාර සික්ඛාපදය': '74. 青草上大便学处（Hariteuccāra）',
+  '75. උදකෙඋච්චාර සික්ඛාපදය': '75. 水中大便学处（Udakeuccāra）',
+  'පාටිදේසනීය උද්දේසය': '悔过诵（Pāṭidesanīya Uddesa）',
+  'සේඛියා උද්දේසය': '众学诵（Sekhiya Uddesa）',
+  'අධිකරණසමථ උද්දේසය': '灭诤诵（Adhikaraṇasamatha Uddesa）',
   '1. සුක්කවිස්සට්ඨි සික්ඛාපදය': '1. 出精学处（Sukkavissaṭṭhi）',
   '2. කායසංසග්ග සික්ඛාපදය': '2. 身触学处（Kāyasaṃsagga）',
   '3. දුට්ඨුල්ලවාචා සික්ඛාපදය': '3. 粗恶语学处（Duṭṭhullavācā）',
@@ -1603,6 +1756,88 @@ const HI = {
   '90. කණ්ඩුප්පටිච්ඡාදි සික්ඛාපදය': '90. कण्डुप्पटिच्छादि सिक्खापद',
   '91. වස්සිකසාටික සික්ඛාපදය': '91. वस्सिकसाटिक सिक्खापद',
   '92. නන්ද සික්ඛාපදය': '92. नन्द सिक्खापद',
+  '1. පඨමපාටිදෙසනීය සික්ඛාපදය': '1. पठमपाटिदेसनीय सिक्खापद',
+  '2. දුතියපාටිදෙසනීය සික්ඛාපදය': '2. दुतियपाटिदेसनीय सिक्खापद',
+  '3. තතියපාටිදෙසනීය සික්ඛාපදය': '3. ततियपाटिदेसनीय सिक्खापद',
+  '4. චතුත්ථපාටිදෙසනීය සික්ඛාපදය': '4. चतुत्थपाटिदेसनीय सिक्खापद',
+  '1. පරිමණ්ඩල සික්ඛාපදය': '1. परिमण्डल सिक्खापद',
+  '2. දුතියපරිමණ්ඩල සික්ඛාපදය': '2. दुतियपरिमण्डल सिक्खापद',
+  '3. පඨමසුප්පටිච්ඡන්න සික්ඛාපදය': '3. पठमसुप्पटिच्छन्न सिक्खापद',
+  '4. දුතියසුප්පටිච්ඡන්න සික්ඛාපදය': '4. दुतियसुप्पटिच्छन्न सिक्खापद',
+  '5. පඨමසුසංවුත සික්ඛාපදය': '5. पठमसुसंवुत सिक्खापद',
+  '6. දුතියසුසංවුත සික්ඛාපදය': '6. दुतियसुसंवुत सिक्खापद',
+  '7. පඨමඔක්ඛිත්තචක්ඛු සික්ඛාපදය': '7. पठमओक्खित्तचक्खु सिक्खापद',
+  '8. දුතියඔක්ඛිත්තචක්ඛු සික්ඛාපදය': '8. दुतियओक्खित्तचक्खु सिक्खापद',
+  '9. පඨමඋක්ඛිත්තක සික්ඛාපදය': '9. पठमउक्खित्तक सिक्खापद',
+  '10. දුතියඋක්ඛිත්තක සික්ඛාපදය': '10. दुतियउक्खित्तक सिक्खापद',
+  '11. පඨමඋජ්ජග්ඝික සික්ඛාපදය': '11. पठमउज्जग्घिक सिक्खापद',
+  '12. දුතියඋජ්ජග්ඝික සික්ඛාපදය': '12. दुतियउज्जग्घिक सिक्खापद',
+  '13. පඨමඋච්චසද්ද සික්ඛාපදය': '13. पठमउच्चसद्द सिक्खापद',
+  '14. දුතියඋච්චසද්ද සික්ඛාපදය': '14. दुतियउच्चसद्द सिक्खापद',
+  '15. පඨමකායප්පචාලක සික්ඛාපදය': '15. पठमकायप्पचालक सिक्खापद',
+  '16. දුතියකායප්පචාලක සික්ඛාපදය': '16. दुतियकायप्पचालक सिक्खापद',
+  '17. පඨමබාහුප්පචාලක සික්ඛාපදය': '17. पठमबाहुप्पचालक सिक्खापद',
+  '18. දුතියබාහුප්පචාලක සික්ඛාපදය': '18. दुतियबाहुप्पचालक सिक्खापद',
+  '19. පඨමසීසප්පචාලක සික්ඛාපදය': '19. पठमसीसप्पचालक सिक्खापद',
+  '20. දුතියසීසප්පචාලක සික්ඛාපදය': '20. दुतियसीसप्पचालक सिक्खापद',
+  '21. පඨමඛම්භකත සික්ඛාපදය': '21. पठमखम्भकत सिक्खापद',
+  '22. දුතියඛම්භකත සික්ඛාපදය': '22. दुतियखम्भकत सिक्खापद',
+  '23. පඨමඔගුණ්ඨිත සික්ඛාපදය': '23. पठमओगुण्ठित सिक्खापद',
+  '24. දුතියඔගුණ්ඨිත සික්ඛාපදය': '24. दुतियओगुण्ठित सिक्खापद',
+  '25. උක්කුටික සික්ඛාපදය': '25. उक्कुटिक सिक्खापद',
+  '26. පල්ලත්ථික සික්ඛාපදය': '26. पल्लत्थिक सिक्खापद',
+  '27. සක්කච්චපටිග්ගහණ සික්ඛාපදය': '27. सक्कच्चपटिग्गहण सिक्खापद',
+  '28. පත්තසඤ්ඤීපටිග්ගහණ සික්ඛාපදය': '28. पत्तसञ्ञीपटिग्गहण सिक्खापद',
+  '29. සමසූපකපටිග්ගහණ සික්ඛාපදය': '29. समसूपकपटिग्गहण सिक्खापद',
+  '30. සමතිත්තික සික්ඛාපදය': '30. समतित्तिक सिक्खापद',
+  '31. සක්කච්චභුඤ්ජන සික්ඛාපදය': '31. सक्कच्चभुञ्जन सिक्खापद',
+  '32. පත්තසඤ්ඤීභුඤ්ජන සික්ඛාපදය': '32. पत्तसञ्ञीभुञ्जन सिक्खापद',
+  '33. සපදාන සික්ඛාපදය': '33. सपदान सिक्खापद',
+  '34. සමසූපක සික්ඛාපදය': '34. समसूपक सिक्खापद',
+  '35. ථූපකත සික්ඛාපදය': '35. थूपकत सिक्खापद',
+  '36. ඔදනප්පටිච්ඡාදන සික්ඛාපදය': '36. ओदनप्पटिच्छादन सिक्खापद',
+  '37. සූපොදනවිඤ්ඤත්ති සික්ඛාපදය': '37. सूपोदनविञ्ञत्ति सिक्खापद',
+  '38. උජ්ඣානසඤ්ඤී සික්ඛාපදය': '38. उज्झानसञ्ञी सिक्खापद',
+  '39. කබළ සික්ඛාපදය': '39. कबळ सिक्खापद',
+  '40. ආලොප සික්ඛාපදය': '40. आलोप सिक्खापद',
+  '41. පඨමඅනාහට සික්ඛාපදය': '41. पठमअनाहट सिक्खापद',
+  '42. දුතියඅනාහට සික්ඛාපදය': '42. दुतियअनाहट सिक्खापद',
+  '43. සකබළ සික්ඛාපදය': '43. सकबळ सिक्खापद',
+  '44. පිණ්ඩුක්ඛෙපක සික්ඛාපදය': '44. पिण्डुक्खेपक सिक्खापद',
+  '45. කබළාවච්ඡෙදක සික්ඛාපදය': '45. कबळावच्छेदक सिक्खापद',
+  '46. අවගණ්ඩකාරක සික්ඛාපදය': '46. अवगण्डकारक सिक्खापद',
+  '47. හත්ථනිද්ධුනක සික්ඛාපදය': '47. हत्थनिद्धुनक सिक्खापद',
+  '48. සිත්ථාවකාරක සික්ඛාපදය': '48. सित्थावकारक सिक्खापद',
+  '49. ජිව්හානිච්ඡාරක සික්ඛාපදය': '49. जिव्हानिच्छारक सिक्खापद',
+  '50. චපුචපුකාරක සික්ඛාපදය': '50. चपुचपुकारक सिक्खापद',
+  '51. සුරුසුරුකාරක සික්ඛාපදය': '51. सुरुसुरुकारक सिक्खापद',
+  '52. හත්ථනිල්ලෙහක සික්ඛාපදය': '52. हत्थनिल्लेहक सिक्खापद',
+  '53. පත්තනිල්ලෙහක සික්ඛාපදය': '53. पत्तनिल्लेहक सिक्खापद',
+  '54. ඔට්ඨනිල්ලෙහක සික්ඛාපදය': '54. ओट्ठनिल्लेहक सिक्खापद',
+  '55. සාමිස සික්ඛාපදය': '55. सामिस सिक्खापद',
+  '56. සසිත්ථක සික්ඛාපදය': '56. ससित्थक सिक्खापद',
+  '57. ඡත්තපාණි සික්ඛාපදය': '57. छत्तपाणि सिक्खापद',
+  '58. දණ්ඩපාණි සික්ඛාපදය': '58. दण्डपाणि सिक्खापद',
+  '59. සත්ථපාණි සික්ඛාපදය': '59. सत्थपाणि सिक्खापद',
+  '60. ආවුධපාණි සික්ඛාපදය': '60. आवुधपाणि सिक्खापद',
+  '61. පාදුක සික්ඛාපදය': '61. पादुक सिक्खापद',
+  '62. උපාහන සික්ඛාපදය': '62. उपाहन सिक्खापद',
+  '63. යාන සික්ඛාපදය': '63. यान सिक्खापद',
+  '64. සයන සික්ඛාපදය': '64. सयन सिक्खापद',
+  '65. ධම්මදෙසනාපල්ලත්ථික සික්ඛාපදය': '65. धम्मदेसनापल्लत्थिक सिक्खापद',
+  '66. වෙඨිත සික්ඛාපදය': '66. वेठित सिक्खापद',
+  '67. ධම්මදෙසනාඔගුණ්ඨිත සික්ඛාපදය': '67. धम्मदेसनाओगुण्ठित सिक्खापद',
+  '68. ඡමා සික්ඛාපදය': '68. छमा सिक्खापद',
+  '69. නීචාසන සික්ඛාපදය': '69. नीचासन सिक्खापद',
+  '70. ඨිත සික්ඛාපදය': '70. ठित सिक्खापद',
+  '71. පච්ඡතොගමන සික්ඛාපදය': '71. पच्छतोगमन सिक्खापद',
+  '72. උප්පථෙනගමන සික්ඛාපදය': '72. उप्पथेनगमन सिक्खापद',
+  '73. ඨිතොඋච්චාර සික්ඛාපදය': '73. ठितोउच्चार सिक्खापद',
+  '74. හරිතෙඋච්චාර සික්ඛාපදය': '74. हरितेउच्चार सिक्खापद',
+  '75. උදකෙඋච්චාර සික්ඛාපදය': '75. उदकेउच्चार सिक्खापद',
+  'පාටිදේසනීය උද්දේසය': 'पाटिदेसनीय उद्देस (Pāṭidesanīya Uddesa)',
+  'සේඛියා උද්දේසය': 'सेखिय उद्देस (Sekhiya Uddesa)',
+  'අධිකරණසමථ උද්දේසය': 'अधिकरणसमथ उद्देस (Adhikaraṇasamatha Uddesa)',
   '1. සුක්කවිස්සට්ඨි සික්ඛාපදය': '1. सुक्कविस्सट्ठि सिक्खापद',
   '2. කායසංසග්ග සික්ඛාපදය': '2. कायसंसग्ग सिक्खापद',
   '3. දුට්ඨුල්ලවාචා සික්ඛාපදය': '3. दुट्ठुल्लवाचा सिक्खापद',
@@ -1839,7 +2074,7 @@ const ux = s => LX[lang] && LX[lang].m[s] || s;
 // Chinese / Hindi mode: pages that are not yet translated show the English text, with this note.
 const zhNote = () => LX[lang] ? `<p class="zhnote">${LX[lang].note}</p>` : lang === 'zh' ? '<p class="zhnote">本页尚无中文译文，暂以英文显示。</p>' : lang === 'hi' ? '<p class="zhnote">इस पृष्ठ का हिन्दी अनुवाद अभी उपलब्ध नहीं है, इसलिए यह अंग्रेज़ी में दिखाया गया है।</p>' : '';
 let lang = ['en', 'zh', 'hi', ...Object.keys(LX)].includes(store.get('pm-lang')) ? store.get('pm-lang') : 'si';
-tr = s => lang === 'zh' && ZH[s] || lang === 'hi' && HI[s] || LX[lang] && (LX[lang].m[EN[s]] || LX[lang].m[s]) || lang !== 'si' && EN[s] || s;
+tr = s => lang === 'zh' && ZH[s] || lang === 'hi' && HI[s] || LX[lang] && (LX[lang].m[EN[s]] || LX[lang].m[s] || UD_X[lang] && UD_X[lang][EN[s]]) || lang !== 'si' && EN[s] || s;
 const LABELS = ['කඞ්ඛාවිතරණී පාළි පාඨය', 'සමන්තපාසාදිකා පාළි පාඨය', 'සමන්තපාසාදිකා අට්ඨකථා විනිශ්චය', 'පාළි පාඨය', 'මූලාශ්‍රය:'];
 trPage = h => lang !== 'si' ? LABELS.reduce((x, k) => x.split(`>${k}`).join(`>${tr(k)}`).split(`${k}<`).join(`${tr(k)}<`), h) : h;
 const applyLang = () => {
