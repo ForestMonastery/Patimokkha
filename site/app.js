@@ -360,17 +360,20 @@ const deva = t => {
 const pTxt = s => lang === 'hi' ? deva(s) : lang !== 'si' ? roman(s) : s;
 const paliInline = s => esc(pTxt(s)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 
-const AP_RE = /(පාරාජික[^\s<,.;:)“”]*|සංඝාදිසේස[^\s<,.;:)“”]*|සඞ්ඝාදිසෙස[^\s<,.;:)“”]*|ථුල්ලච්චය[^\s<,.;:)“”]*|දුක්කට[^\s<,.;:)“”]*|අනාපත්ති[^\s<,.;:)“”]*)/g;
-const apTermsSi = h => h.split(/(<[^>]+>)/).map(t => t.startsWith('<') ? t : t.replace(AP_RE, w => `<span class="ap ap-${w.startsWith('පාරාජික') ? 'par' : w.startsWith('සංඝ') || w.startsWith('සඞ්ඝ') ? 'sd' : w.startsWith('ථුල්ල') ? 'thu' : w.startsWith('දුක්') ? 'duk' : 'ana'}">${w}</span>`)).join('');
-const AP_RE_HI = /(पाराजिक[^\s<,.;:।॥)“”]*|सङ्घादिसेस[^\s<,.;:।॥)“”]*|संघादिसेस[^\s<,.;:।॥)“”]*|थुल्लच्चय[^\s<,.;:।॥)“”]*|दुक्कट[^\s<,.;:।॥)“”]*|अनापत्ति[^\s<,.;:।॥)“”]*)/g;
-const apTermsHi = h => h.split(/(<[^>]+>)/).map(t => t.startsWith('<') ? t : t.replace(AP_RE_HI, w => `<span class="ap ap-${w.startsWith('पाराजिक') ? 'par' : w.startsWith('सङ्घ') || w.startsWith('संघ') ? 'sd' : w.startsWith('थुल्ल') ? 'thu' : w.startsWith('दुक्क') ? 'duk' : 'ana'}">${w}</span>`)).join('');
+// pac = පාචිත්තිය (නිස්සග්ගිය පාචිත්තිය ද), dub = දුබ්භාසිත. ග්‍රන්ථ නාමය (පාචිත්තියපාළි) හා
+// ඇවැතක් නොවන "සුභාසිත-දුබ්භාසිත" යෙදුම වර්ණ නොගැන්වේ (SKIP).
+const AP_SKIP = /^(පාචිත්තියපාළි|සුභාසිත|सुभासित|善说)/;
+const AP_RE = /(පාචිත්තියපාළි|සුභාසිත[-\s]?දුබ්භාසිත[^\s<,.;:)“”]*|(?:නිස්සග්ගිය[^\s<,.;:)“”]*\s+)?පාචිත්ති[^\s<,.;:)“”]*|දුබ්භාසිත[^\s<,.;:)“”]*|පාරාජික[^\s<,.;:)“”]*|සංඝාදිසේස[^\s<,.;:)“”]*|සඞ්ඝාදිසෙස[^\s<,.;:)“”]*|ථුල්ලච්චය[^\s<,.;:)“”]*|දුක්කට[^\s<,.;:)“”]*|අනාපත්ති[^\s<,.;:)“”]*)/g;
+const apTermsSi = h => h.split(/(<[^>]+>)/).map(t => t.startsWith('<') ? t : t.replace(AP_RE, w => AP_SKIP.test(w) ? w : `<span class="ap ap-${w.startsWith('පාරාජික') ? 'par' : w.startsWith('සංඝ') || w.startsWith('සඞ්ඝ') ? 'sd' : w.startsWith('ථුල්ල') ? 'thu' : w.startsWith('දුක්') ? 'duk' : w.startsWith('දුබ්') ? 'dub' : w.includes('පාචිත්ති') ? 'pac' : 'ana'}">${w}</span>`)).join('');
+const AP_RE_HI = /(सुभासित[-\s]?दुब्भासित[^\s<,.;:।॥)“”]*|(?:निस्सग्गिय[^\s<,.;:।॥)“”]*\s+)?पाचित्ति[^\s<,.;:।॥)“”]*|दुब्भासित[^\s<,.;:।॥)“”]*|पाराजिक[^\s<,.;:।॥)“”]*|सङ्घादिसेस[^\s<,.;:।॥)“”]*|संघादिसेस[^\s<,.;:।॥)“”]*|थुल्लच्चय[^\s<,.;:।॥)“”]*|दुक्कट[^\s<,.;:।॥)“”]*|अनापत्ति[^\s<,.;:।॥)“”]*)/g;
+const apTermsHi = h => h.split(/(<[^>]+>)/).map(t => t.startsWith('<') ? t : t.replace(AP_RE_HI, w => AP_SKIP.test(w) ? w : `<span class="ap ap-${w.startsWith('पाराजिक') ? 'par' : w.startsWith('सङ्घ') || w.startsWith('संघ') ? 'sd' : w.startsWith('थुल्ल') ? 'thu' : w.startsWith('दुक्क') ? 'duk' : w.startsWith('दुब्') ? 'dub' : w.includes('पाचित्ति') ? 'pac' : 'ana'}">${w}</span>`)).join('');
 const apTerms = h => lang === 'hi' ? apTermsHi(h) : lang === 'zh' ? apTermsZh(h) : lang !== 'si' ? apTermsEn(h) : apTermsSi(h);
-// English mode: the same offence colours for the Roman words (pārājika, thullaccaya, dukkaṭa, anāpatti)
-const AP_RE_EN = /\b([pP]ārājik[a-zāīūṃ]*|[sS]aṅghādises[a-zāīūṃ]*|[tT]hullaccay[a-zāīūṃ]*|[dD]ukkaṭ[a-zāīūṃ]*|[aA]nāpatt[a-zāīūṃ]*)/g;
-const apTermsEn = h => h.split(/(<[^>]+>)/).map(t => t.startsWith('<') ? t : t.replace(AP_RE_EN, w => { const l = w.toLowerCase(); return `<span class="ap ap-${l.startsWith('pār') ? 'par' : l.startsWith('saṅ') ? 'sd' : l.startsWith('thu') ? 'thu' : l.startsWith('duk') ? 'duk' : 'ana'}">${w}</span>`; })).join('');
+// English mode: the same offence colours for the Roman words (pārājika, thullaccaya, pācittiya, dukkaṭa, dubbhāsita, anāpatti)
+const AP_RE_EN = /\b((?:[nN]issaggiy[a-zāīūṃ]*\s+)?[pP]ācitti[a-zāīūṃñ]*|[dD]ubbhāsit[a-zāīūṃ]*|[pP]ārājik[a-zāīūṃ]*|[sS]aṅghādises[a-zāīūṃ]*|[tT]hullaccay[a-zāīūṃ]*|[dD]ukkaṭ[a-zāīūṃ]*|[aA]nāpatt[a-zāīūṃ]*)/g;
+const apTermsEn = h => h.split(/(<[^>]+>)/).map(t => t.startsWith('<') ? t : t.replace(AP_RE_EN, w => { const l = w.toLowerCase(); return `<span class="ap ap-${l.startsWith('pār') ? 'par' : l.startsWith('saṅ') ? 'sd' : l.startsWith('thu') ? 'thu' : l.startsWith('duk') ? 'duk' : l.startsWith('dub') ? 'dub' : l.includes('pācitti') ? 'pac' : 'ana'}">${w}</span>`; })).join('');
 // Chinese mode: colour both Chinese offence terms and any Roman Pāḷi in parentheses
-const AP_RE_ZH = /波罗夷|僧残|偷兰遮|恶作(?!疑悔|与悔恨|（kukkucca）)|无犯/g;
-const apTermsZh = h => apTermsEn(h).split(/(<[^>]+>)/).map(t => t.startsWith('<') ? t : t.replace(AP_RE_ZH, w => `<span class="ap ap-${w === '波罗夷' ? 'par' : w === '僧残' ? 'sd' : w === '偷兰遮' ? 'thu' : w === '恶作' ? 'duk' : 'ana'}">${w}</span>`)).join('');
+const AP_RE_ZH = /善说[与和、]恶说|(?:尼萨耆)?波逸提|舍堕|恶说|波罗夷|僧残|偷兰遮|恶作(?!疑悔|与悔恨|（kukkucca）)|无犯/g;
+const apTermsZh = h => apTermsEn(h).split(/(<[^>]+>)/).map(t => t.startsWith('<') ? t : t.replace(AP_RE_ZH, w => AP_SKIP.test(w) ? w : `<span class="ap ap-${w === '波罗夷' ? 'par' : w === '僧残' ? 'sd' : w === '偷兰遮' ? 'thu' : w === '恶作' ? 'duk' : w === '恶说' ? 'dub' : w.endsWith('波逸提') || w === '舍堕' ? 'pac' : 'ana'}">${w}</span>`)).join('');
 function blocks(src) {
   const lines = src.split('\n');
   let out = '', stack = [];
@@ -423,7 +426,9 @@ const legend = `<div class="legend" aria-label="වර්ණ කේත">
   <span><i style="background:var(--par)"></i>පාරාජිකා</span>
   <span><i style="background:var(--sd)"></i>සංඝාදිසේස</span>
   <span><i style="background:var(--thu)"></i>ථුල්ලච්චය</span>
+  <span><i style="background:var(--pac)"></i>පාචිත්තිය</span>
   <span><i style="background:var(--duk)"></i>දුක්කට</span>
+  <span><i style="background:var(--dub)"></i>දුබ්භාසිත</span>
   <span><i style="background:var(--ana)"></i>අනාපත්ති</span>
 </div>`;
 
@@ -576,7 +581,9 @@ function pageHome() {
     <span><i style="background:var(--par)"></i>${T('පාරාජික', 'Pārājika')}</span>
     <span><i style="background:var(--sd)"></i>${T('සංඝාදිසේස', 'Saṅghādisesa')}</span>
     <span><i style="background:var(--thu)"></i>${T('ථුල්ලච්චය', 'Thullaccaya')}</span>
+    <span><i style="background:var(--pac)"></i>${T('පාචිත්තිය', 'Pācittiya')}</span>
     <span><i style="background:var(--duk)"></i>${T('දුක්කට', 'Dukkaṭa')}</span>
+    <span><i style="background:var(--dub)"></i>${T('දුබ්භාසිත', 'Dubbhāsita')}</span>
     <span><i style="background:var(--ana)"></i>${T('අනාපත්ති', 'No offence')}</span>
   </div>
 </div>`;
@@ -1619,7 +1626,7 @@ const ZH_EN = {
   'The Nidāna text and the Kaṅkhāvitaraṇī commentary': '因缘诵原文与《疑惑度脱》（Kaṅkhāvitaraṇī）注疏',
   'rules': '学处', 'ready': '已完成', 'Colour key': '颜色说明', 'Canonical Pāḷi': '巴利圣典', 'Kaṅkhāvitaraṇī': '《疑惑度脱》（Kaṅkhāvitaraṇī）',
   'Samantapāsādikā': '《普端严》（Samantapāsādikā）', 'Pāḷi terms': '巴利词语', 'Pārājika': '波罗夷（Pārājika）', 'Thullaccaya': '偷兰遮（Thullaccaya）',
-  'Dukkaṭa': '恶作（Dukkaṭa）', 'No offence': '无犯（Anāpatti）',
+  'Dukkaṭa': '恶作（Dukkaṭa）', 'Pācittiya': '波逸提（Pācittiya）', 'Dubbhāsita': '恶说（Dubbhāsita）', 'No offence': '无犯（Anāpatti）',
 };
 // हिन्दी UI labels (same keys as EN). A page without Hindi shows the English text with a short note.
 const HI = {
@@ -1870,7 +1877,7 @@ const HI_EN = {
   'The Nidāna text and the Kaṅkhāvitaraṇī commentary': 'निदान पाठ और कङ्खावितरणी अट्ठकथा',
   'rules': 'सिक्खापद', 'ready': 'तैयार', 'Colour key': 'रंग संकेत', 'Canonical Pāḷi': 'मूल पालि', 'Kaṅkhāvitaraṇī': 'कङ्खावितरणी',
   'Samantapāsādikā': 'समन्तपासादिका', 'Pāḷi terms': 'पालि शब्द', 'Pārājika': 'पाराजिक (Pārājika)', 'Thullaccaya': 'थुल्लच्चय (Thullaccaya)',
-  'Dukkaṭa': 'दुक्कट (Dukkaṭa)', 'No offence': 'अनापत्ति (Anāpatti)',
+  'Dukkaṭa': 'दुक्कट (Dukkaṭa)', 'Pācittiya': 'पाचित्तिय (Pācittiya)', 'Dubbhāsita': 'दुब्भासित (Dubbhāsita)', 'No offence': 'अनापत्ति (Anāpatti)',
 };
 // ───────── Tiếng Việt · 日本語 · Bahasa Indonesia · Русский ─────────
 // UI only. Content pages show the English text (with Roman Pāḷi) and a short note until a translation exists.
@@ -1908,7 +1915,7 @@ const LX = {
       'The Nidāna text and the Kaṅkhāvitaraṇī commentary': 'Văn Duyên khởi và chú giải Kaṅkhāvitaraṇī',
       'rules': 'điều học', 'ready': 'đã xong', 'Colour key': 'Chú thích màu', 'Canonical Pāḷi': 'Pāḷi Tam tạng', 'Samantapāsādikā': 'Samantapāsādikā',
       'Pāḷi terms': 'Thuật ngữ Pāḷi', 'Pārājika': 'Bất cộng trụ (Pārājika)', 'Saṅghādisesa': 'Tăng tàn (Saṅghādisesa)', 'Thullaccaya': 'Trọng tội (Thullaccaya)',
-      'Dukkaṭa': 'Tác ác (Dukkaṭa)', 'No offence': 'Vô tội (Anāpatti)',
+      'Dukkaṭa': 'Tác ác (Dukkaṭa)', 'Pācittiya': 'Pācittiya', 'Dubbhāsita': 'Dubbhāsita', 'No offence': 'Vô tội (Anāpatti)',
       'Short story': 'Truyện tóm tắt', 'Short': 'Tóm tắt', 'Full': 'Đầy đủ', 'Word': 'Từ', 'Meaning': 'Ý nghĩa', 'Aspect': 'Phương diện', 'Details': 'Chi tiết',
       'Further rulings from the Samantapāsādikā': 'Phán quyết bổ sung từ Samantapāsādikā',
       'Pārājikapāḷi (canonical text)': 'Pārājikapāḷi (văn Tam tạng)', 'Kaṅkhāvitaraṇī Commentary': 'Chú giải Kaṅkhāvitaraṇī',
@@ -1956,7 +1963,7 @@ const LX = {
       'The Nidāna text and the Kaṅkhāvitaraṇī commentary': '序の本文と『カンカーヴィタラニー』注',
       'rules': '学処', 'ready': '完了', 'Colour key': '色の説明', 'Canonical Pāḷi': 'パーリ聖典', 'Samantapāsādikā': '『サマンタパーサーディカー』',
       'Pāḷi terms': 'パーリ語', 'Pārājika': '波羅夷（Pārājika）', 'Saṅghādisesa': '僧残（Saṅghādisesa）', 'Thullaccaya': '偸蘭遮（Thullaccaya）',
-      'Dukkaṭa': '突吉羅（Dukkaṭa）', 'No offence': '無犯（Anāpatti）',
+      'Dukkaṭa': '突吉羅（Dukkaṭa）', 'Pācittiya': '波逸提（Pācittiya）', 'Dubbhāsita': '悪説（Dubbhāsita）', 'No offence': '無犯（Anāpatti）',
       'Short story': '短い因縁譚', 'Short': '簡略', 'Full': '全文', 'Word': '語句', 'Meaning': '意味', 'Aspect': '観点', 'Details': '詳細',
       'Further rulings from the Samantapāsādikā': '『サマンタパーサーディカー』による補足の判定',
       'Pārājikapāḷi (canonical text)': 'Pārājikapāḷi（聖典本文）', 'Kaṅkhāvitaraṇī Commentary': '『カンカーヴィタラニー』注',
@@ -2004,7 +2011,7 @@ const LX = {
       'The Nidāna text and the Kaṅkhāvitaraṇī commentary': 'Teks Nidāna dan komentar Kaṅkhāvitaraṇī',
       'rules': 'aturan', 'ready': 'siap', 'Colour key': 'Keterangan warna', 'Canonical Pāḷi': 'Pāḷi kanon', 'Samantapāsādikā': 'Samantapāsādikā',
       'Pāḷi terms': 'Istilah Pāḷi', 'Pārājika': 'Pārājika', 'Saṅghādisesa': 'Saṅghādisesa', 'Thullaccaya': 'Thullaccaya',
-      'Dukkaṭa': 'Dukkaṭa', 'No offence': 'Tidak ada pelanggaran (Anāpatti)',
+      'Dukkaṭa': 'Dukkaṭa', 'Pācittiya': 'Pācittiya', 'Dubbhāsita': 'Dubbhāsita', 'No offence': 'Tidak ada pelanggaran (Anāpatti)',
       'Short story': 'Kisah singkat', 'Short': 'Singkat', 'Full': 'Lengkap', 'Word': 'Kata', 'Meaning': 'Arti', 'Aspect': 'Aspek', 'Details': 'Rincian',
       'Further rulings from the Samantapāsādikā': 'Putusan tambahan dari Samantapāsādikā',
       'Pārājikapāḷi (canonical text)': 'Pārājikapāḷi (teks kanon)', 'Kaṅkhāvitaraṇī Commentary': 'Komentar Kaṅkhāvitaraṇī',
@@ -2052,7 +2059,7 @@ const LX = {
       'The Nidāna text and the Kaṅkhāvitaraṇī commentary': 'Текст вступления и комментарий Kaṅkhāvitaraṇī',
       'rules': 'правил', 'ready': 'готово', 'Colour key': 'Цветовые обозначения', 'Canonical Pāḷi': 'Канон на пали', 'Samantapāsādikā': 'Samantapāsādikā',
       'Pāḷi terms': 'Термины пали', 'Pārājika': 'Параджика (Pārājika)', 'Saṅghādisesa': 'Сангхадисеса (Saṅghādisesa)', 'Thullaccaya': 'Тхуллаччая (Thullaccaya)',
-      'Dukkaṭa': 'Дукката (Dukkaṭa)', 'No offence': 'Нет нарушения (Anāpatti)',
+      'Dukkaṭa': 'Дукката (Dukkaṭa)', 'Pācittiya': 'Пачиттия (Pācittiya)', 'Dubbhāsita': 'Дуббхасита (Dubbhāsita)', 'No offence': 'Нет нарушения (Anāpatti)',
       'Short story': 'Краткая история', 'Short': 'Кратко', 'Full': 'Полностью', 'Word': 'Слово', 'Meaning': 'Значение', 'Aspect': 'Аспект', 'Details': 'Подробности',
       'Further rulings from the Samantapāsādikā': 'Дополнительные решения из Samantapāsādikā',
       'Pārājikapāḷi (canonical text)': 'Pārājikapāḷi (канонический текст)', 'Kaṅkhāvitaraṇī Commentary': 'Комментарий Kaṅkhāvitaraṇī',

@@ -25,7 +25,9 @@
   --par:#9b1111;
   --sd:#a3155f;
   --thu:#c2410c;
+  --pac:#b012c4;
   --duk:#8a6300;
+  --dub:#0077a8;
   --ana:#157f3b;
   --hl-r:#e6f4f1;
   --hl-e:#e8f6ec;
@@ -55,7 +57,9 @@
   --par:#ff8a80;
   --sd:#f48fb1;
   --thu:#ffab70;
+  --pac:#e879f9;
   --duk:#e8c25a;
+  --dub:#30c8f0;
   --ana:#6fdc95;
   --hl-r:#123029;
   --hl-e:#13291b;
@@ -374,7 +378,7 @@ mark{box-shadow:none!important;border-bottom:0!important}
 
 /* ආපත්ති වර්ණ කේත — සෑම තැනම එක ලෙස */
 .ap{font-weight:700}
-.ap-par{color:var(--par)}.ap-sd{color:var(--sd)}.ap-thu{color:var(--thu)}.ap-duk{color:var(--duk)}.ap-ana{color:var(--ana)}
+.ap-par{color:var(--par)}.ap-sd{color:var(--sd)}.ap-thu{color:var(--thu)}.ap-pac{color:var(--pac)}.ap-duk{color:var(--duk)}.ap-dub{color:var(--dub)}.ap-ana{color:var(--ana)}
 mark.k-par{background:color-mix(in srgb,var(--par) 12%,transparent)}
 mark.k-thu{background:color-mix(in srgb,var(--thu) 12%,transparent)}
 mark.k-duk{background:color-mix(in srgb,var(--duk) 14%,transparent)}
