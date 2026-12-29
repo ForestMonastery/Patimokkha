@@ -2382,6 +2382,9 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     });
     navigator.serviceWorker.ready.then(() => { sw()?.postMessage({ type: 'status' }); ask(); });
     addEventListener('online', ask);
+    // Phone එකේ යෙදුම වසා නොදමා නැවත ඉදිරියට ගත් විට ද පරීක්ෂා කරයි
+    let asked = Date.now();
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - asked > 60000) { asked = Date.now(); ask(); } });
     setInterval(ask, 30 * 60 * 1000);
     $('updBtn').addEventListener('click', () => { sw() ? sw().postMessage({ type: 'check', manual: true, lang }) : reg.update(); });
   }).catch(() => { $('updBtn').hidden = true; });
