@@ -54,7 +54,7 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || !req.url.startsWith(base)) return;
   const url = new URL(req.url);
-  if (/\/(version\.json|sw\.js|[^/]*\.zip)$/.test(url.pathname)) return;
+  if (/\/(version\.json|sw\.js|[^/]*\.zip|[^/]*\.mp3)$/.test(url.pathname)) return;
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const key = req.mode === 'navigate' ? abs('index.html') : url.origin + url.pathname;

@@ -823,7 +823,6 @@ function pageAsUddesa() {
 }
 
 // ───────── පාතිමොක්ඛ සජ්ඣායනය (හඬ + පාඨය + තේරුම) ─────────
-const SAJ_KEY = (id, by) => `pm-saj-${id}-${by}`;
 const mmss = x => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}`;
 function pageSaj(id) {
   const S = window.SAJ.sections.find(x => x.id === id);
@@ -833,17 +832,15 @@ function pageSaj(id) {
   <div class="saj-by">${S.recs.length > 1
     ? `<label for="sajBy">සජ්ඣායනය</label> <select id="sajBy">${S.recs.map((r, i) => `<option value="${i}">${esc(window.SAJ.reciters[r.by])}</option>`).join('')}</select>`
     : `සජ්ඣායනය: <b>${esc(window.SAJ.reciters[S.recs[0].by])}</b>`}</div>
-  <div class="saj-note" id="sajNote" hidden>කෙටුම්පත: පාඨය තවම හඬට ගළපා නැත.
-    <label class="saj-file">සජ්ඣායනා mp3 ගොනුව තෝරන්න <input type="file" id="sajFile" accept="audio/*,.mp3"></label></div>
-  <ol class="saj-lines">${S.lines.map((l, i) => `<li><button type="button" class="saj-l" data-i="${i}"><span class="saj-p">${esc(l.p).replace(/\n/g, '<br>')}</span><span class="saj-s">${esc(l.s)}</span></button></li>`).join('')}</ol>
-  <p class="saj-src">මූලාශ්‍රය: ${esc(S.src)}</p>
-  <details class="saj-sync" id="sajSync" hidden><summary>පාඨය හඬට ගළපන්න</summary>
-    <p>හඬ වාදනය කරන්න. පහත පෙන්වන පාඨය කියන්න පටන් ගන්නා මොහොතේ ම බොත්තම ඔබන්න.</p>
-    <p class="saj-next" id="sajNext" aria-live="polite"></p>
-    <div class="saj-btns"><button type="button" id="sajTap">දැන් ආරම්භ විය</button><button type="button" id="sajUndo">අවසන් එක මකන්න</button></div>
-    <label for="sajOut">වේලාවන් (තත්පර)</label><textarea id="sajOut" readonly rows="3"></textarea>
-    <button type="button" id="sajCopy">පිටපත් කරන්න</button>
-  </details>
+  <div class="saj-tools">
+    <button type="button" id="sajMean" aria-pressed="true">සිංහල තේරුම</button>
+    <button type="button" id="sajFsDown" aria-label="අකුරු කුඩා කරන්න">අ−</button>
+    <button type="button" id="sajFsUp" aria-label="අකුරු විශාල කරන්න">අ+</button>
+    <button type="button" id="sajTheme" aria-label="ආලෝක / අඳුරු පෙනුම">◐</button>
+  </div>
+  <div class="saj-err" id="sajErr" role="alert" hidden>හඬ ගොනුව ලබාගත නොහැක. අන්තර්ජාල සම්බන්ධතාව බලන්න, නැතහොත් mp3 ගොනුව තෝරන්න.
+    <input type="file" id="sajFile" accept="audio/*,.mp3" aria-label="mp3 ගොනුව තෝරන්න"></div>
+  <ol class="saj-lines">${S.lines.map((l, i) => `<li><button type="button" class="saj-l" data-i="${i}"><span class="saj-n">${esc(l.h)}<span class="saj-c"></span></span><span class="saj-p">${esc(l.p).replace(/\n/g, '<br>')}</span><span class="saj-s">${esc(l.s)}</span></button></li>`).join('')}</ol>
   <div class="saj-bar" role="group" aria-label="සජ්ඣායනා වාදකය">
     <audio id="sajA" preload="metadata"></audio>
     <button type="button" id="sajPlay" class="saj-play" aria-label="වාදනය"></button>
@@ -851,70 +848,60 @@ function pageSaj(id) {
     <input type="range" id="sajPos" min="0" max="1" step="0.1" value="0" aria-label="ස්ථානය">
     <span class="saj-t" id="sajT">0:00</span>
     <button type="button" id="sajRep" aria-pressed="false" aria-label="මේ පාඨය නැවත නැවත">↻</button>
-    <button type="button" id="sajRate" aria-label="වේගය">1×</button>
-    <span class="saj-err" id="sajErr" role="alert" hidden>හඬ ගොනුව ලබාගත නොහැක.</span>
+    <select id="sajRate" aria-label="වේගය"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option></select>
   </div></div>`;
 }
 function bindSaj() {
   const root = main.querySelector('.saj'); if (!root) return;
   const S = window.SAJ.sections.find(x => x.id === root.dataset.saj), A = $('sajA'), btns = [...root.querySelectorAll('.saj-l')];
-  const RATES = [1, 1.25, 0.75];
   const ICON = { play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>', pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4v15H6zM14 4.5h4v15h-4z" fill="currentColor"/></svg>' };
-  let rec, T, cur = -1, rep = false, rate = 0, drag = false;
-  const ready = () => T.length === S.lines.length;
-  // play() ප්‍රතික්ෂේප වීම: pause/seek නිසා වන AbortError නොසලකයි
-  const play = () => A.play().catch(e => { if (e.name !== 'AbortError' && root.isConnected) $('sajErr').hidden = false; });
+  let T, cur = -1, rep = false, drag = false;
+  const fail = () => { if (root.isConnected) $('sajErr').hidden = false; };
+  // pause හෝ seek නිසා වන AbortError නොසලකයි
+  const play = () => A.play().catch(e => { if (e.name !== 'AbortError') fail(); });
+  const setRate = () => { A.defaultPlaybackRate = A.playbackRate = +$('sajRate').value; };
   const mark = i => {
     if (i === cur) return;
     cur = i;
     btns.forEach((b, k) => { b.classList.toggle('on', k === i); k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); });
     if (i >= 0 && !A.paused) btns[i].scrollIntoView({ block: 'center' });
   };
-  const at = x => { let i = -1; while (i + 1 < T.length && T[i + 1] <= x + 0.05) i++; return i; };
-  const drawSync = () => {
-    $('sajNote').hidden = $('sajSync').hidden = !!rec.t;
-    root.classList.toggle('nosync', !ready());
-    $('sajNext').textContent = ready() ? 'සියලු පාඨ ගළපා අවසන්. වේලාවන් පිටපත් කර එවන්න.' : `${T.length + 1} / ${S.lines.length}: ${S.lines[T.length].p.split('\n')[0]}`;
-    $('sajTap').disabled = ready(); $('sajUndo').disabled = !T.length;
-    $('sajOut').value = T.map(x => x.toFixed(1)).join(', ');
-  };
-  const load = i => {
-    rec = S.recs[i]; cur = -1; $('sajErr').hidden = true;
-    T = rec.t ? rec.t.slice() : [];
-    if (!rec.t) try { const v = JSON.parse(store.get(SAJ_KEY(S.id, rec.by))); if (Array.isArray(v) && v.length <= S.lines.length) T = v; } catch {}
-    btns.forEach(b => { b.classList.remove('on'); b.removeAttribute('aria-current'); });
-    A.src = rec.src; A.playbackRate = RATES[rate]; drawSync();
-  };
+  const at = x => T.findIndex(([a, b]) => x >= a - 0.05 && x < b - 0.05);
   const tick = () => {
     if (!root.isConnected) return;
-    if (!drag) $('sajPos').value = A.currentTime;
-    $('sajT').textContent = `${mmss(A.currentTime)} / ${mmss(A.duration || 0)}`;
-    if (rep && cur >= 0 && ready()) {
-      const end = T[cur + 1] ?? A.duration;
-      if (A.currentTime >= end - 0.05) { A.currentTime = T[cur]; return; }
-    }
+    if (rep && cur >= 0 && !A.paused && A.currentTime >= T[cur][1] - 0.05) { A.currentTime = T[cur][0]; return; }
+    if (!drag) { $('sajPos').value = A.currentTime; $('sajT').textContent = `${mmss(A.currentTime)} / ${mmss(A.duration || 0)}`; }
     mark(at(A.currentTime));
   };
+  // timeupdate තත්පරයට ~4 වරක් පමණි; වාදනය අතර සෑම රාමුවකම බලා highlight එක හඬ සමඟ තබයි
+  const loop = () => { if (!root.isConnected || A.paused) return; tick(); requestAnimationFrame(loop); };
   const icon = () => { if (!root.isConnected) return; $('sajPlay').innerHTML = A.paused ? ICON.play : ICON.pause; $('sajPlay').setAttribute('aria-label', A.paused ? 'වාදනය' : 'නවත්වන්න'); };
-  A.addEventListener('loadedmetadata', () => { $('sajPos').max = A.duration; tick(); });
+  const load = i => {
+    T = S.recs[i].t; mark(-1); $('sajErr').hidden = true;
+    btns.forEach((b, k) => { b.querySelector('.saj-c').textContent = mmss(T[k][0]); });
+    A.src = S.recs[i].src; setRate();
+  };
+  A.addEventListener('loadedmetadata', () => { $('sajErr').hidden = true; $('sajPos').max = A.duration; tick(); });
   A.addEventListener('timeupdate', tick);
-  A.addEventListener('play', icon); A.addEventListener('pause', icon);
-  A.addEventListener('ended', () => { if (rep && cur >= 0 && ready()) { A.currentTime = T[cur]; play(); } });
-  A.addEventListener('error', () => { if (root.isConnected) $('sajErr').hidden = !rec.t; });
-  $('sajPlay').addEventListener('click', () => { if (A.paused) { if (A.error) A.load(); $('sajErr').hidden = true; play(); } else A.pause(); });
-  $('sajBack').addEventListener('click', () => { A.currentTime = Math.max(0, A.currentTime - 5); });
+  A.addEventListener('play', () => { icon(); loop(); }); A.addEventListener('pause', icon);
+  A.addEventListener('ended', () => { if (rep && cur >= 0) { A.currentTime = T[cur][0]; play(); } });
+  A.addEventListener('error', fail);
+  $('sajPlay').addEventListener('click', () => { if (A.paused) { if (A.error) A.load(); play(); } else A.pause(); });
+  $('sajBack').addEventListener('click', () => { A.currentTime = Math.max(0, A.currentTime - 5); if (rep) mark(at(A.currentTime)); });
   $('sajPos').addEventListener('input', e => { drag = true; $('sajT').textContent = `${mmss(+e.target.value)} / ${mmss(A.duration || 0)}`; });
-  $('sajPos').addEventListener('change', e => { drag = false; cur = -1; A.currentTime = +e.target.value; });
+  $('sajPos').addEventListener('change', e => { drag = false; A.currentTime = +e.target.value; mark(at(A.currentTime)); });
   $('sajRep').addEventListener('click', e => { rep = !rep; e.currentTarget.setAttribute('aria-pressed', rep); });
-  $('sajRate').addEventListener('click', e => { rate = (rate + 1) % RATES.length; A.playbackRate = RATES[rate]; e.currentTarget.textContent = `${RATES[rate]}×`; });
-  btns.forEach((b, i) => b.addEventListener('click', () => { if (!ready()) return; A.currentTime = T[i]; mark(i); play(); }));
-  // කෙටුම්පත: තවම පළ නොකළ හඬ ගොනුව තම උපාංගයෙන් තෝරා ගැනීම
-  $('sajFile').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; $('sajErr').hidden = true; A.src = URL.createObjectURL(f); A.playbackRate = RATES[rate]; });
+  $('sajRate').addEventListener('change', setRate);
+  btns.forEach((b, i) => b.addEventListener('click', () => { A.currentTime = T[i][0]; mark(i); play(); }));
+  $('sajFile').addEventListener('change', e => { const f = e.target.files[0]; if (f) { A.src = URL.createObjectURL(f); setRate(); } });
   $('sajBy')?.addEventListener('change', e => load(+e.target.value));
-  const save = () => { store.set(SAJ_KEY(S.id, rec.by), JSON.stringify(T)); drawSync(); };
-  $('sajTap').addEventListener('click', () => { const x = Math.round(A.currentTime * 10) / 10; if (ready() || T.length && x <= T[T.length - 1]) return; T.push(x); save(); });
-  $('sajUndo').addEventListener('click', () => { T.pop(); cur = -1; save(); });
-  $('sajCopy').addEventListener('click', () => { const o = $('sajOut'); navigator.clipboard?.writeText(o.value).catch(() => { o.focus(); o.select(); }); });
+  const mean = v => { root.classList.toggle('nomean', !v); $('sajMean').setAttribute('aria-pressed', v); };
+  mean(store.get('pm-saj-mean') !== '0');
+  $('sajMean').addEventListener('click', () => { const v = root.classList.contains('nomean'); store.set('pm-saj-mean', v ? '1' : '0'); mean(v); });
+  // අකුරු ප්‍රමාණය හා පෙනුම: සැකසුම් පැනලයේ බොත්තම් ම භාවිත කරයි
+  $('sajFsUp').addEventListener('click', () => $('fsUp').click());
+  $('sajFsDown').addEventListener('click', () => $('fsDown').click());
+  $('sajTheme').addEventListener('click', () => $('themeSeg').querySelector(`[data-th=${document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'}]`).click());
   icon(); load(0);
 }
 

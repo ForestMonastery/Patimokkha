@@ -135,9 +135,9 @@ The app is a static, offline-capable (PWA) **Sinhala study app for the Bhikkhu P
 
 ### Pātimokkha recitation (සජ්ඣායනය), started 2026-12-29
 - Last nav group “පාතිමොක්ඛ සජ්ඣායනය”, one page per recording: `pageSaj(id)` / `bindSaj()` in app.js, data in `data/sajjhayana.js` (`window.SAJ`: `reciters`, `sections[].lines` = `{p, s}`, `sections[].recs` = `{by, src, t}`). Add a section: a `sections` entry, a NAV item and a `PAGES` entry. Add another monk's recording of the same text: another `recs` entry (a reciter menu then appears).
-- `recs[].t` = start second of each line. While it is `null` the page shows a draft note and a tool to set the times by ear (tap at the start of each line, copy the times, put them in `t`).
-- Audio lives in `site/audio/<reciter>/`; `tools/build.py` leaves it out of version.json and the offline ZIPs, so it plays online only. Sinhala only so far; the page is hidden in other languages.
-- Pubbakaraṇa is a draft: the text is from the Dvemātikāpāḷi and has not been checked against the recording (8:39). The recording is not in the repo until NS confirms that it may be published. Copy: `/mnt/project-files/patimokkha-app/audio/`.
+- `recs[].t` = `[start, end]` in seconds for each line, in the order of `lines`.
+- Audio lives in `site/audio/<reciter>/`; `tools/build.py` leaves it out of version.json and the offline ZIPs, and sw.js does not touch it, so it plays online only. Sinhala only so far; the page is hidden in other languages.
+- Pubbakaraṇa: 38 lines, text, meaning and whole-second times supplied by NS (2026-12-29), who also confirmed that the recording may go on the public site. 19 starts were moved by under a second to the end of a clear pause in the audio; the other 19 are as supplied. NS's spelling with ē/ō (නමෝ) is kept; only සුනාතු was corrected to සුණාතු.
 
 ## 2. Sources (uploaded by the user)
 
