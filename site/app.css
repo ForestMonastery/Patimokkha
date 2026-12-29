@@ -615,3 +615,5 @@ html:is([lang="vi"],[lang="ja"],[lang="id"],[lang="ru"]) h3.sec .tt{white-space:
 .saj-t{font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink2)}
 .saj-err{flex-basis:100%;font-size:14px;color:var(--par)}
 @media(max-width:520px){.saj-bar input{order:-1;flex-basis:100%;height:24px}.saj-t{margin-inline:auto}}
+.saj-file{display:block;margin-top:6px;font-weight:700}
+.saj-file input{display:block;max-width:100%;font:inherit;font-size:16px;font-weight:400;padding:6px 0}
