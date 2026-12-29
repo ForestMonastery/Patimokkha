@@ -242,6 +242,18 @@ const NAV = [
     ]},
     { id: 'adhikaranasamatha-uddesa', t: 'අධිකරණසමථ උද්දේසය' },
   ]},
+  { grp: 'පාතිමොක්ඛ සජ්ඣායනය', items: [
+    { id: 'sajjhayana-pubbakarana', t: 'පුබ්බකරණය' },
+    { id: 'sajjhayana-nidana', t: 'නිදානුද්දේසය' },
+    { id: 'sajjhayana-parajika', t: 'පාරාජිකුද්දේසය' },
+    { id: 'sajjhayana-sanghadisesa', t: 'සංඝාදිසේසුද්දේසය' },
+    { id: 'sajjhayana-aniyata', t: 'අනියතුද්දේසය' },
+    { id: 'sajjhayana-nissaggiya', t: 'නිස්සග්ගිය පාචිත්තියා' },
+    { id: 'sajjhayana-pacittiya', t: 'පාචිත්තියා' },
+    { id: 'sajjhayana-patidesaniya', t: 'පාටිදේසනීයා' },
+    { id: 'sajjhayana-sekhiya', t: 'සේඛියා' },
+    { id: 'sajjhayana-adhikaranasamatha', t: 'අධිකරණසමථා' },
+  ]},
 ];
 const TABS = [['story', 'කථා වස්තුව'], ['kv', 'කඞ්ඛාවිතරණී'], ['s17', 'සප්තදසාකාරය']];
 const vvTitle = P => (P && (P.vinita || []).some(g => /වින(්‍ය|ීත)වත්ථු නැත/.test(g.b))) ? 'ඇවැත් විනිශ්චය' : 'විනීතවත්ථු';
@@ -819,7 +831,100 @@ function pageAsUddesa() {
     ${src('කඞ්ඛාවිතරණී', 'Kaṅkhāvitaraṇī')}${box(T('අවසාන සටහන', 'Final note'), A.fin)}`;
 }
 
+// ───────── පාතිමොක්ඛ සජ්ඣායනය (හඬ + පාඨය + තේරුම) ─────────
+const mmss = x => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}`;
+function pageSaj(id) {
+  const S = window.SAJ.sections.find(x => x.id === id);
+  return `<div class="saj" data-saj="${id}">
+  <p class="eyebrow">පාතිමොක්ඛ සජ්ඣායනය</p>
+  <h2 class="saj-h">${esc(S.t)}</h2>
+  <div class="saj-by">${S.recs.length > 1
+    ? `<label for="sajBy">සජ්ඣායනය</label> <select id="sajBy">${S.recs.map((r, i) => `<option value="${i}">${esc(window.SAJ.reciters[r.by])}</option>`).join('')}</select>`
+    : `සජ්ඣායනය: <b>${esc(window.SAJ.reciters[S.recs[0].by])}</b>`}</div>
+  <div class="saj-tools">
+    <button type="button" id="sajMean" aria-pressed="true">සිංහල තේරුම</button>
+    <button type="button" id="sajFsDown" aria-label="අකුරු කුඩා කරන්න">අ−</button>
+    <button type="button" id="sajFsUp" aria-label="අකුරු විශාල කරන්න">අ+</button>
+    <button type="button" id="sajTheme" aria-label="ආලෝක / අඳුරු පෙනුම">◐</button>
+  </div>
+  <div class="saj-err" id="sajErr" role="alert" hidden>හඬ ගොනුව ලබාගත නොහැක. අන්තර්ජාල සම්බන්ධතාව බලන්න, නැතහොත් mp3 ගොනුව තෝරන්න.
+    <input type="file" id="sajFile" accept="audio/*,.mp3" aria-label="mp3 ගොනුව තෝරන්න"></div>
+  <ol class="saj-lines">${S.lines.map((l, i) => `<li><button type="button" class="saj-l" data-i="${i}"><span class="saj-n">${esc(l.h)}<span class="saj-c"></span></span><span class="saj-p">${esc(l.p).replace(/\n/g, '<br>')}</span><span class="saj-s">${esc(l.s)}</span></button></li>`).join('')}</ol>
+  <div class="saj-bar" role="group" aria-label="සජ්ඣායනා වාදකය">
+    <audio id="sajA" preload="metadata"></audio>
+    <button type="button" id="sajPlay" class="saj-play" aria-label="වාදනය"></button>
+    <button type="button" id="sajBack" aria-label="තත්පර 5ක් ආපසු">−5</button>
+    <input type="range" id="sajPos" min="0" max="1" step="0.1" value="0" aria-label="ස්ථානය">
+    <span class="saj-t" id="sajT">0:00</span>
+    <button type="button" id="sajRep" aria-pressed="false" aria-label="මේ පාඨය නැවත නැවත">↻</button>
+    <select id="sajRate" aria-label="වේගය"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option></select>
+  </div></div>`;
+}
+function bindSaj() {
+  const root = main.querySelector('.saj'); if (!root) return;
+  const S = window.SAJ.sections.find(x => x.id === root.dataset.saj), A = $('sajA'), btns = [...root.querySelectorAll('.saj-l')];
+  const ICON = { play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>', pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4v15H6zM14 4.5h4v15h-4z" fill="currentColor"/></svg>' };
+  let T, cur = -1, rep = false, drag = false;
+  const fail = () => { if (root.isConnected) $('sajErr').hidden = false; };
+  // pause හෝ seek නිසා වන AbortError නොසලකයි
+  const play = () => A.play().catch(e => { if (e.name !== 'AbortError') fail(); });
+  const setRate = () => { A.defaultPlaybackRate = A.playbackRate = +$('sajRate').value; };
+  const mark = i => {
+    if (i === cur) return;
+    cur = i;
+    btns.forEach((b, k) => { b.classList.toggle('on', k === i); k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); });
+    if (i >= 0 && !A.paused) btns[i].scrollIntoView({ block: btns[i].offsetHeight > innerHeight - 240 ? 'start' : 'center' });  // දිගු පාඨවල මුල පෙන්වයි
+  };
+  const at = x => T.findIndex(([a, b]) => x >= a - 0.05 && x < b - 0.05);
+  const tick = () => {
+    if (!root.isConnected) return;
+    if (rep && cur >= 0 && !A.paused && A.currentTime >= T[cur][1] - 0.05) { A.currentTime = T[cur][0]; return; }
+    if (!drag) { $('sajPos').value = A.currentTime; $('sajT').textContent = `${mmss(A.currentTime)} / ${mmss(A.duration || 0)}`; }
+    mark(at(A.currentTime));
+  };
+  // timeupdate තත්පරයට ~4 වරක් පමණි; වාදනය අතර සෑම රාමුවකම බලා highlight එක හඬ සමඟ තබයි
+  const loop = () => { if (!root.isConnected || A.paused) return; tick(); requestAnimationFrame(loop); };
+  const icon = () => { if (!root.isConnected) return; $('sajPlay').innerHTML = A.paused ? ICON.play : ICON.pause; $('sajPlay').setAttribute('aria-label', A.paused ? 'වාදනය' : 'නවත්වන්න'); };
+  const load = i => {
+    T = S.recs[i].t; mark(-1); $('sajErr').hidden = true;
+    btns.forEach((b, k) => { b.querySelector('.saj-c').textContent = mmss(T[k][0]); });
+    A.src = S.recs[i].src; setRate();
+  };
+  A.addEventListener('loadedmetadata', () => { $('sajErr').hidden = true; $('sajPos').max = A.duration; tick(); });
+  A.addEventListener('timeupdate', tick);
+  A.addEventListener('play', () => { icon(); loop(); }); A.addEventListener('pause', icon);
+  A.addEventListener('ended', () => { if (rep && cur >= 0) { A.currentTime = T[cur][0]; play(); } });
+  A.addEventListener('error', fail);
+  $('sajPlay').addEventListener('click', () => { if (A.paused) { if (A.error) A.load(); play(); } else A.pause(); });
+  $('sajBack').addEventListener('click', () => { A.currentTime = Math.max(0, A.currentTime - 5); if (rep) mark(at(A.currentTime)); });
+  $('sajPos').addEventListener('input', e => { drag = true; $('sajT').textContent = `${mmss(+e.target.value)} / ${mmss(A.duration || 0)}`; });
+  $('sajPos').addEventListener('change', e => { drag = false; A.currentTime = +e.target.value; mark(at(A.currentTime)); });
+  $('sajRep').addEventListener('click', e => { rep = !rep; e.currentTarget.setAttribute('aria-pressed', rep); });
+  $('sajRate').addEventListener('change', setRate);
+  btns.forEach((b, i) => b.addEventListener('click', () => { A.currentTime = T[i][0]; mark(i); play(); }));
+  $('sajFile').addEventListener('change', e => { const f = e.target.files[0]; if (f) { A.src = URL.createObjectURL(f); setRate(); } });
+  $('sajBy')?.addEventListener('change', e => load(+e.target.value));
+  const mean = v => { root.classList.toggle('nomean', !v); $('sajMean').setAttribute('aria-pressed', v); };
+  mean(store.get('pm-saj-mean') !== '0');
+  $('sajMean').addEventListener('click', () => { const v = root.classList.contains('nomean'); store.set('pm-saj-mean', v ? '1' : '0'); mean(v); });
+  // අකුරු ප්‍රමාණය හා පෙනුම: සැකසුම් පැනලයේ බොත්තම් ම භාවිත කරයි
+  $('sajFsUp').addEventListener('click', () => $('fsUp').click());
+  $('sajFsDown').addEventListener('click', () => $('fsDown').click());
+  $('sajTheme').addEventListener('click', () => $('themeSeg').querySelector(`[data-th=${document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'}]`).click());
+  icon(); load(0);
+}
+
 const PAGES = {
+  'sajjhayana-pubbakarana': () => pageSaj('sajjhayana-pubbakarana'),
+  'sajjhayana-nidana': () => pageSaj('sajjhayana-nidana'),
+  'sajjhayana-parajika': () => pageSaj('sajjhayana-parajika'),
+  'sajjhayana-sanghadisesa': () => pageSaj('sajjhayana-sanghadisesa'),
+  'sajjhayana-aniyata': () => pageSaj('sajjhayana-aniyata'),
+  'sajjhayana-nissaggiya': () => pageSaj('sajjhayana-nissaggiya'),
+  'sajjhayana-pacittiya': () => pageSaj('sajjhayana-pacittiya'),
+  'sajjhayana-patidesaniya': () => pageSaj('sajjhayana-patidesaniya'),
+  'sajjhayana-sekhiya': () => pageSaj('sajjhayana-sekhiya'),
+  'sajjhayana-adhikaranasamatha': () => pageSaj('sajjhayana-adhikaranasamatha'),
   'home': pageHome,
   'bahira-nidana': () => pageBN(window.BN),
   'nidana-uddesa': () => pageNid(window.NID, window.KV_N),
@@ -1085,6 +1190,7 @@ function route() {
   if (!anchor && pendingToc) { anchor = pendingToc; pendingToc = null; }
   if (main.dataset.page !== id) {
     navOpen = topOf(id);
+    main.querySelector('audio')?.pause();
     main.innerHTML = trPage(PAGES[id]());
     main.dataset.page = id;
     if (id !== 'home') store.set('pm-last', id);
@@ -1107,6 +1213,7 @@ function reveal(id) {
   el.scrollIntoView();
 }
 function bindPage() {
+  bindSaj();
   main.querySelectorAll('.tabbtn').forEach(b => b.addEventListener('click', () => { showTab(b.dataset.t); main.querySelector('.tabs').scrollIntoView(); }));
   const sm = main.querySelector('.stmode');
   if (sm) {
@@ -1145,6 +1252,7 @@ const $ = id => document.getElementById(id);
 
 // භාෂාව
 const EN = {
+  'පාතිමොක්ඛ සජ්ඣායනය': 'Pātimokkha recitation', 'පුබ්බකරණය': 'Pubbakaraṇa',
   'පාතිමොක්ඛ අධ්‍යයනය': 'Pātimokkha Study', 'කඞ්ඛාවිතරණී අට්ඨකථාව ඇසුරෙන්': 'Based on the Kaṅkhāvitaraṇī commentary',
   'සිංහල හෝ English අකුරෙන් සොයන්න': 'Search in Sinhala or English letters', 'සොයන්න': 'Search', 'සැකසුම්': 'Settings', 'පටුන': 'Contents',
   'පෙනුම': 'Appearance', 'ආලෝක': 'Light', 'අඳුරු': 'Dark', 'අකුරු ප්‍රමාණය': 'Text size', 'භාෂාව': 'Language', 'යෙදුම': 'App',

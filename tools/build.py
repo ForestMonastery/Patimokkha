@@ -10,7 +10,8 @@ for d, _, fs in os.walk(root):
     if '/tools' in d[len(root):] or '/.git' in d[len(root):]: continue
     for f in sorted(fs):
         rel = os.path.relpath(os.path.join(d, f), root).replace(os.sep, '/')
-        if rel in SKIP or rel.startswith('tools/') or f.startswith('.'): continue
+        # හඬ ගොනු විශාල බැවින් offline cache හා ZIP වලට එකතු නොවේ; අන්තර්ජාලයෙන් වාදනය වේ
+        if rel in SKIP or rel.startswith(('tools/', 'audio/')) or f.startswith('.'): continue
         files[rel] = hashlib.sha256(open(os.path.join(d, f), 'rb').read()).hexdigest()[:12]
 files = dict(sorted(files.items()))
 v = hashlib.sha256(json.dumps(files).encode()).hexdigest()[:8]

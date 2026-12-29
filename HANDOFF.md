@@ -133,6 +133,22 @@ The app is a static, offline-capable (PWA) **Sinhala study app for the Bhikkhu P
 
 ---
 
+### Pātimokkha recitation (සජ්ඣායනය), started 2026-12-29
+- Last nav group “පාතිමොක්ඛ සජ්ඣායනය”, one page per recording: `pageSaj(id)` / `bindSaj()` in app.js, data in `data/sajjhayana.js` (`window.SAJ`: `reciters`, `sections[].lines` = `{p, s}`, `sections[].recs` = `{by, src, t}`). Add a section: a `sections` entry, a NAV item and a `PAGES` entry. Add another monk's recording of the same text: another `recs` entry (a reciter menu then appears).
+- `recs[].t` = `[start, end]` in seconds for each line, in the order of `lines`.
+- Audio lives in `site/audio/<reciter>/`; `tools/build.py` leaves it out of version.json and the offline ZIPs, and sw.js does not touch it, so it plays online only. Sinhala only so far; the page is hidden in other languages.
+- Pubbakaraṇa: 38 lines, text, meaning and whole-second times supplied by NS (2026-12-29), who also confirmed that the recording may go on the public site. 19 starts were moved by under a second to the end of a clear pause in the audio; the other 19 are as supplied. NS's spelling with ē/ō (නමෝ) is kept; only සුනාතු was corrected to සුණාතු.
+- Nidānuddesa: 10 lines supplied by NS (2026-12-29); all starts match clear pauses in the audio. Corrected from the KV source: සුණාතු, සන්තී ආපත්ති, පාළි. The reciter is from the file's tags.
+- Pārājikuddesa: 8 lines supplied by NS (2026-12-29); all starts match clear pauses. Corrected from the KV source: පටිසේවෙය්‍ය, අත්තුපනායිකං, සමනුග්ගාහීයමානෝ, ධාරයාමීති.
+- Saṅghādisesuddesa (17 lines) and Aniyatuddesa (5): times, headings and meanings from NS (2026-12-29); all starts match clear pauses. NS's Pāḷi for rules 10–13 was shortened with “...”, so the Pāḷi of both sections is the KV source text converted to NS's ē/ō spelling. The full text of 10–13 fits the length of the audio at the same speed as the other rules. The meanings of SD 6–13 are the app's own (see below).
+- Nissaggiya (32 lines: opening, 30 rules, closing): times, headings and meanings from NS (2026-12-29); all starts match clear pauses. NS's Pāḷi for rules 8, 9, 10, 22, 27 and 29 was shortened, so the Pāḷi is the KV source text in NS's spelling; the full rules fit the length of the audio. Changed in rule 7: heading to තතුත්තරි, and උතුරුසළුව to තනිපට සිවුර.
+- Pācittiya (94 lines: opening, 92 rules, closing): times, headings and meanings from NS (2026-12-29); all starts match clear pauses. Many rules were shortened in NS's Pāḷi, so the Pāḷi is the KV source text in NS's spelling, with two lost spaces mended (73 උද්දිස්සමානේ න, 85 අනාපුච්ඡා විකාලේ); the third vagga is named භික්ඛුනෝවාදවග්ගෝ as NS has it (KV: ඔවාදවග්ගො). Rule 24 follows NS's text without ථේරා, which also fits the audio better. To check by ear: 80 (සංඝේ / NS සංඝිකේ), 83 (මුද්ධාභිසිත්තස්ස / NS මුද්ධාවසිත්තස්ස).
+- Pāṭidesanīya (4 rules, opening, closing): from NS (2026-12-29), all starts match clear pauses. KV Pāḷi, but rule 4 keeps NS's විහරන්තෝ, which the KV lacks and the length of the audio favours.
+- Sekhiya (75 rules, opening, closing): from NS (2026-12-29), all starts match clear pauses. KV Pāḷi, with a lost space mended in 18 and සබ්බං හත්ථං in 42 (as NS and the rule page have it; KV: සබ්බහත්ථං).
+- Adhikaraṇasamatha and the closing of the Pātimokkha: from NS (2026-12-29), all starts match clear pauses. KV Pāḷi (සත්ත අධිකරණසමථා, තස්සපාපියසිකා, එත්තකං තස්ස; NS: සත්තාධිකරණසමථා, තස්සපාපිය්‍යසිකා, එත්තකන්තස්ස) and NS's meanings. The summary and the last instruction are split into 9 and 3 lines. The sādhu line is NS's and is not in the KV.
+- Meanings (NS's decision, 2026-12-29): SD 6–13, Nissaggiya, Pācittiya, Pāṭidesanīya and Sekhiya use the final `rule.s` of `data/<rule>N.js` with bold and bracketed Pāḷi removed, plus NS's “(… වර්ගය නිමියේය.)”. If a rule's translation changes there, change it here too.
+- Long rules (NS's decision, 2026-12-29): rules of about 28 seconds or more, and SD 14, are split into sentence-sized lines. Only the first line has a heading (`h`); the others have `h: ""`. The inner times were found by matching the length of each part to the pauses in the audio; nobody has checked them by ear.
+
 ## 2. Sources (uploaded by the user)
 
 These are the VRI CST4 texts in Sinhala script, in `/mnt/project-files/uploads/hearth/`:
