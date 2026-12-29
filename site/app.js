@@ -400,7 +400,7 @@ function blocks(src) {
   return out;
 }
 
-const tableHTML = (t, cls = '') => `<div class="tbl">${t.cap ? `<p class="cap">${inline(t.cap)}</p>` : ''}<div class="scroll"><table class="${cls}"><thead><tr>${t.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map((c, i) => `<td${i === 0 && t.head[0] === '#' ? ' class="no"' : ''}>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+const tableHTML = (t, cls = '') => `<div class="tbl">${t.cap ? `<p class="cap">${inline(t.cap)}</p>` : ''}<div class="scroll"><table class="${cls}"><thead><tr>${t.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map((c, i) => `<td${i === 0 && t.head[0] === '#' ? ' class="no"' : ''}>${apTerms(inline(c))}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
 
 const paliDetails = (txt, label, ref, open, verse) => `<details class="pali"${open ? ' open' : ''}><summary>${esc(label)}${ref ? `<small>${esc(ref)}</small>` : ''}</summary><div class="palibox${verse ? ' verse' : ''}">${paliInline(txt)}</div></details>`;
 
@@ -415,7 +415,7 @@ const addMarks = h => h.replace(/\{\{a([12])\|(.+?)\}\}/g, '<mark class="add a$1
 const ruleBox = (r, en, zh, hi) => {
   const a2 = /\{\{a2/.test(r.p), L = n => zh ? `由${n ? (n === 'first' ? '第一' : '第二') : ''}随制增补之部分` : hi ? `${n ? (n === 'first' ? 'प्रथम ' : 'द्वितीय ') : ''}अनुपञ्ञत्ति (पूरक नियम) द्वारा जोड़ा गया भाग` : en ? ux(`Part added by the ${n ? n + ' ' : ''}supplementary rule`) : `${n ? (n === 'first' ? 'පළමු ' : 'දෙවන ') : ''}අනුපඤ්ඤත්තියෙන් එක් කළ කොටස`;
   const leg = /\{\{a/.test(r.p) ? `<div class="addleg">${/\{\{a1/.test(r.p) ? `<span><mark class="add a1">&nbsp;</mark> ${L(a2 ? 'first' : '')}</span>` : ''}${a2 ? `<span><mark class="add a2">&nbsp;</mark> ${L('second')}</span>` : ''}</div>` : '';
-  return `<div class="rule"><div class="lab">${esc(r.lab)}</div><div class="p">${addMarks(paliInline(r.p))}</div><div class="s">${addMarks(inline(r.s))}</div>${leg}</div>`;
+  return `<div class="rule"><div class="lab">${esc(r.lab)}</div><div class="p">${addMarks(paliInline(r.p))}</div><div class="s">${apTerms(addMarks(inline(r.s)))}</div>${leg}</div>`;
 };
 
 const legend = `<div class="legend" aria-label="වර්ණ කේත">
@@ -463,7 +463,7 @@ function pageRule(P, KV) {
   // 2. පද භාජනීය
   h += `<h3 class="sec" id="${x}-pada"><span class="n">2</span>${tr('පද භාජනීය')}</h3>${CANON}
   <div class="tbl"><table class="pada"><thead><tr><th>#</th><th>${T('පදය', 'Word', '词项', 'पद')}</th><th>${T('තේරුම', 'Meaning', '释义', 'अर्थ')}</th></tr></thead><tbody>
-  ${P.pada.map((r, i) => `<tr><td class="no">${i + 1}</td><td class="pc">${esc(pTxt(r.w))}</td><td>${r.s.split('\n').map(inline).join('<br>')}<details class="pali mini"><summary>පාළි පාඨය<small>${pTxt('පදභාජනීය')}</small></summary><div class="palibox">${paliInline(r.p)}</div></details></td></tr>`).join('')}
+  ${P.pada.map((r, i) => `<tr><td class="no">${i + 1}</td><td class="pc">${esc(pTxt(r.w))}</td><td>${apTerms(r.s.split('\n').map(inline).join('<br>'))}<details class="pali mini"><summary>පාළි පාඨය<small>${pTxt('පදභාජනීය')}</small></summary><div class="palibox">${paliInline(r.p)}</div></details></td></tr>`).join('')}
   </tbody></table></div>${P.padaSp.map(spCard).join('')}`;
 
   // 3. විනීතවත්ථු
