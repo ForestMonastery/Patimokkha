@@ -141,6 +141,7 @@ The app is a static, offline-capable (PWA) **Sinhala study app for the Bhikkhu P
 - Nidānuddesa: 10 lines supplied by NS (2026-12-29); all starts match clear pauses in the audio. Corrected from the KV source: සුණාතු, සන්තී ආපත්ති, පාළි. The reciter is from the file's tags.
 - Pārājikuddesa: 8 lines supplied by NS (2026-12-29); all starts match clear pauses. Corrected from the KV source: පටිසේවෙය්‍ය, අත්තුපනායිකං, සමනුග්ගාහීයමානෝ, ධාරයාමීති.
 - Saṅghādisesuddesa (17 lines) and Aniyatuddesa (5): times, headings and meanings from NS (2026-12-29); all starts match clear pauses. NS's Pāḷi for rules 10–13 was shortened with “...”, so the Pāḷi of both sections is the KV source text converted to NS's ē/ō spelling. The full text of 10–13 fits the length of the audio at the same speed as the other rules. NS's meanings of SD 6–13 are condensed; full ones are in `data/sanghadisesaN.js`.
+- Nissaggiya (32 lines: opening, 30 rules, closing): times, headings and meanings from NS (2026-12-29); all starts match clear pauses. NS's Pāḷi for rules 8, 9, 10, 22, 27 and 29 was shortened, so the Pāḷi is the KV source text in NS's spelling; the full rules fit the length of the audio. Changed in rule 7: heading to තතුත්තරි, and උතුරුසළුව to තනිපට සිවුර. The meanings are condensed; full ones are in `data/nissaggiyaN.js`.
 
 ## 2. Sources (uploaded by the user)
 

@@ -248,6 +248,7 @@ const NAV = [
     { id: 'sajjhayana-parajika', t: 'පාරාජිකුද්දේසය' },
     { id: 'sajjhayana-sanghadisesa', t: 'සංඝාදිසේසුද්දේසය' },
     { id: 'sajjhayana-aniyata', t: 'අනියතුද්දේසය' },
+    { id: 'sajjhayana-nissaggiya', t: 'නිස්සග්ගිය පාචිත්තියා' },
   ]},
 ];
 const TABS = [['story', 'කථා වස්තුව'], ['kv', 'කඞ්ඛාවිතරණී'], ['s17', 'සප්තදසාකාරය']];
@@ -915,6 +916,7 @@ const PAGES = {
   'sajjhayana-parajika': () => pageSaj('sajjhayana-parajika'),
   'sajjhayana-sanghadisesa': () => pageSaj('sajjhayana-sanghadisesa'),
   'sajjhayana-aniyata': () => pageSaj('sajjhayana-aniyata'),
+  'sajjhayana-nissaggiya': () => pageSaj('sajjhayana-nissaggiya'),
   'home': pageHome,
   'bahira-nidana': () => pageBN(window.BN),
   'nidana-uddesa': () => pageNid(window.NID, window.KV_N),
