@@ -242,6 +242,9 @@ const NAV = [
     ]},
     { id: 'adhikaranasamatha-uddesa', t: 'අධිකරණසමථ උද්දේසය' },
   ]},
+  { grp: 'පාතිමොක්ඛ සජ්ඣායනය', items: [
+    { id: 'sajjhayana-pubbakarana', t: 'පුබ්බකරණය' },
+  ]},
 ];
 const TABS = [['story', 'කථා වස්තුව'], ['kv', 'කඞ්ඛාවිතරණී'], ['s17', 'සප්තදසාකාරය']];
 const vvTitle = P => (P && (P.vinita || []).some(g => /වින(්‍ය|ීත)වත්ථු නැත/.test(g.b))) ? 'ඇවැත් විනිශ්චය' : 'විනීතවත්ථු';
@@ -819,7 +822,101 @@ function pageAsUddesa() {
     ${src('කඞ්ඛාවිතරණී', 'Kaṅkhāvitaraṇī')}${box(T('අවසාන සටහන', 'Final note'), A.fin)}`;
 }
 
+// ───────── පාතිමොක්ඛ සජ්ඣායනය (හඬ + පාඨය + තේරුම) ─────────
+const SAJ_KEY = (id, by) => `pm-saj-${id}-${by}`;
+const mmss = x => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}`;
+function pageSaj(id) {
+  const S = window.SAJ.sections.find(x => x.id === id);
+  return `<div class="saj" data-saj="${id}">
+  <p class="eyebrow">පාතිමොක්ඛ සජ්ඣායනය</p>
+  <h2 class="saj-h">${esc(S.t)}</h2>
+  <div class="saj-by">${S.recs.length > 1
+    ? `<label for="sajBy">සජ්ඣායනය</label> <select id="sajBy">${S.recs.map((r, i) => `<option value="${i}">${esc(window.SAJ.reciters[r.by])}</option>`).join('')}</select>`
+    : `සජ්ඣායනය: <b>${esc(window.SAJ.reciters[S.recs[0].by])}</b>`}</div>
+  <p class="saj-note" id="sajNote" hidden>කෙටුම්පත: පාඨය තවම හඬට ගළපා නැත.</p>
+  <ol class="saj-lines">${S.lines.map((l, i) => `<li><button type="button" class="saj-l" data-i="${i}"><span class="saj-p">${esc(l.p).replace(/\n/g, '<br>')}</span><span class="saj-s">${esc(l.s)}</span></button></li>`).join('')}</ol>
+  <p class="saj-src">මූලාශ්‍රය: ${esc(S.src)}</p>
+  <details class="saj-sync" id="sajSync" hidden><summary>පාඨය හඬට ගළපන්න</summary>
+    <p>හඬ වාදනය කරන්න. පහත පෙන්වන පාඨය කියන්න පටන් ගන්නා මොහොතේ ම බොත්තම ඔබන්න.</p>
+    <p class="saj-next" id="sajNext" aria-live="polite"></p>
+    <div class="saj-btns"><button type="button" id="sajTap">දැන් ආරම්භ විය</button><button type="button" id="sajUndo">අවසන් එක මකන්න</button></div>
+    <label for="sajOut">වේලාවන් (තත්පර)</label><textarea id="sajOut" readonly rows="3"></textarea>
+    <button type="button" id="sajCopy">පිටපත් කරන්න</button>
+  </details>
+  <div class="saj-bar" role="group" aria-label="සජ්ඣායනා වාදකය">
+    <audio id="sajA" preload="metadata"></audio>
+    <button type="button" id="sajPlay" class="saj-play" aria-label="වාදනය"></button>
+    <button type="button" id="sajBack" aria-label="තත්පර 5ක් ආපසු">−5</button>
+    <input type="range" id="sajPos" min="0" max="1" step="0.1" value="0" aria-label="ස්ථානය">
+    <span class="saj-t" id="sajT">0:00</span>
+    <button type="button" id="sajRep" aria-pressed="false" aria-label="මේ පාඨය නැවත නැවත">↻</button>
+    <button type="button" id="sajRate" aria-label="වේගය">1×</button>
+    <span class="saj-err" id="sajErr" role="alert" hidden>හඬ ගොනුව ලබාගත නොහැක. අන්තර්ජාල සම්බන්ධතාව බලන්න.</span>
+  </div></div>`;
+}
+function bindSaj() {
+  const root = main.querySelector('.saj'); if (!root) return;
+  const S = window.SAJ.sections.find(x => x.id === root.dataset.saj), A = $('sajA'), btns = [...root.querySelectorAll('.saj-l')];
+  const RATES = [1, 1.25, 0.75];
+  const ICON = { play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>', pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4v15H6zM14 4.5h4v15h-4z" fill="currentColor"/></svg>' };
+  let rec, T, cur = -1, rep = false, rate = 0, drag = false;
+  const ready = () => T.length === S.lines.length;
+  // play() ප්‍රතික්ෂේප වීම: pause/seek නිසා වන AbortError නොසලකයි
+  const play = () => A.play().catch(e => { if (e.name !== 'AbortError') $('sajErr').hidden = false; });
+  const mark = i => {
+    if (i === cur) return;
+    cur = i;
+    btns.forEach((b, k) => { b.classList.toggle('on', k === i); k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); });
+    if (i >= 0 && !A.paused) btns[i].scrollIntoView({ block: 'center' });
+  };
+  const at = x => { let i = -1; while (i + 1 < T.length && T[i + 1] <= x + 0.05) i++; return i; };
+  const drawSync = () => {
+    $('sajNote').hidden = $('sajSync').hidden = !!rec.t;
+    root.classList.toggle('nosync', !ready());
+    $('sajNext').textContent = ready() ? 'සියලු පාඨ ගළපා අවසන්. වේලාවන් පිටපත් කර එවන්න.' : `${T.length + 1} / ${S.lines.length}: ${S.lines[T.length].p.split('\n')[0]}`;
+    $('sajTap').disabled = ready(); $('sajUndo').disabled = !T.length;
+    $('sajOut').value = T.map(x => x.toFixed(1)).join(', ');
+  };
+  const load = i => {
+    rec = S.recs[i]; cur = -1; $('sajErr').hidden = true;
+    T = rec.t ? rec.t.slice() : [];
+    if (!rec.t) try { const v = JSON.parse(store.get(SAJ_KEY(S.id, rec.by))); if (Array.isArray(v) && v.length <= S.lines.length) T = v; } catch {}
+    btns.forEach(b => { b.classList.remove('on'); b.removeAttribute('aria-current'); });
+    A.src = rec.src; A.playbackRate = RATES[rate]; drawSync();
+  };
+  const tick = () => {
+    if (!root.isConnected) return;
+    if (!drag) $('sajPos').value = A.currentTime;
+    $('sajT').textContent = `${mmss(A.currentTime)} / ${mmss(A.duration || 0)}`;
+    if (rep && cur >= 0 && ready()) {
+      const end = T[cur + 1] ?? A.duration;
+      if (A.currentTime >= end - 0.05) { A.currentTime = T[cur]; return; }
+    }
+    mark(at(A.currentTime));
+  };
+  const icon = () => { if (!root.isConnected) return; $('sajPlay').innerHTML = A.paused ? ICON.play : ICON.pause; $('sajPlay').setAttribute('aria-label', A.paused ? 'වාදනය' : 'නවත්වන්න'); };
+  A.addEventListener('loadedmetadata', () => { $('sajPos').max = A.duration; tick(); });
+  A.addEventListener('timeupdate', tick);
+  A.addEventListener('play', icon); A.addEventListener('pause', icon);
+  A.addEventListener('ended', () => { if (rep && cur >= 0 && ready()) { A.currentTime = T[cur]; play(); } });
+  A.addEventListener('error', () => { $('sajErr').hidden = false; });
+  $('sajPlay').addEventListener('click', () => { if (A.paused) { if (A.error) A.load(); $('sajErr').hidden = true; play(); } else A.pause(); });
+  $('sajBack').addEventListener('click', () => { A.currentTime = Math.max(0, A.currentTime - 5); });
+  $('sajPos').addEventListener('input', e => { drag = true; $('sajT').textContent = `${mmss(+e.target.value)} / ${mmss(A.duration || 0)}`; });
+  $('sajPos').addEventListener('change', e => { drag = false; cur = -1; A.currentTime = +e.target.value; });
+  $('sajRep').addEventListener('click', e => { rep = !rep; e.currentTarget.setAttribute('aria-pressed', rep); });
+  $('sajRate').addEventListener('click', e => { rate = (rate + 1) % RATES.length; A.playbackRate = RATES[rate]; e.currentTarget.textContent = `${RATES[rate]}×`; });
+  btns.forEach((b, i) => b.addEventListener('click', () => { if (!ready()) return; A.currentTime = T[i]; mark(i); play(); }));
+  $('sajBy')?.addEventListener('change', e => load(+e.target.value));
+  const save = () => { store.set(SAJ_KEY(S.id, rec.by), JSON.stringify(T)); drawSync(); };
+  $('sajTap').addEventListener('click', () => { const x = Math.round(A.currentTime * 10) / 10; if (ready() || T.length && x <= T[T.length - 1]) return; T.push(x); save(); });
+  $('sajUndo').addEventListener('click', () => { T.pop(); cur = -1; save(); });
+  $('sajCopy').addEventListener('click', () => { const o = $('sajOut'); navigator.clipboard?.writeText(o.value).catch(() => { o.focus(); o.select(); }); });
+  icon(); load(0);
+}
+
 const PAGES = {
+  'sajjhayana-pubbakarana': () => pageSaj('sajjhayana-pubbakarana'),
   'home': pageHome,
   'bahira-nidana': () => pageBN(window.BN),
   'nidana-uddesa': () => pageNid(window.NID, window.KV_N),
@@ -1085,6 +1182,7 @@ function route() {
   if (!anchor && pendingToc) { anchor = pendingToc; pendingToc = null; }
   if (main.dataset.page !== id) {
     navOpen = topOf(id);
+    main.querySelector('audio')?.pause();
     main.innerHTML = trPage(PAGES[id]());
     main.dataset.page = id;
     if (id !== 'home') store.set('pm-last', id);
@@ -1107,6 +1205,7 @@ function reveal(id) {
   el.scrollIntoView();
 }
 function bindPage() {
+  bindSaj();
   main.querySelectorAll('.tabbtn').forEach(b => b.addEventListener('click', () => { showTab(b.dataset.t); main.querySelector('.tabs').scrollIntoView(); }));
   const sm = main.querySelector('.stmode');
   if (sm) {
@@ -1145,6 +1244,7 @@ const $ = id => document.getElementById(id);
 
 // භාෂාව
 const EN = {
+  'පාතිමොක්ඛ සජ්ඣායනය': 'Pātimokkha recitation', 'පුබ්බකරණය': 'Pubbakaraṇa',
   'පාතිමොක්ඛ අධ්‍යයනය': 'Pātimokkha Study', 'කඞ්ඛාවිතරණී අට්ඨකථාව ඇසුරෙන්': 'Based on the Kaṅkhāvitaraṇī commentary',
   'සිංහල හෝ English අකුරෙන් සොයන්න': 'Search in Sinhala or English letters', 'සොයන්න': 'Search', 'සැකසුම්': 'Settings', 'පටුන': 'Contents',
   'පෙනුම': 'Appearance', 'ආලෝක': 'Light', 'අඳුරු': 'Dark', 'අකුරු ප්‍රමාණය': 'Text size', 'භාෂාව': 'Language', 'යෙදුම': 'App',
