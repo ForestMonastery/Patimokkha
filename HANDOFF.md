@@ -140,6 +140,7 @@ The app is a static, offline-capable (PWA) **Sinhala study app for the Bhikkhu P
 - Pubbakaraṇa: 38 lines, text, meaning and whole-second times supplied by NS (2026-12-29), who also confirmed that the recording may go on the public site. 19 starts were moved by under a second to the end of a clear pause in the audio; the other 19 are as supplied. NS's spelling with ē/ō (නමෝ) is kept; only සුනාතු was corrected to සුණාතු.
 - Nidānuddesa: 10 lines supplied by NS (2026-12-29); all starts match clear pauses in the audio. Corrected from the KV source: සුණාතු, සන්තී ආපත්ති, පාළි. The reciter is from the file's tags.
 - Pārājikuddesa: 8 lines supplied by NS (2026-12-29); all starts match clear pauses. Corrected from the KV source: පටිසේවෙය්‍ය, අත්තුපනායිකං, සමනුග්ගාහීයමානෝ, ධාරයාමීති.
+- Saṅghādisesuddesa (17 lines) and Aniyatuddesa (5): times, headings and meanings from NS (2026-12-29); all starts match clear pauses. NS's Pāḷi for rules 10–13 was shortened with “...”, so the Pāḷi of both sections is the KV source text converted to NS's ē/ō spelling. The full text of 10–13 fits the length of the audio at the same speed as the other rules. NS's meanings of SD 6–13 are condensed; full ones are in `data/sanghadisesaN.js`.
 
 ## 2. Sources (uploaded by the user)
 

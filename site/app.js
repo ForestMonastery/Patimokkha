@@ -246,6 +246,8 @@ const NAV = [
     { id: 'sajjhayana-pubbakarana', t: 'පුබ්බකරණය' },
     { id: 'sajjhayana-nidana', t: 'නිදානුද්දේසය' },
     { id: 'sajjhayana-parajika', t: 'පාරාජිකුද්දේසය' },
+    { id: 'sajjhayana-sanghadisesa', t: 'සංඝාදිසේසුද්දේසය' },
+    { id: 'sajjhayana-aniyata', t: 'අනියතුද්දේසය' },
   ]},
 ];
 const TABS = [['story', 'කථා වස්තුව'], ['kv', 'කඞ්ඛාවිතරණී'], ['s17', 'සප්තදසාකාරය']];
@@ -866,7 +868,7 @@ function bindSaj() {
     if (i === cur) return;
     cur = i;
     btns.forEach((b, k) => { b.classList.toggle('on', k === i); k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); });
-    if (i >= 0 && !A.paused) btns[i].scrollIntoView({ block: 'center' });
+    if (i >= 0 && !A.paused) btns[i].scrollIntoView({ block: btns[i].offsetHeight > innerHeight - 240 ? 'start' : 'center' });  // දිගු පාඨවල මුල පෙන්වයි
   };
   const at = x => T.findIndex(([a, b]) => x >= a - 0.05 && x < b - 0.05);
   const tick = () => {
@@ -911,6 +913,8 @@ const PAGES = {
   'sajjhayana-pubbakarana': () => pageSaj('sajjhayana-pubbakarana'),
   'sajjhayana-nidana': () => pageSaj('sajjhayana-nidana'),
   'sajjhayana-parajika': () => pageSaj('sajjhayana-parajika'),
+  'sajjhayana-sanghadisesa': () => pageSaj('sajjhayana-sanghadisesa'),
+  'sajjhayana-aniyata': () => pageSaj('sajjhayana-aniyata'),
   'home': pageHome,
   'bahira-nidana': () => pageBN(window.BN),
   'nidana-uddesa': () => pageNid(window.NID, window.KV_N),
