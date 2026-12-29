@@ -596,7 +596,7 @@ html:is([lang="vi"],[lang="ja"],[lang="id"],[lang="ru"]) h3.sec .tt{white-space:
 .saj-l:hover{background:var(--bg2)}
 .saj-l.on{background:var(--hl-s)}
 .saj-n{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--ink2)}
-.saj-c{flex:none;font-variant-numeric:tabular-nums}
+.saj-c{flex:none;margin-inline-start:auto;font-variant-numeric:tabular-nums}
 .saj-p,.saj-s{display:block}
 .saj-p{font-family:"Noto Serif Sinhala",serif;font-weight:700;font-size:1.2em;color:var(--pali)}
 .saj-s{margin-top:4px}
