@@ -833,6 +833,40 @@ function pageAsUddesa() {
 
 // ───────── පාතිමොක්ඛ සජ්ඣායනය (හඬ + පාඨය + තේරුම) ─────────
 const mmss = x => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}`;
+// හඬ ගොනු install කරන විට නොඑයි. මාතෘකාව විවෘත කළ විට එම ගොනුව පමණක් බාගෙන 'pm-audio' cache එකේ තබයි.
+// sw.js මේ cache එක ස්පර්ශ නොකරන නිසා යෙදුම යාවත්කාලීන වූවත් එය රැඳේ.
+const SAJ_CACHE = 'pm-audio', sajJobs = new Map();
+const sajAbs = src => new URL(src, location.href.split('#')[0]).href;
+const sajSaved = async src => {
+  try { const r = await (await caches.open(SAJ_CACHE)).match(sajAbs(src)); return r ? await r.blob() : null; } catch { return null; }
+};
+// පිටුවෙන් ඉවත් වුවත් බාගැනීම දිගටම සිදු වේ; එකම ගොනුව දෙවරක් එකවර බා නොගනී
+function sajFetch(src) {
+  let job = sajJobs.get(src);
+  if (job) return job;
+  job = { pct: 0, on: null };
+  job.done = (async () => {
+    const r = await fetch(sajAbs(src));
+    if (!r.ok || /html/.test(r.headers.get('content-type') || '')) throw new Error(src);
+    const size = +r.headers.get('content-length'), rd = r.body.getReader(), parts = [];
+    for (let n = 0; ;) {
+      const { done, value } = await rd.read();
+      if (done) { if (size && n < size) throw new Error(src); break; }
+      parts.push(value); n += value.length;
+      if (size) { job.pct = Math.min(100, Math.floor(n / size * 100)); job.on?.(); }
+    }
+    const blob = new Blob(parts, { type: 'audio/mpeg' }), c = await caches.open(SAJ_CACHE);
+    await c.put(sajAbs(src), new Response(blob, { headers: { 'content-type': 'audio/mpeg' } }));
+    // දත්තවල තවදුරටත් නැති (නම වෙනස් කළ) පටිගත කිරීම් ඉවත් කරයි
+    const keep = new Set(window.SAJ.sections.flatMap(x => x.recs.map(y => sajAbs(y.src))));
+    for (const k of await c.keys()) if (!keep.has(k.url)) await c.delete(k);
+    if (matchMedia('(display-mode: standalone)').matches) navigator.storage?.persist?.().catch(() => {});
+    return blob;
+  })().finally(() => sajJobs.delete(src));
+  sajJobs.set(src, job);
+  return job;
+}
+let sajUrl = '';
 function pageSaj(id) {
   const S = window.SAJ.sections.find(x => x.id === id);
   return `<div class="saj" data-saj="${id}">
@@ -841,6 +875,7 @@ function pageSaj(id) {
   <div class="saj-by">${S.recs.length > 1
     ? `<label for="sajBy">සජ්ඣායනය</label> <select id="sajBy">${S.recs.map((r, i) => `<option value="${i}">${esc(window.SAJ.reciters[r.by])}</option>`).join('')}</select>`
     : `සජ්ඣායනය: <b>${esc(window.SAJ.reciters[S.recs[0].by])}</b>`}</div>
+  <div class="saj-save"><span id="sajSave" role="status"></span> <span id="sajPct" aria-hidden="true"></span></div>
   <div class="saj-tools">
     <button type="button" id="sajMean" aria-pressed="true">සිංහල තේරුම</button>
     <button type="button" id="sajFsDown" aria-label="අකුරු කුඩා කරන්න">අ−</button>
@@ -864,11 +899,31 @@ function bindSaj() {
   const root = main.querySelector('.saj'); if (!root) return;
   const S = window.SAJ.sections.find(x => x.id === root.dataset.saj), A = $('sajA'), btns = [...root.querySelectorAll('.saj-l')];
   const ICON = { play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>', pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4v15H6zM14 4.5h4v15h-4z" fill="currentColor"/></svg>' };
-  let T, cur = -1, rep = false, drag = false;
+  let T, cur = -1, rep = false, drag = false, src = '', saved = null, local = false, own = false, ready = Promise.resolve();
   const fail = () => { if (root.isConnected) $('sajErr').hidden = false; };
   // pause හෝ seek නිසා වන AbortError නොසලකයි
-  const play = () => A.play().catch(e => { if (e.name !== 'AbortError') fail(); });
+  const play = () => ready.then(() => { if (saved && !local) useSaved(); return A.play(); }).catch(e => { if (e.name !== 'AbortError' && !(saved && !local)) fail(); });
   const setRate = () => { A.defaultPlaybackRate = A.playbackRate = +$('sajRate').value; };
+  // save වූ පිටපතට මාරු වේ; සිටි ස්ථානය රැකේ
+  const useSaved = () => {
+    if (own) return;
+    const t = A.currentTime;
+    URL.revokeObjectURL(sajUrl); sajUrl = URL.createObjectURL(saved);
+    local = true; A.src = sajUrl; setRate();
+    if (t) A.currentTime = t;
+  };
+  const say = (m, pct = '') => { if ($('sajSave').textContent !== m) $('sajSave').textContent = m; $('sajPct').textContent = pct; };
+  const SAVED = '✓ යෙදුමේ save වී ඇත. අන්තර්ජාලය නැතිව ද අසන්න පුළුවන්.';
+  const download = () => {
+    if (saved || !window.caches || !/^https?:$/.test(location.protocol)) return;
+    const s = src, job = sajFetch(s), here = () => root.isConnected && s === src;
+    job.on = () => { if (here()) say('⬇ යෙදුමේ save වෙමින් පවතී…', `${job.pct}%`); }; job.on();
+    job.done.then(b => {
+      if (!here()) return;
+      saved = b; say(SAVED);
+      if (A.paused || A.error) useSaved();  // වාදනය වෙමින් තිබේ නම් බාධා නොකරයි
+    }, () => { if (here()) say('යෙදුමේ save කරගත නොහැකි විය. අන්තර්ජාලය ඇති විට මේ පිටුව නැවත විවෘත කරන්න.'); });
+  };
   const mark = i => {
     if (i === cur) return;
     cur = i;
@@ -888,13 +943,19 @@ function bindSaj() {
   const load = i => {
     T = S.recs[i].t; mark(-1); $('sajErr').hidden = true;
     btns.forEach((b, k) => { b.querySelector('.saj-c').textContent = mmss(T[k][0]); });
-    A.src = S.recs[i].src; setRate();
+    const s = src = S.recs[i].src; saved = null; local = own = false; say(''); A.removeAttribute('src');
+    ready = sajSaved(s).then(b => {
+      if (!root.isConnected || s !== src || own) return;
+      if (b) { saved = b; say(SAVED); useSaved(); } else { A.src = s; setRate(); download(); }
+    });
   };
   A.addEventListener('loadedmetadata', () => { $('sajErr').hidden = true; $('sajPos').max = A.duration; tick(); });
   A.addEventListener('timeupdate', tick);
   A.addEventListener('play', () => { icon(); loop(); }); A.addEventListener('pause', icon);
   A.addEventListener('ended', () => { if (rep && cur >= 0) { A.currentTime = T[cur][0]; play(); } });
-  A.addEventListener('error', fail);
+  A.addEventListener('error', () => { if (saved && !local && !own) { const on = !A.paused; useSaved(); if (on) play(); } else fail(); });
+  const online = () => { if (!root.isConnected) removeEventListener('online', online); else if (!sajJobs.has(src)) download(); };
+  addEventListener('online', online);
   $('sajPlay').addEventListener('click', () => { if (A.paused) { if (A.error) A.load(); play(); } else A.pause(); });
   $('sajBack').addEventListener('click', () => { A.currentTime = Math.max(0, A.currentTime - 5); if (rep) mark(at(A.currentTime)); });
   $('sajPos').addEventListener('input', e => { drag = true; $('sajT').textContent = `${mmss(+e.target.value)} / ${mmss(A.duration || 0)}`; });
@@ -902,7 +963,7 @@ function bindSaj() {
   $('sajRep').addEventListener('click', e => { rep = !rep; e.currentTarget.setAttribute('aria-pressed', rep); });
   $('sajRate').addEventListener('change', setRate);
   btns.forEach((b, i) => b.addEventListener('click', () => { A.currentTime = T[i][0]; mark(i); play(); }));
-  $('sajFile').addEventListener('change', e => { const f = e.target.files[0]; if (f) { A.src = URL.createObjectURL(f); setRate(); } });
+  $('sajFile').addEventListener('change', e => { const f = e.target.files[0]; if (f) { own = true; A.src = URL.createObjectURL(f); setRate(); } });
   $('sajBy')?.addEventListener('change', e => load(+e.target.value));
   const mean = v => { root.classList.toggle('nomean', !v); $('sajMean').setAttribute('aria-pressed', v); };
   mean(store.get('pm-saj-mean') !== '0');

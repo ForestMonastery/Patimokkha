@@ -588,6 +588,7 @@ html:is([lang="vi"],[lang="ja"],[lang="id"],[lang="ru"]) h3.sec .tt{white-space:
 .saj-h{margin:0 0 4px}
 .saj-by{color:var(--ink2)}
 .saj select{font:inherit;font-size:16px;max-width:100%;color:var(--ink);background:var(--bg2);border:0;border-radius:999px;height:42px;padding:0 10px}
+.saj-save{min-height:1.6em;margin-top:4px;font-size:14px;color:var(--ink2)}
 .saj-tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
 .saj-tools button{min-width:44px;height:44px;border:0;border-radius:999px;padding:0 16px;background:var(--bg2);cursor:pointer;font-size:15px}
 .saj-tools button[aria-pressed=true],.saj-bar button[aria-pressed=true]{background:var(--brand-bg);color:#fff}
