@@ -244,6 +244,7 @@ const NAV = [
   ]},
   { grp: 'පාතිමොක්ඛ සජ්ඣායනය', items: [
     { id: 'sajjhayana-pubbakarana', t: 'පුබ්බකරණය' },
+    { id: 'sajjhayana-nidana', t: 'නිදානුද්දේසය' },
   ]},
 ];
 const TABS = [['story', 'කථා වස්තුව'], ['kv', 'කඞ්ඛාවිතරණී'], ['s17', 'සප්තදසාකාරය']];
@@ -907,6 +908,7 @@ function bindSaj() {
 
 const PAGES = {
   'sajjhayana-pubbakarana': () => pageSaj('sajjhayana-pubbakarana'),
+  'sajjhayana-nidana': () => pageSaj('sajjhayana-nidana'),
   'home': pageHome,
   'bahira-nidana': () => pageBN(window.BN),
   'nidana-uddesa': () => pageNid(window.NID, window.KV_N),
