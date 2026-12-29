@@ -208,7 +208,7 @@ The s17 rows, in order: නිදාන, පුග්ගල, වත්ථු, �
 
 **Pitfall:** a `1.` list followed by a `- ` list at the same depth merges into one list, even across a blank line. Put a `### heading` or a plain paragraph between them. `pipeline/p4/chk.py` detects this.
 
-Āpatti words (පාරාජික, ථුල්ලච්චය, දුක්කට, අනාපත්ති…) are **auto-coloured** by `apTerms()`. Do not bold them for colour.
+Āpatti words (පාරාජික, සංඝාදිසේස, ථුල්ලච්චය, පාචිත්තිය `--pac`, පාටිදේසනීය `--pat`, දුක්කට, දුබ්භාසිත `--dub`, අනාපත්ති…) are **auto-coloured** by `apTerms()`; නිස්සග්ගිය පාචිත්තිය takes the pācittiya colour, and `AP_SKIP` leaves out the book title පාචිත්තියපාළි and the non-offence phrase සුභාසිත-දුබ්භාසිත. Do not bold them for colour.
 
 ### Tabs on a rule page
 1. **කථා වස්තුව**: stories (short or full switch), pada bhājanīya, vinītavatthu
