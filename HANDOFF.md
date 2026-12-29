@@ -139,6 +139,7 @@ The app is a static, offline-capable (PWA) **Sinhala study app for the Bhikkhu P
 - Audio lives in `site/audio/<reciter>/`; `tools/build.py` leaves it out of version.json and the offline ZIPs, and sw.js does not touch it, so it plays online only. Sinhala only so far; the page is hidden in other languages.
 - Pubbakaraṇa: 38 lines, text, meaning and whole-second times supplied by NS (2026-12-29), who also confirmed that the recording may go on the public site. 19 starts were moved by under a second to the end of a clear pause in the audio; the other 19 are as supplied. NS's spelling with ē/ō (නමෝ) is kept; only සුනාතු was corrected to සුණාතු.
 - Nidānuddesa: 10 lines supplied by NS (2026-12-29); all starts match clear pauses in the audio. Corrected from the KV source: සුණාතු, සන්තී ආපත්ති, පාළි. The reciter is from the file's tags.
+- Pārājikuddesa: 8 lines supplied by NS (2026-12-29); all starts match clear pauses. Corrected from the KV source: පටිසේවෙය්‍ය, අත්තුපනායිකං, සමනුග්ගාහීයමානෝ, ධාරයාමීති.
 
 ## 2. Sources (uploaded by the user)
 
