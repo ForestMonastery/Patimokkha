@@ -41,7 +41,9 @@ async function page() {
   await js(`location.hash = '#${saj}'`); await wait(4000);
   const a = await js(`const A = document.getElementById('sajA'); document.getElementById('sajPlay').click(); await new Promise(r => setTimeout(r, 3000)); const t1 = A.currentTime; A.currentTime = 30; await new Promise(r => setTimeout(r, 1500)); const x = { asked: !!document.getElementById('sajModal'), t1, t2: A.currentTime, d: A.duration, save: document.getElementById('sajSave').textContent, err: !document.getElementById('sajErr').hidden }; A.pause(); return x`);
   log('recitation plays and seeks', !a.asked && !a.err && a.t1 > 0.5 && a.t2 > 30, a); shot('4-audio');
-  await js(`document.getElementById('shareBtn').click()`); await wait(800); shot('5-share');
+  await js(`document.getElementById('shareBtn').click()`); await wait(4000);
+  log('Share opens the phone menu', /chooser|resolver/i.test(front()), front()); shot('5-menu');
+  adb('input keyevent BACK'); await wait(1500); shot('5-share');
   await js(`document.getElementById('shBt').click()`); await wait(6000);
   let f = front(); shot('6-bluetooth'); log('Bluetooth button opens', /bluetooth|settings/i.test(f), f);
   const pull = d => { sh(`adb exec-out run-as ${PKG} sh -c 'cat cache/share/*.zip' > ${out}/../s.zip; rm -rf ${out}/../${d}; unzip -q ${out}/../s.zip -d ${out}/../${d}`); return `${out}/../${d}/Patimokkha.apk`; };
@@ -63,7 +65,7 @@ async function page() {
   const LANGS = `return { lang: document.documentElement.lang, langs: PMApp.langs(), kept: localStorage['pm-langs'], h1: document.querySelector('h1').innerText, rule: !!window.P1_HI }`;
   x = await js(LANGS); log('Hindi added', x.lang === 'hi' && x.langs === 'en,hi' && x.rule, x); shot('7-hindi');
   sh('adb reverse --remove-all');
-  await js(`document.getElementById('shareBtn').click(); document.getElementById('shBt').click()`); await wait(6000);
+  await js(`document.getElementById('shareBtn').click()`); await wait(3000); adb('input keyevent BACK'); await wait(1000); await js(`document.getElementById('shBt').click()`); await wait(6000);
   const f2 = pull('z2'); log('sent file with two languages is signed', signed(f2), `${fs.statSync(f2).size - fs.statSync(f1).size} bytes more`);
   // the other phone: nothing of this app on it, no internet, only the file received
   sh(`adb uninstall ${PKG}`); sh(`adb install ${f2}`); adb(`am start -W -n ${PKG}/.MainActivity`); js = await page(); await loaded(js);
@@ -72,7 +74,7 @@ async function page() {
   await js(`document.querySelector('[data-lp=hi]').click()`); await wait(14000); js = await page(); await loaded(js); x = await js(LANGS);
   await js(`document.querySelector('#langSeg [data-lang=en]').click()`); await wait(8000); js = await page(); await loaded(js); const y = await js(LANGS);
   log('received languages work offline', x.lang === 'hi' && x.rule && y.lang === 'en', [x, y]);
-  await js(`document.getElementById('shareBtn').click(); document.getElementById('shBt').click()`); await wait(6000);
+  await js(`document.getElementById('shareBtn').click()`); await wait(3000); adb('input keyevent BACK'); await wait(1000); await js(`document.getElementById('shBt').click()`); await wait(6000);
   log('and can be sent on', sh(`cmp ${pull('z3')} ${f2} && echo same`).trim() === 'same', 'same file');
   // the released file: installs and opens offline
   sh(`adb uninstall ${PKG}`); sh(`adb install ${release}`); adb(`am start -W -n ${PKG}/.MainActivity`); await wait(9000); shot('8-release');
