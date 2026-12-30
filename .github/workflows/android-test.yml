@@ -1,6 +1,7 @@
 name: Android app test
 on:
-  workflow_dispatch:
+  push:
+    branches: ['claude/project-thread-oyzjg9']
 permissions:
   contents: read
 jobs:
