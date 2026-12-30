@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.forestmonastery.patimokkha">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- navigator.onLine සහ "online" event සඳහා -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Bluetooth යෙදුම සොයා ගැනීමට -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.SEND" />
+            <data android:mimeType="application/zip" />
+        </intent>
+    </queries>
+    <application android:label="@string/app_name" android:icon="@mipmap/icon" android:allowBackup="true" android:theme="@style/App">
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|fontScale|locale|layoutDirection">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <provider android:name=".ShareProvider" android:authorities="io.github.forestmonastery.patimokkha.share"
+            android:exported="false" android:grantUriPermissions="true" />
+    </application>
+</manifest>

@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>පාතිමොක්ඛ අධ්‍යයනය</title>
 <meta name="claude:search" content="කඞ්ඛාවිතරණී අට්ඨකථාව ඇසුරෙන් භික්ෂු ප්‍රාතිමෝක්ෂය සිංහලෙන් ඉගෙනීමට ලිපියක් ලෙස සැකසූ අධ්‍යයන වෙබ් යෙදුමකි. කථා වස්තුව, පද භාජනීය, පාළි-සිංහල වගු, ආපත්ති-අනාපත්ති වාර හා සප්තදසාකාරය මූලාශ්‍ර වර්ණ කේත සමඟ දැක්වේ. Patimokkha Vinaya study app in Sinhala.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://forestmonastery.github.io/Patimokkha/">
+<meta property="og:title" content="පාතිමොක්ඛ අධ්‍යයනය · Pātimokkha Study">
+<meta property="og:description" content="කඞ්ඛාවිතරණී අට්ඨකථාව ඇසුරෙන් භික්ඛු පාතිමොක්ඛය ඉගෙන ගන්න. Learn the Bhikkhu Pātimokkha with the Kaṅkhāvitaraṇī commentary.">
+<meta property="og:image" content="https://forestmonastery.github.io/Patimokkha/share/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#7a320a">
@@ -26,6 +34,7 @@
     <button type="button" id="hsX" class="hs-x" hidden aria-label="මකන්න" data-i18n-label="මකන්න">✕</button>
   </form>
   <button class="hbtn hs-open" id="hsOpen" aria-label="සොයන්න" data-i18n-label="සොයන්න"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></g></svg><span class="hs-lbl" data-i18n="සොයන්න">සොයන්න</span></button>
+  <button class="hbtn" id="shareBtn" aria-haspopup="dialog" aria-label="යෙදුම බෙදාගන්න" data-i18n-label="යෙදුම බෙදාගන්න" title="යෙදුම බෙදාගන්න" data-i18n-title="යෙදුම බෙදාගන්න"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.8"/><circle cx="6" cy="12" r="2.8"/><circle cx="18" cy="19" r="2.8"/><path d="m8.5 10.6 7-4.1M8.5 13.4l7 4.1"/></g></svg></button>
   <button class="hbtn gear" id="setBtn" aria-haspopup="true" aria-expanded="false" aria-label="සැකසුම්" data-i18n-label="සැකසුම්"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></g></svg></button>
 </header>
 <div class="hs-panel" id="hsPanel" hidden><div class="hs-in"><div class="hs-modes" id="hsModes" role="tablist"></div><p class="hs-meta" id="hsMeta"></p><ol class="hs-res" id="hsRes"></ol></div></div>
@@ -38,6 +47,7 @@
     <div class="seg" id="langSeg"><button data-lang="si">සිංහල</button><button data-lang="en">English</button><button data-lang="zh" lang="zh-Hans">中文</button><button data-lang="hi" lang="hi">हिन्दी</button><button data-lang="vi" lang="vi">Tiếng Việt</button><button data-lang="ja" lang="ja">日本語</button><button data-lang="id" lang="id">Indonesia</button><button data-lang="ru" lang="ru">Русский</button></div>
   </div>
   <div class="sp-sec"><div class="sp-h" data-i18n="යෙදුම">යෙදුම</div>
+    <button class="sp-item" id="shareItem"><span class="ic">↗</span><span data-i18n="යෙදුම බෙදාගන්න">යෙදුම බෙදාගන්න</span></button>
     <button class="sp-item" id="installBtn" hidden><span class="ic">⬇</span><span data-i18n="යෙදුම install කරන්න">යෙදුම install කරන්න</span></button>
     <button class="sp-item" id="installHelpBtn"><span class="ic">📱</span><span data-i18n="Install කරන ආකාරය (Android · iPhone · Windows)">Install කරන ආකාරය (Android · iPhone · Windows)</span></button>
     <a class="sp-item" id="zipLink" href="kv-study-offline.zip" download><span class="ic">🗜</span><span data-i18n="Offline ZIP ගොනුව බාගන්න">Offline ZIP ගොනුව බාගන්න</span></a>
@@ -48,6 +58,10 @@
 <div class="modal" id="installModal" hidden role="dialog" aria-modal="true" aria-labelledby="imTitle"><div class="modal-card">
   <div class="modal-hd"><h3 id="imTitle" data-i18n="යෙදුම install කරන ආකාරය">යෙදුම install කරන ආකාරය</h3><button class="modal-x" id="imClose" aria-label="වසන්න" data-i18n-label="වසන්න">✕</button></div>
   <div class="modal-bd" id="imBody"></div>
+</div></div>
+<div class="modal" id="shareModal" hidden role="dialog" aria-modal="true" aria-labelledby="shTitle"><div class="modal-card">
+  <div class="modal-hd"><h3 id="shTitle"></h3><button class="modal-x" id="shClose" aria-label="වසන්න" data-i18n-label="වසන්න">✕</button></div>
+  <div class="modal-bd" id="shBody"></div>
 </div></div>
 <div class="toast" id="toast" hidden><span id="toastMsg"></span><button id="toastBtn" hidden></button></div>
 <div class="scrim" id="scrim"></div>
