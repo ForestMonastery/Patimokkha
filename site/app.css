@@ -169,6 +169,17 @@ body.searching .hs-wrap{display:flex;position:absolute;z-index:3;top:50%;right:1
 .btn-pri{width:100%;margin-bottom:12px;padding:12px;border:0;border-radius:12px;cursor:pointer;font-weight:700;color:#fff;background:var(--brand-bg)}
 .btn-sec{width:100%;padding:12px;border:0;border-radius:12px;cursor:pointer;font-weight:700;color:var(--ink);background:var(--bg2)}
 #sajModal p{margin:4px 0 16px}
+a.btn-pri{display:block;box-sizing:border-box;text-align:center;text-decoration:none}
+.sh-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sh-grid a{padding:12px;border-radius:12px;text-align:center;font-weight:700;color:#fff;text-decoration:none}
+.sh-link{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.sh-link input{flex:1 1 250px;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);color:var(--ink);font:inherit;font-size:14px}
+.sh-link .btn-sec{flex:1 0 auto;width:auto;white-space:nowrap}
+#shareModal h4{margin:18px 0 6px;font-size:16px;color:var(--brand)}
+#shareModal p{margin:0 0 12px}
+#shareModal ol{margin:12px 0;padding-left:1.4em}
+#shareModal li{margin:4px 0}
+#shareModal .sh-note{margin:0;font-size:.9em;color:var(--ink2)}
 details.im{border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:2px 12px}
 details.im summary{cursor:pointer;font-weight:700;padding:8px 0}
 details.im ol{margin:0 0 10px;padding-left:1.3em}
@@ -582,6 +593,10 @@ html:is([lang="vi"],[lang="ja"],[lang="id"],[lang="ru"]) h3.sec .tt{white-space:
 .langpop .lp-box{background:var(--bg,#fff);color:var(--fg,#222);border-radius:14px;padding:22px 20px;max-width:420px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.35)}
 .langpop h2{font-size:1.1rem;margin:0 0 14px;text-align:center}
 .langpop .lp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#langModal{z-index:1001}
+#langModal p{margin:4px 0 16px}
+#langModal .btn-pri:disabled{opacity:.6}
+#langSeg button.dl::after,.langpop button.dl::after{content:' ⬇';font-size:.8em;opacity:.7}
 .langpop button{padding:12px 8px;font-size:1rem;border:1px solid var(--line,#c9c2b4);border-radius:10px;background:transparent;color:inherit;cursor:pointer}
 .langpop button:hover,.langpop button:focus-visible{background:var(--sd,#b8860b);color:#fff}
 

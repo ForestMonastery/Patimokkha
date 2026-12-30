@@ -837,8 +837,9 @@ const mmss = x => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2
 // sw.js මේ cache එක ස්පර්ශ නොකරන නිසා යෙදුම යාවත්කාලීන වූවත් එය රැඳේ.
 const SAJ_CACHE = 'pm-audio', sajJobs = new Map();
 const sajAbs = src => new URL(src, location.href.split('#')[0]).href;
+const sajIn = src => !!window.PMApp?.has(src);  // Android යෙදුම තුළ දැනටමත් ඇති පටිගත කිරීම්
 const sajSaved = async src => {
-  try { const r = await (await caches.open(SAJ_CACHE)).match(sajAbs(src)); return r ? await r.blob() : null; } catch { return null; }
+  try { const r = await (await caches.open(SAJ_CACHE)).match(sajAbs(src)) || (sajIn(src) ? await fetch(sajAbs(src)) : null); return r ? await r.blob() : null; } catch { return null; }
 };
 // පිටුවෙන් ඉවත් වුවත් බාගැනීම දිගටම සිදු වේ; එකම ගොනුව දෙවරක් එකවර බා නොගනී
 function sajFetch(src) {
@@ -870,7 +871,7 @@ const sajRecs = () => window.SAJ.sections.flatMap(x => x.recs);
 const sajTell = () => dispatchEvent(new Event('pm-saj'));
 const sajCan = () => !!window.caches && /^https?:$/.test(location.protocol);
 const sajMissing = async () => {
-  try { const k = new Set((await (await caches.open(SAJ_CACHE)).keys()).map(x => x.url)); return sajRecs().filter(x => !k.has(sajAbs(x.src))); } catch { return []; }
+  try { const k = new Set((await (await caches.open(SAJ_CACHE)).keys()).map(x => x.url)); return sajRecs().filter(x => !k.has(sajAbs(x.src)) && !sajIn(x.src)); } catch { return []; }
 };
 // සියල්ල එකින් එක බාගනී; විවෘත කළ එක පළමුව. නැවතුණොත් ඉතිරි ඒවා ඊළඟ වර දිගටම බාගනී ('pm-saj-all')
 const sajAll = { busy: false, err: false, left: null, src: '' };
@@ -1391,7 +1392,7 @@ const EN = {
   'පාතිමොක්ඛ අධ්‍යයනය': 'Pātimokkha Study', 'කඞ්ඛාවිතරණී අට්ඨකථාව ඇසුරෙන්': 'Based on the Kaṅkhāvitaraṇī commentary',
   'සිංහල හෝ English අකුරෙන් සොයන්න': 'Search in Sinhala or English letters', 'සොයන්න': 'Search', 'සැකසුම්': 'Settings', 'පටුන': 'Contents',
   'පෙනුම': 'Appearance', 'ආලෝක': 'Light', 'අඳුරු': 'Dark', 'අකුරු ප්‍රමාණය': 'Text size', 'භාෂාව': 'Language', 'යෙදුම': 'App',
-  'යෙදුම install කරන්න': 'Install the app', 'Install කරන ආකාරය (Android · iPhone · Windows)': 'How to install (Android · iPhone · Windows)',
+  'යෙදුම බෙදාගන්න': 'Share the app', 'යෙදුම install කරන්න': 'Install the app', 'Install කරන ආකාරය (Android · iPhone · Windows)': 'How to install (Android · iPhone · Windows)',
   'Offline ZIP ගොනුව බාගන්න': 'Download offline ZIP', 'යාවත්කාලීන පරීක්ෂා කරන්න': 'Check for updates', 'යෙදුම install කරන ආකාරය': 'How to install the app',
   'හැඳින්වීම': 'Introduction', 'භික්ඛු පාතිමොක්ඛය': 'Bhikkhu Pātimokkha', 'බාහිර නිදානය': 'Bāhira Nidāna', 'නිදාන උද්දේසය': 'Nidāna Uddesa',
   'පාරාජික උද්දේසය': 'Pārājika Uddesa', 'සංඝාදිසේස උද්දේසය': 'Saṅghādisesa Uddesa', 'අනියත උද්දේසය': 'Aniyata Uddesa', 'නිස්සග්ගිය පාචිත්තිය උද්දේසය': 'Nissaggiya Pācittiya Uddesa', 'පාචිත්තිය උද්දේසය': 'Pācittiya Uddesa',
@@ -1627,7 +1628,7 @@ const ZH = {
   'පාතිමොක්ඛ අධ්‍යයනය': '波罗提木叉研习', 'කඞ්ඛාවිතරණී අට්ඨකථාව ඇසුරෙන්': '依据《疑惑度脱》（Kaṅkhāvitaraṇī）注疏',
   'සිංහල හෝ English අකුරෙන් සොයන්න': '以中文、僧伽罗文或罗马字母搜索', 'සොයන්න': '搜索', 'සැකසුම්': '设置', 'පටුන': '目录',
   'පෙනුම': '外观', 'ආලෝක': '浅色', 'අඳුරු': '深色', 'අකුරු ප්‍රමාණය': '字号', 'භාෂාව': '语言', 'යෙදුම': '应用',
-  'යෙදුම install කරන්න': '安装应用', 'Install කරන ආකාරය (Android · iPhone · Windows)': '安装方法（Android · iPhone · Windows）',
+  'යෙදුම බෙදාගන්න': '分享应用', 'යෙදුම install කරන්න': '安装应用', 'Install කරන ආකාරය (Android · iPhone · Windows)': '安装方法（Android · iPhone · Windows）',
   'Offline ZIP ගොනුව බාගන්න': '下载离线 ZIP', 'යාවත්කාලීන පරීක්ෂා කරන්න': '检查更新', 'යෙදුම install කරන ආකාරය': '如何安装应用',
   'හැඳින්වීම': '引言', 'භික්ඛු පාතිමොක්ඛය': '比丘波罗提木叉（Bhikkhu Pātimokkha）', 'බාහිර නිදානය': '外因缘（Bāhira Nidāna）', 'නිදාන උද්දේසය': '因缘诵（Nidāna Uddesa）',
   'පාරාජික උද්දේසය': '波罗夷诵（Pārājika Uddesa）', 'සංඝාදිසේස උද්දේසය': '僧残诵（Saṅghādisesa Uddesa）',
@@ -1878,7 +1879,7 @@ const HI = {
   'පාතිමොක්ඛ අධ්‍යයනය': 'पातिमोक्ख अध्ययन', 'කඞ්ඛාවිතරණී අට්ඨකථාව ඇසුරෙන්': 'कङ्खावितरणी अट्ठकथा के आधार पर',
   'සිංහල හෝ English අකුරෙන් සොයන්න': 'हिन्दी, रोमन या सिंहल अक्षरों में खोजें', 'සොයන්න': 'खोजें', 'සැකසුම්': 'सेटिंग्स', 'පටුන': 'विषय-सूची',
   'පෙනුම': 'रूप-रंग', 'ආලෝක': 'हल्का', 'අඳුරු': 'गहरा', 'අකුරු ප්‍රමාණය': 'अक्षरों का आकार', 'භාෂාව': 'भाषा', 'යෙදුම': 'ऐप',
-  'යෙදුම install කරන්න': 'ऐप इंस्टॉल करें', 'Install කරන ආකාරය (Android · iPhone · Windows)': 'इंस्टॉल करने का तरीका (Android · iPhone · Windows)',
+  'යෙදුම බෙදාගන්න': 'ऐप साझा करें', 'යෙදුම install කරන්න': 'ऐप इंस्टॉल करें', 'Install කරන ආකාරය (Android · iPhone · Windows)': 'इंस्टॉल करने का तरीका (Android · iPhone · Windows)',
   'Offline ZIP ගොනුව බාගන්න': 'ऑफ़लाइन ZIP डाउनलोड करें', 'යාවත්කාලීන පරීක්ෂා කරන්න': 'अपडेट जाँचें', 'යෙදුම install කරන ආකාරය': 'ऐप इंस्टॉल करने का तरीका',
   'හැඳින්වීම': 'परिचय', 'භික්ඛු පාතිමොක්ඛය': 'भिक्खु पातिमोक्ख', 'බාහිර නිදානය': 'बाहिर निदान (Bāhira Nidāna)', 'නිදාන උද්දේසය': 'निदान उद्देस (Nidāna Uddesa)',
   'පාරාජික උද්දේසය': 'पाराजिक उद्देस (Pārājika Uddesa)', 'සංඝාදිසේස උද්දේසය': 'संघादिसेस उद्देस (Saṅghādisesa Uddesa)',
@@ -2136,6 +2137,7 @@ const LX = {
       'Pātimokkha Study': 'Học Pātimokkha', 'Based on the Kaṅkhāvitaraṇī commentary': 'Theo chú giải Kaṅkhāvitaraṇī',
       'Search in Sinhala or English letters': 'Tìm bằng chữ Latinh hoặc chữ Sinhala', 'Search': 'Tìm', 'Settings': 'Cài đặt', 'Contents': 'Mục lục',
       'Appearance': 'Giao diện', 'Light': 'Sáng', 'Dark': 'Tối', 'Text size': 'Cỡ chữ', 'Language': 'Ngôn ngữ', 'App': 'Ứng dụng',
+      'Share the app': "Chia sẻ ứng dụng",
       'Install the app': 'Cài đặt ứng dụng', 'How to install (Android · iPhone · Windows)': 'Cách cài đặt (Android · iPhone · Windows)',
       'Download offline ZIP': 'Tải tệp ZIP ngoại tuyến', 'Check for updates': 'Kiểm tra cập nhật', 'How to install the app': 'Cách cài đặt ứng dụng',
       'Introduction': 'Giới thiệu', 'Bhikkhu Pātimokkha': 'Bhikkhu Pātimokkha (Giới bổn Tỳ-khưu)', 'Bāhira Nidāna': 'Ngoại duyên khởi (Bāhira Nidāna)', 'Nidāna Uddesa': 'Phần Duyên khởi (Nidāna Uddesa)',
@@ -2169,6 +2171,7 @@ const LX = {
       'Part added by the supplementary rule': 'Phần thêm vào bởi điều chế định bổ sung', 'Part added by the first supplementary rule': 'Phần thêm vào bởi điều chế định bổ sung thứ nhất', 'Part added by the second supplementary rule': 'Phần thêm vào bởi điều chế định bổ sung thứ hai',
     },
     msg: { installed: 'Đã cài đặt ứng dụng.', ready: 'Sẵn sàng dùng ngoại tuyến · phiên bản ', updated: n => `Đã tải bản cập nhật (${n} phần).`, reload: 'Tải lại', uptodate: 'Ứng dụng đã là bản mới nhất.', offline: 'Ngoại tuyến: không thể kiểm tra cập nhật.', zip: 'Bản sao ngoại tuyến (ZIP).', results: n => `${n} kết quả`, none: 'Không có kết quả.' },
+    share: { t: "Chia sẻ ứng dụng", msg: "Học Pātimokkha: học Giới bổn Tỳ-khưu theo chú giải Kaṅkhāvitaraṇī.", copy: "Sao chép liên kết", copied: "Đã sao chép liên kết.", more: "Ứng dụng khác…", off: "Không cần Internet (Bluetooth)", get: "Ứng dụng Android có sẵn văn bản ({l}) và tất cả các bản tụng. Sau khi cài đặt, có thể gửi từ điện thoại này sang điện thoại khác mà không cần Internet.", dl: "Tải ứng dụng Android ({mb} MB)", steps: ["Mở tệp đã tải và cài đặt. Nếu điện thoại hỏi, hãy cho phép cài đặt từ nguồn này.", "Mở ứng dụng đã cài và chạm nút Chia sẻ này.", "Chọn “Gửi qua Bluetooth”."], ios: "iPhone và iPad không thể cài đặt khi không có Internet. Hãy gửi liên kết.", app: "Gửi ứng dụng đến điện thoại Android ở gần. Không cần Internet. Chỉ gửi các ngôn ngữ có trên điện thoại này: {l}.", bt: "Gửi qua Bluetooth", qs: "Gửi qua Quick Share hoặc ứng dụng khác", recv: ["Trên điện thoại kia, bật Bluetooth (hoặc Quick Share) và chấp nhận tệp.", "Bluetooth gửi tệp Patimokkha.zip. Mở tệp trong ứng dụng Files và giải nén.", "Chạm Patimokkha.apk để cài đặt. Nếu điện thoại hỏi, hãy cho phép cài đặt từ nguồn này."], fail: "Không thể gửi ứng dụng.", dlT: "Tải {l}?", dlP: "{l} chưa có trong ứng dụng này. Sau khi tải (khoảng {mb} MB), có thể đọc cả khi không có Internet.", dlY: "⬇ Tải xuống", dlN: "Để sau", dlB: "Đang tải…", dlF: "Không tải được. Hãy kiểm tra kết nối Internet và thử lại." },
     install: [
       ['Android (Chrome)', ['Chạm vào menu ⋮ ở góc trên bên phải.', 'Chọn “Cài đặt ứng dụng” hoặc “Thêm vào màn hình chính”.', 'Chạm “Cài đặt”. Ứng dụng sẽ xuất hiện trên màn hình chính và trong danh sách ứng dụng.']],
       ['iPhone / iPad (Safari)', ['Mở trang này bằng Safari.', 'Chạm nút Chia sẻ (⬆︎).', 'Chọn “Thêm vào MH chính” rồi chạm “Thêm”.']],
@@ -2184,6 +2187,7 @@ const LX = {
       'Pātimokkha Study': 'パーティモッカ学習', 'Based on the Kaṅkhāvitaraṇī commentary': '注釈書『カンカーヴィタラニー』に基づく',
       'Search in Sinhala or English letters': 'ローマ字またはシンハラ文字で検索', 'Search': '検索', 'Settings': '設定', 'Contents': '目次',
       'Appearance': '外観', 'Light': 'ライト', 'Dark': 'ダーク', 'Text size': '文字サイズ', 'Language': '言語', 'App': 'アプリ',
+      'Share the app': "アプリを共有",
       'Install the app': 'アプリをインストール', 'How to install (Android · iPhone · Windows)': 'インストール方法（Android · iPhone · Windows）',
       'Download offline ZIP': 'オフライン用 ZIP をダウンロード', 'Check for updates': '更新を確認', 'How to install the app': 'アプリのインストール方法',
       'Introduction': '序論', 'Bhikkhu Pātimokkha': '比丘波羅提木叉（Bhikkhu Pātimokkha）', 'Bāhira Nidāna': '外の因縁（Bāhira Nidāna）', 'Nidāna Uddesa': '序の誦出（Nidāna Uddesa）',
@@ -2217,6 +2221,7 @@ const LX = {
       'Part added by the supplementary rule': '随制によって加えられた部分', 'Part added by the first supplementary rule': '第一の随制によって加えられた部分', 'Part added by the second supplementary rule': '第二の随制によって加えられた部分',
     },
     msg: { installed: 'アプリをインストールしました。', ready: 'オフラインで利用可能 · バージョン ', updated: n => `更新をダウンロードしました（${n} 件）。`, reload: '再読み込み', uptodate: 'すでに最新です。', offline: 'オフライン：更新を確認できません。', zip: 'オフライン用コピー（ZIP）。', results: n => `${n} 件の結果`, none: '結果はありません。' },
+    share: { t: "アプリを共有", msg: "Pātimokkha 学習：Kaṅkhāvitaraṇī 註釈とともに比丘パーティモッカを学ぶ。", copy: "リンクをコピー", copied: "リンクをコピーしました。", more: "他のアプリ…", off: "インターネットなしで（Bluetooth）", get: "Android アプリには、本文（{l}）とすべての読誦の録音が入っています。インストール後は、インターネットなしでスマートフォンからスマートフォンへ送れます。", dl: "Android アプリをダウンロード（{mb} MB）", steps: ["ダウンロードしたファイルを開いてインストールします。確認が出たら、この提供元を許可してください。", "インストールしたアプリを開き、この共有ボタンを押します。", "「Bluetooth で送る」を選びます。"], ios: "iPhone と iPad はインターネットなしではインストールできません。リンクを送ってください。", app: "近くの Android スマートフォンにアプリを送ります。インターネットは不要です。このスマートフォンにある言語だけを送ります：{l}。", bt: "Bluetooth で送る", qs: "Quick Share または他のアプリで送る", recv: ["相手のスマートフォンで Bluetooth（または Quick Share）をオンにし、ファイルを受け取ります。", "Bluetooth では Patimokkha.zip が届きます。Files アプリで開いて展開します。", "Patimokkha.apk を押してインストールします。確認が出たら、この提供元を許可してください。"], fail: "アプリを送れませんでした。", dlT: "{l} をダウンロードしますか？", dlP: "{l} はまだこのアプリに入っていません。ダウンロード後（約 {mb} MB）は、インターネットなしでも読めます。", dlY: "⬇ ダウンロード", dlN: "今はしない", dlB: "ダウンロード中…", dlF: "ダウンロードできませんでした。接続を確認して、もう一度お試しください。" },
     install: [
       ['Android (Chrome)', ['右上の ⋮ メニューをタップします。', '「アプリをインストール」または「ホーム画面に追加」を選びます。', '「インストール」をタップします。アプリがホーム画面とアプリ一覧に表示されます。']],
       ['iPhone / iPad (Safari)', ['このページを Safari で開きます。', '共有（⬆︎）ボタンをタップします。', '「ホーム画面に追加」を選び、「追加」をタップします。']],
@@ -2232,6 +2237,7 @@ const LX = {
       'Pātimokkha Study': 'Studi Pātimokkha', 'Based on the Kaṅkhāvitaraṇī commentary': 'Berdasarkan kitab komentar Kaṅkhāvitaraṇī',
       'Search in Sinhala or English letters': 'Cari dengan huruf Latin atau Sinhala', 'Search': 'Cari', 'Settings': 'Pengaturan', 'Contents': 'Daftar isi',
       'Appearance': 'Tampilan', 'Light': 'Terang', 'Dark': 'Gelap', 'Text size': 'Ukuran teks', 'Language': 'Bahasa', 'App': 'Aplikasi',
+      'Share the app': "Bagikan aplikasi",
       'Install the app': 'Pasang aplikasi', 'How to install (Android · iPhone · Windows)': 'Cara memasang (Android · iPhone · Windows)',
       'Download offline ZIP': 'Unduh ZIP luring', 'Check for updates': 'Periksa pembaruan', 'How to install the app': 'Cara memasang aplikasi',
       'Introduction': 'Pendahuluan', 'Bhikkhu Pātimokkha': 'Bhikkhu Pātimokkha', 'Bāhira Nidāna': 'Bāhira Nidāna', 'Nidāna Uddesa': 'Nidāna Uddesa',
@@ -2265,6 +2271,7 @@ const LX = {
       'Part added by the supplementary rule': 'Bagian yang ditambahkan oleh aturan tambahan', 'Part added by the first supplementary rule': 'Bagian yang ditambahkan oleh aturan tambahan pertama', 'Part added by the second supplementary rule': 'Bagian yang ditambahkan oleh aturan tambahan kedua',
     },
     msg: { installed: 'Aplikasi terpasang.', ready: 'Siap dipakai luring · versi ', updated: n => `Pembaruan telah diunduh (${n} bagian).`, reload: 'Muat ulang', uptodate: 'Aplikasi sudah versi terbaru.', offline: 'Luring: tidak dapat memeriksa pembaruan.', zip: 'Salinan luring (ZIP).', results: n => `${n} hasil`, none: 'Tidak ada hasil.' },
+    share: { t: "Bagikan aplikasi", msg: "Belajar Pātimokkha: pelajari Bhikkhu Pātimokkha dengan kitab komentar Kaṅkhāvitaraṇī.", copy: "Salin tautan", copied: "Tautan disalin.", more: "Aplikasi lain…", off: "Tanpa internet (Bluetooth)", get: "Aplikasi Android berisi teks ({l}) dan semua rekaman pembacaan. Setelah terpasang, aplikasi dapat dikirim dari ponsel ke ponsel tanpa internet.", dl: "Unduh aplikasi Android ({mb} MB)", steps: ["Buka berkas yang diunduh lalu pasang. Jika ponsel bertanya, izinkan pemasangan dari sumber ini.", "Buka aplikasi yang terpasang dan ketuk tombol Bagikan ini.", "Pilih “Kirim lewat Bluetooth”."], ios: "iPhone dan iPad tidak dapat memasang aplikasi tanpa internet. Kirimkan tautannya.", app: "Kirim aplikasi ke ponsel Android di dekat Anda. Tidak perlu internet. Hanya bahasa yang ada di ponsel ini yang dikirim: {l}.", bt: "Kirim lewat Bluetooth", qs: "Kirim lewat Quick Share atau aplikasi lain", recv: ["Di ponsel penerima, aktifkan Bluetooth (atau Quick Share) dan terima berkasnya.", "Lewat Bluetooth yang diterima adalah Patimokkha.zip. Buka di aplikasi Files lalu ekstrak.", "Ketuk Patimokkha.apk untuk memasang. Jika ponsel bertanya, izinkan pemasangan dari sumber ini."], fail: "Aplikasi tidak dapat dikirim.", dlT: "Unduh {l}?", dlP: "{l} belum ada di aplikasi ini. Setelah diunduh (sekitar {mb} MB), dapat dibaca juga tanpa internet.", dlY: "⬇ Unduh", dlN: "Nanti saja", dlB: "Mengunduh…", dlF: "Unduhan gagal. Periksa koneksi internet lalu coba lagi." },
     install: [
       ['Android (Chrome)', ['Ketuk menu ⋮ di kanan atas.', 'Pilih “Instal aplikasi” atau “Tambahkan ke layar utama”.', 'Ketuk “Instal”. Aplikasi muncul di layar utama dan daftar aplikasi.']],
       ['iPhone / iPad (Safari)', ['Buka halaman ini di Safari.', 'Ketuk tombol Bagikan (⬆︎).', 'Pilih “Tambah ke Layar Utama”, lalu ketuk “Tambah”.']],
@@ -2280,6 +2287,7 @@ const LX = {
       'Pātimokkha Study': 'Изучение Патимоккхи', 'Based on the Kaṅkhāvitaraṇī commentary': 'По комментарию Kaṅkhāvitaraṇī',
       'Search in Sinhala or English letters': 'Поиск латиницей или сингальским письмом', 'Search': 'Поиск', 'Settings': 'Настройки', 'Contents': 'Содержание',
       'Appearance': 'Оформление', 'Light': 'Светлая', 'Dark': 'Тёмная', 'Text size': 'Размер текста', 'Language': 'Язык', 'App': 'Приложение',
+      'Share the app': "Поделиться приложением",
       'Install the app': 'Установить приложение', 'How to install (Android · iPhone · Windows)': 'Как установить (Android · iPhone · Windows)',
       'Download offline ZIP': 'Скачать ZIP для офлайна', 'Check for updates': 'Проверить обновления', 'How to install the app': 'Как установить приложение',
       'Introduction': 'Введение', 'Bhikkhu Pātimokkha': 'Бхиккху-патимоккха (Bhikkhu Pātimokkha)', 'Bāhira Nidāna': 'Внешнее введение (Bāhira Nidāna)', 'Nidāna Uddesa': 'Вступление (Nidāna Uddesa)',
@@ -2313,6 +2321,7 @@ const LX = {
       'Part added by the supplementary rule': 'Часть, добавленная дополнительным правилом', 'Part added by the first supplementary rule': 'Часть, добавленная первым дополнительным правилом', 'Part added by the second supplementary rule': 'Часть, добавленная вторым дополнительным правилом',
     },
     msg: { installed: 'Приложение установлено.', ready: 'Готово к работе офлайн · версия ', updated: n => `Обновление загружено (частей: ${n}).`, reload: 'Перезагрузить', uptodate: 'Установлена последняя версия.', offline: 'Нет сети: не удалось проверить обновления.', zip: 'Офлайн-копия (ZIP).', results: n => `Найдено: ${n}`, none: 'Ничего не найдено.' },
+    share: { t: "Поделиться приложением", msg: "Изучение Pātimokkha: Бхиккху-патимоккха с комментарием Kaṅkhāvitaraṇī.", copy: "Скопировать ссылку", copied: "Ссылка скопирована.", more: "Другие приложения…", off: "Без интернета (Bluetooth)", get: "В приложении для Android есть тексты ({l}) и все записи декламации. После установки его можно передавать с телефона на телефон без интернета.", dl: "Скачать приложение для Android ({mb} МБ)", steps: ["Откройте скачанный файл и установите его. Если телефон спросит, разрешите установку из этого источника.", "Откройте установленное приложение и нажмите эту кнопку «Поделиться».", "Выберите «Отправить по Bluetooth»."], ios: "На iPhone и iPad установить приложение без интернета нельзя. Отправьте ссылку.", app: "Отправьте приложение на Android-телефон рядом с вами. Интернет не нужен. Передаются только языки, которые есть на этом телефоне: {l}.", bt: "Отправить по Bluetooth", qs: "Отправить через Quick Share или другое приложение", recv: ["На другом телефоне включите Bluetooth (или Quick Share) и примите файл.", "По Bluetooth приходит Patimokkha.zip. Откройте его в приложении Files и распакуйте.", "Нажмите Patimokkha.apk, чтобы установить. Если телефон спросит, разрешите установку из этого источника."], fail: "Не удалось отправить приложение.", dlT: "Скачать {l}?", dlP: "Этого языка ({l}) пока нет в приложении. После скачивания (около {mb} МБ) его можно читать и без интернета.", dlY: "⬇ Скачать", dlN: "Не сейчас", dlB: "Скачивание…", dlF: "Не удалось скачать. Проверьте подключение к интернету и попробуйте ещё раз." },
     install: [
       ['Android (Chrome)', ['Нажмите меню ⋮ в правом верхнем углу.', 'Выберите «Установить приложение» или «Добавить на главный экран».', 'Нажмите «Установить». Приложение появится на главном экране и в списке приложений.']],
       ['iPhone / iPad (Safari)', ['Откройте эту страницу в Safari.', 'Нажмите кнопку «Поделиться» (⬆︎).', 'Выберите «На экран „Домой“» и нажмите «Добавить».']],
@@ -2336,18 +2345,69 @@ const applyLang = () => {
   document.querySelectorAll('[data-i18n-label]').forEach(e => e.setAttribute('aria-label', tr(e.dataset.i18nLabel)));
   document.querySelectorAll('[data-i18n-title]').forEach(e => e.title = tr(e.dataset.i18nTitle));
   $('langSeg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+  markLangs();
 };
-const setLang = l => { lang = l; store.set('pm-lang-chosen', '1'); window.pmAsk && window.pmAsk(); setZip(); INDEX = null; store.set('pm-lang', l); applyLang(); const p = main.dataset.page; main.dataset.page = ''; const y = scrollY; route(); if (p) scrollTo(0, y); };
+// යෙදුම තුළ ඇති භාෂා ('pm-langs'; Android යෙදුමේ නම් එයටම ඇතුළත් ඒවා ද). සිංහල සැමවිටම ඇත. sw.js බාගන්නේ මේවා පමණි.
+const savedLangs = () => [...new Set(['si', ...(store.get('pm-langs') || (store.get('pm-lang-chosen') ? lang : '')).split(','), ...(window.PMApp ? PMApp.langs().split(',') : [])])].filter(Boolean);
+const langIn = l => l === 'si' || !!document.querySelector(`script[src^="data/parajika1-${l}.js"]`);  // මේ පිටුවට පූරණය කර ඇත් ද
+const setLang = l => {
+  const all = savedLangs(); if (!all.includes(l)) all.push(l); store.set('pm-langs', all.join(','));
+  store.set('pm-lang-chosen', '1');
+  if (!langIn(l)) {  // යෙදුමේ ඇතත් මේ පිටුවේ නැත: sw.js ට දන්වා නැවුම් කරයි
+    store.set('pm-lang', l); const go = () => location.reload();
+    if (window.pmReg) swAddLang(l, all.filter(x => x !== 'si')).then(go, go); else go();
+    return;
+  }
+  lang = l; window.pmAsk && window.pmAsk(); setZip(); INDEX = null; store.set('pm-lang', l); applyLang(); const p = main.dataset.page; main.dataset.page = ''; const y = scrollY; route(); if (p) scrollTo(0, y); };
 // පළමු වරට විවෘත කළ විට භාෂාව තෝරන popup එක (සැකසුම් තුළින් පසුව වෙනස් කළ හැක)
 const LANG_CHOICES = [['si', 'සිංහල'], ['en', 'English'], ['zh', '中文'], ['hi', 'हिन्दी'], ['vi', 'Tiếng Việt'], ['ja', '日本語'], ['id', 'Bahasa Indonesia'], ['ru', 'Русский']];
 if (!store.get('pm-lang-chosen')) {
   const ov = document.createElement('div');
   ov.className = 'langpop'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
   ov.innerHTML = '<div class="lp-box"><h2>භාෂාව තෝරන්න · Choose language</h2><div class="lp-grid">' + LANG_CHOICES.map(([c, n]) => `<button type="button" data-lp="${c}">${n}</button>`).join('') + '</div></div>';
-  ov.addEventListener('click', e => { const b = e.target.closest('[data-lp]'); if (!b) return; store.set('pm-lang-chosen', '1'); setLang(b.dataset.lp); ov.remove(); });
+  ov.addEventListener('click', e => { const b = e.target.closest('[data-lp]'); if (!b) return; const l = b.dataset.lp; if (window.PMApp && !savedLangs().includes(l)) return chooseLang(l); ov.remove(); setLang(l); });
   document.body.appendChild(ov);
+  if (window.PMApp) ov.querySelectorAll('[data-lp]').forEach(b => b.classList.toggle('dl', !savedLangs().includes(b.dataset.lp)));
 }
-$('langSeg').addEventListener('click', e => { const b = e.target.closest('[data-lang]'); if (b) setLang(b.dataset.lang); });
+// තවම නැති භාෂාවක් තෝරූ විට අසා, එය බාගෙන පසුව මාරු වේ. කලින් බාගත් භාෂා රැඳේ.
+function chooseLang(l) {
+  if (savedLangs().includes(l) || window.pmReg === undefined) return setLang(l);  // ZIP පිටපත: සියල්ල ගොනුවේ ඇති දේ පමණි
+  const D = shareTxt(), nm = langNames([l]), d = document.createElement('div');
+  d.className = 'modal'; d.id = 'langModal';
+  d.innerHTML = `<div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="lmT"><div class="modal-hd"><h3 id="lmT">${esc(D.dlT.replace('{l}', nm))}</h3></div><div class="modal-bd">
+    <p id="lmP" role="status">${esc(D.dlP.replace('{l}', nm).replace('{mb}', 1))}</p>
+    <button type="button" class="btn-pri" id="lmY">${esc(D.dlY)}</button><button type="button" class="btn-sec" id="lmN">${esc(D.dlN)}</button></div></div>`;
+  const key = e => { if (e.key === 'Escape') close(); };
+  let open = true; const close = () => { open = false; d.remove(); removeEventListener('keydown', key); };
+  document.body.append(d); addEventListener('keydown', key); $('lmY').focus();
+  $('lmN').addEventListener('click', close);
+  $('lmY').addEventListener('click', async () => {
+    $('lmY').disabled = true; $('lmP').textContent = D.dlB;
+    try {
+      const reg = await window.pmReg;
+      if (!reg) { close(); return setLang(l); }  // service worker නැති තැන්වල පිටුවේම ඇත
+      if (window.PMApp) await new Promise((ok, no) => { window.pmLangDone = (x, y) => x === l && (y ? ok() : no(new Error(l))); PMApp.addLang(l); });
+      await swAddLang(l, savedLangs().filter(x => x !== 'si'), p => { if (open) $('lmP').textContent = `${D.dlB} ${p}%`; });
+      if (!open) { store.set('pm-langs', [...savedLangs(), l].join(',')); return markLangs(); }  // අතරමග වැසුවොත් මාරු නොවේ
+      store.set('pm-langs', [...savedLangs(), l].join(',')); store.set('pm-lang', l); store.set('pm-lang-chosen', '1');
+      location.reload();
+    } catch { if (open) { $('lmP').textContent = D.dlF; $('lmY').disabled = false; } }
+  });
+}
+// sw.js භාෂාවේ ගොනු සියල්ල ලබාගත් පසු පමණක් සාර්ථක වේ
+const askLangs = () => store.get('pm-lang-chosen') || window.PMApp ? savedLangs().filter(x => x !== 'si') : undefined;  // තවම තෝරා නැත්නම් sw.js කිසිවක් ඉවත් නොකරයි
+const swAddLang = async (l, have, prog) => {
+  const sw = (await navigator.serviceWorker.ready).active;
+  return new Promise((ok, no) => {
+    let h; const end = f => { clearTimeout(h); navigator.serviceWorker.removeEventListener('message', on); f(); };
+    const wait = () => { clearTimeout(h); h = setTimeout(() => end(() => no(new Error('timeout'))), 60000); };
+    const on = ({ data: m }) => { if (m.l !== l) return; if (m.type === 'langp') { wait(); prog?.(m.p); } if (m.type === 'lang') end(() => m.ok ? ok() : no(new Error(l))); };
+    navigator.serviceWorker.addEventListener('message', on); wait();
+    sw.postMessage({ type: 'check', langs: have, add: l });
+  });
+};
+const markLangs = () => $('langSeg').querySelectorAll('button').forEach(b => b.classList.toggle('dl', window.pmReg !== undefined && !!store.get('pm-lang-chosen') && !savedLangs().includes(b.dataset.lang)));
+$('langSeg').addEventListener('click', e => { const b = e.target.closest('[data-lang]'); if (b) chooseLang(b.dataset.lang); });
 
 // අකුරු ප්‍රමාණය
 let fs = +store.get('pm-fs') || 17;
@@ -2439,13 +2499,58 @@ const setZip = () => {
 };
 if (location.protocol === 'file:') $('zipLink').hidden = true; else setZip();
 
+// ───────── බෙදාගැනීම ─────────
+// link එක: WhatsApp ආදිය. අන්තර්ජාලය නැතිව: Android යෙදුම (android/) තමන්වම යවයි (window.PMApp ඇත්තේ එහි පමණි).
+const APP_URL = 'https://forestmonastery.github.io/Patimokkha/', APK_MB = 24;
+const SHARE = {
+  si: { t: "යෙදුම බෙදාගන්න", msg: "පාතිමොක්ඛ අධ්‍යයනය — කඞ්ඛාවිතරණී අට්ඨකථාව ඇසුරෙන් භික්ඛු පාතිමොක්ඛය ඉගෙන ගන්න.", copy: "Link එක copy කරන්න", copied: "Link එක copy විය.", more: "වෙනත් යෙදුම්…", off: "අන්තර්ජාලය නැතිව (Bluetooth)", get: "Android යෙදුමේ පාඨ ({l}) සහ සජ්ඣායනා සියල්ල ඇතුළත් ය. එය install කළ phone එකකින් තවත් phone එකකට අන්තර්ජාලය නැතිව යැවිය හැක.", dl: "Android යෙදුම බාගන්න (MB {mb})", steps: ["ගොනුව බාගෙන විවෘත කර install කරන්න. Phone එක අවසර ඉල්ලුවොත් “Allow from this source” දෙන්න.", "Install කළ යෙදුම විවෘත කර, මේ බෙදාගැනීමේ බොත්තම ඔබන්න.", "“Bluetooth මගින් යවන්න” තෝරන්න."], ios: "iPhone සහ iPad වලට අන්තර්ජාලය නැතිව install කළ නොහැක. ඒවාට link එක යවන්න.", app: "ළඟ ඇති Android phone එකකට යෙදුම යවන්න. අන්තර්ජාලය අවශ්‍ය නැත. මේ phone එකේ ඇති භාෂා පමණක් යයි: {l}.", bt: "Bluetooth මගින් යවන්න", qs: "Quick Share හෝ වෙනත් යෙදුමකින් යවන්න", recv: ["ලැබෙන phone එකේ Bluetooth (හෝ Quick Share) on කර, ගොනුව භාරගන්න.", "Bluetooth මගින් ලැබෙන්නේ Patimokkha.zip ය. එය Files යෙදුමෙන් විවෘත කර extract කරන්න.", "Patimokkha.apk ඔබා install කරන්න. Phone එක අවසර ඉල්ලුවොත් “Allow from this source” දෙන්න."], fail: "යෙදුම යැවිය නොහැකි විය.", dlT: "{l} බාගන්න ද?", dlP: "{l} පරිවර්තනය තවම මේ යෙදුමේ නැත. බාගත් පසු අන්තර්ජාලය නැතිව ද කියවිය හැක (MB {mb}ක් පමණ).", dlY: "⬇ බාගන්න", dlN: "එපා", dlB: "බාගනිමින්…", dlF: "බාගැනීමට නොහැකි විය. අන්තර්ජාල සම්බන්ධතාව බලා නැවත උත්සාහ කරන්න." },
+  en: { t: "Share the app", msg: "Pātimokkha Study: learn the Bhikkhu Pātimokkha with the Kaṅkhāvitaraṇī commentary.", copy: "Copy link", copied: "Link copied.", more: "Other apps…", off: "Without internet (Bluetooth)", get: "The Android app has the texts ({l}) and all the recitations inside it. Once it is installed, it can be sent from phone to phone without internet.", dl: "Download the Android app ({mb} MB)", steps: ["Open the downloaded file and install it. If the phone asks, choose “Allow from this source”.", "Open the installed app and tap this Share button.", "Choose “Send by Bluetooth”."], ios: "iPhones and iPads cannot install the app without internet. Send them the link.", app: "Send the app to an Android phone near you. No internet is needed. Only the languages on this phone are sent: {l}.", bt: "Send by Bluetooth", qs: "Send by Quick Share or another app", recv: ["On the other phone, turn on Bluetooth (or Quick Share) and accept the file.", "Bluetooth delivers Patimokkha.zip. Open it in the Files app and extract it.", "Tap Patimokkha.apk to install. If the phone asks, choose “Allow from this source”."], fail: "The app could not be sent.", dlT: "Download {l}?", dlP: "{l} is not in this app yet. After downloading (about {mb} MB) you can read it without internet too.", dlY: "⬇ Download", dlN: "Not now", dlB: "Downloading…", dlF: "The download failed. Check the internet connection and try again." },
+  zh: { t: "分享应用", msg: "Pātimokkha 学习：依据 Kaṅkhāvitaraṇī 义注学习比丘波罗提木叉。", copy: "复制链接", copied: "链接已复制。", more: "其他应用…", off: "无需网络（蓝牙）", get: "Android 应用内含文本（{l}）和全部诵戒录音。安装后，无需网络即可从一部手机发送到另一部手机。", dl: "下载 Android 应用（{mb} MB）", steps: ["打开下载的文件并安装。如手机询问，请选择“允许来自此来源的应用”。", "打开已安装的应用，点按此分享按钮。", "选择“通过蓝牙发送”。"], ios: "iPhone 和 iPad 无法在没有网络时安装，请发送链接。", app: "把应用发送到附近的 Android 手机，无需网络。只发送本手机上已有的语言：{l}。", bt: "通过蓝牙发送", qs: "通过 Quick Share 或其他应用发送", recv: ["在对方手机上打开蓝牙（或 Quick Share）并接收文件。", "蓝牙收到的是 Patimokkha.zip。请在“文件”应用中打开并解压。", "点按 Patimokkha.apk 安装。如手机询问，请选择“允许来自此来源的应用”。"], fail: "无法发送应用。", dlT: "下载{l}？", dlP: "此应用中还没有{l}。下载后（约 {mb} MB）无需网络也可阅读。", dlY: "⬇ 下载", dlN: "暂不", dlB: "正在下载…", dlF: "下载失败。请检查网络连接后重试。" },
+  hi: { t: "ऐप साझा करें", msg: "Pātimokkha अध्ययन: Kaṅkhāvitaraṇī अट्ठकथा के साथ भिक्खु पातिमोक्ख सीखें।", copy: "लिंक कॉपी करें", copied: "लिंक कॉपी हो गया।", more: "अन्य ऐप…", off: "बिना इंटरनेट (Bluetooth)", get: "Android ऐप में पाठ ({l}) और सभी रिकॉर्डिंग शामिल हैं। इंस्टॉल करने के बाद इसे बिना इंटरनेट एक फ़ोन से दूसरे फ़ोन पर भेजा जा सकता है।", dl: "Android ऐप डाउनलोड करें ({mb} MB)", steps: ["डाउनलोड की गई फ़ाइल खोलकर इंस्टॉल करें। फ़ोन पूछे तो “Allow from this source” चुनें।", "इंस्टॉल किया हुआ ऐप खोलें और यही साझा करें बटन दबाएँ।", "“Bluetooth से भेजें” चुनें।"], ios: "iPhone और iPad पर बिना इंटरनेट इंस्टॉल नहीं हो सकता। उन्हें लिंक भेजें।", app: "ऐप पास के Android फ़ोन पर भेजें। इंटरनेट की ज़रूरत नहीं है। केवल इस फ़ोन पर मौजूद भाषाएँ भेजी जाती हैं: {l}।", bt: "Bluetooth से भेजें", qs: "Quick Share या किसी अन्य ऐप से भेजें", recv: ["दूसरे फ़ोन पर Bluetooth (या Quick Share) चालू करें और फ़ाइल स्वीकार करें।", "Bluetooth से Patimokkha.zip मिलती है। उसे Files ऐप में खोलकर extract करें।", "इंस्टॉल करने के लिए Patimokkha.apk पर टैप करें। फ़ोन पूछे तो “Allow from this source” चुनें।"], fail: "ऐप भेजा नहीं जा सका।", dlT: "{l} डाउनलोड करें?", dlP: "{l} अभी इस ऐप में नहीं है। डाउनलोड (लगभग {mb} MB) के बाद इसे बिना इंटरनेट भी पढ़ा जा सकता है।", dlY: "⬇ डाउनलोड करें", dlN: "अभी नहीं", dlB: "डाउनलोड हो रहा है…", dlF: "डाउनलोड नहीं हो सका। इंटरनेट कनेक्शन जाँचकर फिर से कोशिश करें।" },
+};
+const shareTxt = () => LX[lang] && LX[lang].share || SHARE[lang] || SHARE.en;
+const langNames = a => LANG_CHOICES.filter(([c]) => a.includes(c)).map(x => x[1]).join(', ');
+const openShare = () => {
+  openSet(false); document.body.classList.remove('navopen');
+  const S = shareTxt(), app = window.PMApp, ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  const u = encodeURIComponent(APP_URL), m = encodeURIComponent(S.msg), ol = a => `<ol>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`;
+  const to = [['WhatsApp', '#1f7a4d', `https://wa.me/?text=${m}%20${u}`], ['Facebook', '#1b5fc1', `https://www.facebook.com/sharer/sharer.php?u=${u}`], ['Telegram', '#1c6f9f', `https://t.me/share/url?url=${u}&text=${m}`], ['X', '#222', `https://twitter.com/intent/tweet?text=${m}&url=${u}`]];
+  $('shTitle').textContent = S.t;
+  $('shBody').innerHTML = `<div class="sh-grid">${to.map(([n, c, h]) => `<a href="${esc(h)}" target="_blank" rel="noopener" style="background:${c}">${n}</a>`).join('')}</div>
+    <div class="sh-link"><input id="shUrl" readonly value="${APP_URL}" aria-label="Link"><button type="button" class="btn-sec" id="shCopy">${esc(S.copy)}</button></div>
+    ${app || navigator.share ? `<button type="button" class="btn-sec" id="shMore">${esc(S.more)}</button>` : ''}
+    <h4>${esc(S.off)}</h4>` + (app
+    ? `<p>${esc(S.app.replace('{l}', langNames(['si', ...app.langs().split(',')])))}</p><button type="button" class="btn-pri" id="shBt">${esc(S.bt)}</button><button type="button" class="btn-sec" id="shQs">${esc(S.qs)}</button>${ol(S.recv)}`
+    : ios ? '' : `<p>${esc(S.get.replace('{l}', langNames(['si', lang])))}</p><a class="btn-pri" href="${APP_URL}share/patimokkha${lang === 'si' ? '' : '-' + lang}.apk" download>⬇ ${esc(S.dl.replace('{mb}', APK_MB))}</a>${ol(S.steps)}`) + `<p class="sh-note">${esc(S.ios)}</p>`;
+  $('shCopy').addEventListener('click', async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(APP_URL); ok = true; } catch { $('shUrl').select(); ok = document.execCommand('copy'); }
+    if (ok) toast(S.copied, null, null, 2500);
+  });
+  $('shMore')?.addEventListener('click', () => app ? app.shareText(`${S.msg} ${APP_URL}`) : navigator.share({ title: tr('පාතිමොක්ඛ අධ්‍යයනය'), text: S.msg, url: APP_URL }).catch(() => {}));
+  window.pmShareFail = () => toast(S.fail);
+  $('shBt')?.addEventListener('click', () => app.shareApp(true));
+  $('shQs')?.addEventListener('click', () => app.shareApp(false));
+  $('shareModal').hidden = false; $('shClose').focus();
+};
+const closeShare = () => { if (!$('shareModal').hidden) { $('shareModal').hidden = true; $('shareBtn').focus(); } };
+['shareBtn', 'shareItem'].forEach(id => $(id).addEventListener('click', openShare));
+$('shClose').addEventListener('click', closeShare);
+$('shareModal').addEventListener('click', e => { if (e.target.id === 'shareModal') closeShare(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeShare(); });
+if (window.PMApp) ['installHelpBtn', 'zipLink'].forEach(id => $(id).hidden = true);
+
 // ───────── Offline හා ස්වයංක්‍රීය යාවත්කාලීන කිරීම ─────────
 const updStatus = m => $('updStatus').textContent = m;
 const fmtDate = d => new Date(d).toLocaleString(LX[lang] ? LX[lang].loc : lang === 'zh' ? 'zh-CN' : lang === 'hi' ? 'hi-IN' : lang === 'en' ? 'en-GB' : 'si-LK', { dateStyle: 'medium', timeStyle: 'short' });
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-  navigator.serviceWorker.register('sw.js').then(reg => {
+  window.pmReg = navigator.serviceWorker.register('sw.js').catch(() => null); markLangs();
+  // Android යෙදුම අලුත් කළ විට, භාවිත කරන භාෂා බෙදාගැනීම සඳහා නැවත ලබාගනී
+  if (window.PMApp) savedLangs().forEach(l => l !== 'si' && !PMApp.langs().split(',').includes(l) && PMApp.addLang(l));
+  window.pmReg.then(reg => {
+    if (!reg) throw new Error('sw');
     const sw = () => navigator.serviceWorker.controller || reg.active;
-    const ask = () => sw()?.postMessage({ type: 'check', lang }); window.pmAsk = ask;
+    const ask = () => sw()?.postMessage({ type: 'check', langs: askLangs() }); window.pmAsk = ask;
     navigator.serviceWorker.addEventListener('message', ({ data }) => {
       if (data.type === 'status') updStatus((LX[lang] ? LX[lang].msg.ready : lang === 'zh' ? '可离线使用 · 版本 ' : lang === 'hi' ? 'ऑफ़लाइन उपयोग के लिए तैयार · संस्करण ' : lang === 'en' ? 'Offline ready · version ' : 'Offline භාවිතයට සූදානම් · අනුවාදය ') + data.v + (data.t ? ` · ${fmtDate(data.t)}` : ''));
       // පිටුව විවෘත කළ විගසම යාවත්කාලීනයක් ලැබුණොත් ස්වයංක්‍රීයව නැවුම් කරයි; පසුව නම් බොත්තමක් පෙන්වයි
@@ -2460,7 +2565,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     let asked = Date.now();
     document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - asked > 60000) { asked = Date.now(); ask(); } });
     setInterval(ask, 30 * 60 * 1000);
-    $('updBtn').addEventListener('click', () => { sw() ? sw().postMessage({ type: 'check', manual: true, lang }) : reg.update(); });
+    $('updBtn').addEventListener('click', () => { sw() ? sw().postMessage({ type: 'check', manual: true, langs: askLangs() }) : reg.update(); });
   }).catch(() => { $('updBtn').hidden = true; });
 } else { $('updBtn').hidden = true; updStatus(location.protocol === 'file:' ? (LX[lang] ? LX[lang].msg.zip : lang === 'zh' ? '离线副本（ZIP）。' : lang === 'hi' ? 'ऑफ़लाइन प्रति (ZIP)।' : lang === 'en' ? 'Offline copy (ZIP).' : 'Offline පිටපත (ZIP).') : ''); }
 
