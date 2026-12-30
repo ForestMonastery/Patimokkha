@@ -133,6 +133,9 @@ The app is a static, offline-capable (PWA) **Sinhala study app for the Bhikkhu P
 
 ---
 
+### Home page cards (NS's request, 2026-12-30)
+- The progress bar and the “n / n සූදානම්” badges are gone because every rule is done. Each section card has the colour of its offence from the colour key (`UDC` in app.js): Nissaggiya and Pācittiya share one, Sekhiya has the dukkaṭa colour. Aniyata blends pārājika, saṅghādisesa and pācittiya; Adhikaraṇasamatha is grey because it is not an offence.
+
 ### Sharing and the Android app, started 2026-12-30
 - The Share button (header, and settings) opens the device's own share menu at once (`nativeShare()` in app.js; NS's decision, 2026-12-30: no separate WhatsApp, Facebook … buttons). Behind it `openShare()` leaves a small window with the link, one copy icon and sending without internet; it closes by itself after a share. A browser without a share menu shows only the window. Its texts are in `SHARE` (si, en, zh, hi) and in `LX.<lang>.share` (vi, ja, id, ru). The picture WhatsApp shows beside the link is `site/share/preview.png` (`og:` tags in index.html).
 - A web app cannot be passed on by Bluetooth, so `android/` holds a small Android app (Java, no libraries) that shows the same site from a copy inside it: Sinhala and all recitations (`site/share/patimokkha.apk`, 23 MB), plus language packs of about 1 MB each. `site/share/` is left out of version.json and the ZIPs.

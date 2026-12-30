@@ -555,6 +555,8 @@ const UDDESA = [
   ['පාරාජික', 4, 'parajika-uddesa', 4], ['සංඝාදිසේස', 13, 'sanghadisesa-uddesa', 13], ['අනියත', 2, 'aniyata-uddesa', 2], ['නිස්සග්ගිය පාචිත්තිය', 30, 'nissaggiya-uddesa', 30],
   ['පාචිත්තිය', 92, 'pacittiya-uddesa', 92], ['පාටිදේසනීය', 4, 'patidesaniya-uddesa', 4], ['සේඛියා', 75, 'sekhiya-uddesa', 75], ['අධිකරණසමථ', 7, 'adhikaranasamatha-uddesa', 7],
 ];
+// කාඩ්පතේ පාට: ඒ උද්දේසයේ ආපත්තියේ වර්ණ සංකේතය (app.css .hm-c.par …). සේඛියා = දුක්කට; අනියත = පාරාජික / සංඝාදිසේස / පාචිත්තිය
+const UDC = { 'පාරාජික': 'par', 'සංඝාදිසේස': 'sd', 'අනියත': 'ani', 'නිස්සග්ගිය පාචිත්තිය': 'pac', 'පාචිත්තිය': 'pac', 'පාටිදේසනීය': 'pat', 'සේඛියා': 'duk', 'අධිකරණසමථ': 'adh' };
 function pageHome() {
   const en = lang !== 'si', T = (si, e) => LX[lang] ? ux(e) : lang === 'zh' ? ZH_EN[e] || e : lang === 'hi' ? HI_EN[e] || e : en ? e : si;
   // සිංහල හැර අන් භාෂාවල: ඒ භාෂාවට පරිවර්තනය කළ සික්ඛාපද ගණන පමණක්
@@ -581,7 +583,7 @@ function pageHome() {
 
   ${secH(tr('භික්ඛු පාතිමොක්ඛය'), 'kv')}
   ${feat('nidana-uddesa', tr('නිදාන උද්දේසය'), T('නිදාන පාඨය සහ කඞ්ඛාවිතරණී නිදානවණ්ණනාව', 'The Nidāna text and the Kaṅkhāvitaraṇī commentary'), 'wheel')}
-  <div class="hm-grid">${uddesa.filter(u => !['sanghadisesa-uddesa', 'aniyata-uddesa'].includes(u[2]) || hasTr(NAV[1].items.find(x => x.id === u[2]))).map(u => ['nissaggiya-uddesa', 'pacittiya-uddesa', 'patidesaniya-uddesa', 'sekhiya-uddesa', 'adhikaranasamatha-uddesa'].includes(u[2]) && !hasTr(NAV[1].items.find(x => x.id === u[2])) ? u.slice(0, 2) : u).map(([n, c, id, d]) => { const ready = d > 0, inner = `<span class="hm-n">${c}</span><b>${esc(lang === 'si' ? n : lang === 'hi' ? deva(n) : UDN[n] || n)}</b><small>${T('සික්ඛාපද', 'rules')} ${c}</small><span class="hm-st${ready ? ' on' : ''}">${ready ? `${d} / ${c} ${T('සූදානම්', 'ready')}` : tr('ළඟදී')}</span>`; return id ? `<a class="hm-c${ready ? '' : ' off'}" href="#${id}">${inner}</a>` : `<div class="hm-c off">${inner}</div>`; }).join('')}</div>
+  <div class="hm-grid">${uddesa.filter(u => !['sanghadisesa-uddesa', 'aniyata-uddesa'].includes(u[2]) || hasTr(NAV[1].items.find(x => x.id === u[2]))).map(u => ['nissaggiya-uddesa', 'pacittiya-uddesa', 'patidesaniya-uddesa', 'sekhiya-uddesa', 'adhikaranasamatha-uddesa'].includes(u[2]) && !hasTr(NAV[1].items.find(x => x.id === u[2])) ? u.slice(0, 2) : u).map(([n, c, id, d]) => { const ready = d > 0, inner = `<span class="hm-n">${c}</span><b>${esc(lang === 'si' ? n : lang === 'hi' ? deva(n) : UDN[n] || n)}</b><small>${T('සික්ඛාපද', 'rules')} ${c}</small>${ready ? '' : `<span class="hm-st">${tr('ළඟදී')}</span>`}`, k = UDC[n]; return id ? `<a class="hm-c ${k}${ready ? '' : ' off'}" href="#${id}">${inner}</a>` : `<div class="hm-c off">${inner}</div>`; }).join('')}</div>
 
   ${secH(T('වර්ණ සංකේත', 'Colour key'), 'pali')}
   <div class="hm-key">
