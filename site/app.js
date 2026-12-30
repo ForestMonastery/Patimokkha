@@ -833,7 +833,7 @@ function pageAsUddesa() {
 
 // ───────── පාතිමොක්ඛ සජ්ඣායනය (හඬ + පාඨය + තේරුම) ─────────
 const mmss = x => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}`;
-// හඬ ගොනු install කරන විට නොඑයි. මාතෘකාව විවෘත කළ විට එම ගොනුව පමණක් බාගෙන 'pm-audio' cache එකේ තබයි.
+// හඬ ගොනු install කරන විට නොඑයි. සජ්ඣායනාවක් විවෘත කළ විට අසා, එකඟ වුවහොත් සියල්ල බාගෙන 'pm-audio' cache එකේ තබයි.
 // sw.js මේ cache එක ස්පර්ශ නොකරන නිසා යෙදුම යාවත්කාලීන වූවත් එය රැඳේ.
 const SAJ_CACHE = 'pm-audio', sajJobs = new Map();
 const sajAbs = src => new URL(src, location.href.split('#')[0]).href;
@@ -844,7 +844,7 @@ const sajSaved = async src => {
 function sajFetch(src) {
   let job = sajJobs.get(src);
   if (job) return job;
-  job = { pct: 0, on: null };
+  job = { pct: 0 };
   job.done = (async () => {
     const r = await fetch(sajAbs(src));
     if (!r.ok || /html/.test(r.headers.get('content-type') || '')) throw new Error(src);
@@ -853,7 +853,7 @@ function sajFetch(src) {
       const { done, value } = await rd.read();
       if (done) { if (size && n < size) throw new Error(src); break; }
       parts.push(value); n += value.length;
-      if (size) { job.pct = Math.min(100, Math.floor(n / size * 100)); job.on?.(); }
+      if (size) { job.pct = Math.min(100, Math.floor(n / size * 100)); sajTell(); }
     }
     const blob = new Blob(parts, { type: 'audio/mpeg' }), c = await caches.open(SAJ_CACHE);
     await c.put(sajAbs(src), new Response(blob, { headers: { 'content-type': 'audio/mpeg' } }));
@@ -866,6 +866,42 @@ function sajFetch(src) {
   sajJobs.set(src, job);
   return job;
 }
+const sajRecs = () => window.SAJ.sections.flatMap(x => x.recs);
+const sajTell = () => dispatchEvent(new Event('pm-saj'));
+const sajCan = () => !!window.caches && /^https?:$/.test(location.protocol);
+const sajMissing = async () => {
+  try { const k = new Set((await (await caches.open(SAJ_CACHE)).keys()).map(x => x.url)); return sajRecs().filter(x => !k.has(sajAbs(x.src))); } catch { return []; }
+};
+// සියල්ල එකින් එක බාගනී; විවෘත කළ එක පළමුව. නැවතුණොත් ඉතිරි ඒවා ඊළඟ වර දිගටම බාගනී ('pm-saj-all')
+const sajAll = { busy: false, err: false, left: null, src: '' };
+async function sajGetAll(first) {
+  if (sajAll.busy || !sajCan()) return;
+  sajAll.busy = true; sajAll.err = false; store.set('pm-saj-all', '1');
+  try {
+    for (let m; (m = await sajMissing()).length;) {
+      const x = m.find(y => y.src === first) || m[0];
+      sajAll.left = m; sajAll.src = x.src; sajTell();
+      await sajFetch(x.src).done;
+    }
+  } catch { sajAll.err = true; }
+  sajAll.left = await sajMissing(); sajAll.src = ''; sajAll.busy = false; sajTell();
+}
+const sajMB = l => Math.max(1, Math.round(l.reduce((a, x) => a + x.kb, 0) / 1000));
+function sajAsk(list, first) {
+  const d = document.createElement('div'), back = document.activeElement;
+  d.className = 'modal'; d.id = 'sajModal';
+  d.innerHTML = `<div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="sajAskT"><div class="modal-hd"><h3 id="sajAskT">සජ්ඣායනා බාගන්න ද?</h3></div><div class="modal-bd">
+    <p>සජ්ඣායනා ${list.length}ම යෙදුමට බාගෙන save කරයි (MB ${sajMB(list)}ක් පමණ). ඉන්පසු අන්තර්ජාලය නැතිව ද අසන්න පුළුවන්.</p>
+    <button type="button" class="btn-pri" id="sajYes">⬇ සියල්ල බාගන්න</button><button type="button" class="btn-sec" id="sajNo">දැන් එපා</button></div></div>`;
+  const close = () => { d.remove(); removeEventListener('keydown', key); removeEventListener('hashchange', close); back?.isConnected && back.focus(); };
+  const no = () => { sessionStorage.setItem('pm-saj-no', '1'); close(); };
+  const key = e => { if (e.key === 'Escape') no(); else if (e.key === 'Tab') { e.preventDefault(); (document.activeElement.id === 'sajYes' ? $('sajNo') : $('sajYes')).focus(); } };
+  document.body.append(d); addEventListener('keydown', key); addEventListener('hashchange', close);
+  $('sajYes').addEventListener('click', () => { close(); sajGetAll(first); });
+  $('sajNo').addEventListener('click', no);
+  d.addEventListener('click', e => { if (e.target === d) no(); });
+  $('sajYes').focus();
+}
 let sajUrl = '';
 function pageSaj(id) {
   const S = window.SAJ.sections.find(x => x.id === id);
@@ -875,7 +911,7 @@ function pageSaj(id) {
   <div class="saj-by">${S.recs.length > 1
     ? `<label for="sajBy">සජ්ඣායනය</label> <select id="sajBy">${S.recs.map((r, i) => `<option value="${i}">${esc(window.SAJ.reciters[r.by])}</option>`).join('')}</select>`
     : `සජ්ඣායනය: <b>${esc(window.SAJ.reciters[S.recs[0].by])}</b>`}</div>
-  <div class="saj-save"><span id="sajSave" role="status"></span> <span id="sajPct" aria-hidden="true"></span></div>
+  <div class="saj-save"><span id="sajSave" role="status"></span> <span id="sajPct" aria-hidden="true"></span> <button type="button" id="sajGet" hidden></button></div>
   <div class="saj-tools">
     <button type="button" id="sajMean" aria-pressed="true">සිංහල තේරුම</button>
     <button type="button" id="sajFsDown" aria-label="අකුරු කුඩා කරන්න">අ−</button>
@@ -912,18 +948,36 @@ function bindSaj() {
     local = true; A.src = sajUrl; setRate();
     if (t) A.currentTime = t;
   };
-  const say = (m, pct = '') => { if ($('sajSave').textContent !== m) $('sajSave').textContent = m; $('sajPct').textContent = pct; };
-  const SAVED = '✓ යෙදුමේ save වී ඇත. අන්තර්ජාලය නැතිව ද අසන්න පුළුවන්.';
-  const download = () => {
-    if (saved || !window.caches || !/^https?:$/.test(location.protocol)) return;
-    const s = src, job = sajFetch(s), here = () => root.isConnected && s === src;
-    job.on = () => { if (here()) say('⬇ යෙදුමේ save වෙමින් පවතී…', `${job.pct}%`); }; job.on();
-    job.done.then(b => {
-      if (!here()) return;
-      saved = b; say(SAVED);
-      if (A.paused || A.error) useSaved();  // වාදනය වෙමින් තිබේ නම් බාධා නොකරයි
-    }, () => { if (here()) say('යෙදුමේ save කරගත නොහැකි විය. අන්තර්ජාලය ඇති විට මේ පිටුව නැවත විවෘත කරන්න.'); });
+  const say = (m, pct = '', btn = '') => {
+    if ($('sajSave').textContent !== m) $('sajSave').textContent = m;
+    $('sajPct').textContent = pct; $('sajGet').textContent = btn; $('sajGet').hidden = !btn;
   };
+  // බාගැනීමේ තත්ත්වය පෙන්වයි; මේ පිටුවේ හඬ save වූ වහාම එයට මාරු වේ
+  const state = async () => {
+    if (!root.isConnected) return removeEventListener('pm-saj', state);
+    if (!sajCan()) return;
+    const s = src, all = sajRecs().length, left = sajAll.busy && sajAll.left || await sajMissing();
+    if (!root.isConnected || s !== src) return;
+    if (!saved && !left.some(x => x.src === s)) {
+      const b = await sajSaved(s);
+      if (!root.isConnected || s !== src) return;
+      if (b && !saved) { saved = b; if (A.paused || A.error) useSaved(); }  // වාදනය වෙමින් තිබේ නම් බාධා නොකරයි
+    }
+    if (sajAll.busy) say(`⬇ සජ්ඣායනා save වෙමින් පවතී: ${all}න් ${all - left.length}ක් අවසන්.`, `${sajJobs.get(sajAll.src)?.pct ?? 0}%`);
+    else if (!left.length) say(`✓ සජ්ඣායනා ${all}ම යෙදුමේ save වී ඇත. අන්තර්ජාලය නැතිව ද අසන්න පුළුවන්.`);
+    else if (sajAll.err) say(`බාගැනීම නැවතුණි: ${all}න් ${all - left.length}ක් save වී ඇත. අන්තර්ජාලය ලැබුණු විට ඉතිරිය බාගනී.`, '', 'නැවත උත්සාහ කරන්න');
+    else say(saved ? '✓ මෙය යෙදුමේ save වී ඇත.' : '', '', `⬇ සියල්ල බාගන්න (MB ${sajMB(left)})`);
+  };
+  // පෙර එකඟ වී ඇත්නම් ඉතිරි ඒවා නොඅසා බාගනී; නැතිනම් අසයි ("දැන් එපා" කීවොත් යෙදුම නැවත විවෘත කරන තුරු නොඅසයි)
+  const offer = async () => {
+    await state();
+    const left = await sajMissing();
+    if (!root.isConnected || !sajCan() || !left.length || sajAll.busy || $('sajModal')) return;
+    if (store.get('pm-saj-all')) sajGetAll(src);
+    else if (navigator.onLine && !sessionStorage.getItem('pm-saj-no')) sajAsk(left, src);
+  };
+  addEventListener('pm-saj', state);
+  $('sajGet').addEventListener('click', () => sajGetAll(src));
   const mark = i => {
     if (i === cur) return;
     cur = i;
@@ -943,10 +997,11 @@ function bindSaj() {
   const load = i => {
     T = S.recs[i].t; mark(-1); $('sajErr').hidden = true;
     btns.forEach((b, k) => { b.querySelector('.saj-c').textContent = mmss(T[k][0]); });
-    const s = src = S.recs[i].src; saved = null; local = own = false; say(''); A.removeAttribute('src');
+    const s = src = S.recs[i].src; saved = null; local = own = false; A.removeAttribute('src');
     ready = sajSaved(s).then(b => {
       if (!root.isConnected || s !== src || own) return;
-      if (b) { saved = b; say(SAVED); useSaved(); } else { A.src = s; setRate(); download(); }
+      if (b) { saved = b; useSaved(); } else { A.src = s; setRate(); }
+      offer();
     });
   };
   A.addEventListener('loadedmetadata', () => { $('sajErr').hidden = true; $('sajPos').max = A.duration; tick(); });
@@ -954,7 +1009,7 @@ function bindSaj() {
   A.addEventListener('play', () => { icon(); loop(); }); A.addEventListener('pause', icon);
   A.addEventListener('ended', () => { if (rep && cur >= 0) { A.currentTime = T[cur][0]; play(); } });
   A.addEventListener('error', () => { if (saved && !local && !own) { const on = !A.paused; useSaved(); if (on) play(); } else fail(); });
-  const online = () => { if (!root.isConnected) removeEventListener('online', online); else if (!sajJobs.has(src)) download(); };
+  const online = () => { if (!root.isConnected) removeEventListener('online', online); else if (store.get('pm-saj-all')) sajGetAll(src); };
   addEventListener('online', online);
   $('sajPlay').addEventListener('click', () => { if (A.paused) { if (A.error) A.load(); play(); } else A.pause(); });
   $('sajBack').addEventListener('click', () => { A.currentTime = Math.max(0, A.currentTime - 5); if (rep) mark(at(A.currentTime)); });
