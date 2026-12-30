@@ -92,7 +92,7 @@ let rpSel = null;  // phone එකේ බොත්තම ඔබන විට ත
 document.addEventListener('selectionchange', () => {
   const s = getSelection(), t = rpClean(String(s)), n = s.anchorNode && (s.anchorNode.nodeType === 1 ? s.anchorNode : s.anchorNode.parentElement);
   if (t.length > 1 && n && main.contains(n)) rpSel = { el: n.closest(RP_BLOCK) || n, t, page: main.dataset.page };
-  else if (rpSel && !t) rpSel.gone ??= Date.now();
+  else if (rpSel && !t) rpSel.gone = rpSel.gone || Date.now();
 });
 const rpPick = on => { document.body.classList.toggle('rp-pick', on); $('repBar').hidden = !on; if (on) { rpClose(); document.body.classList.remove('navopen'); closeSearch(); $('repStop').focus({ preventScroll: true }); } };
 main.addEventListener('click', e => {
@@ -135,7 +135,7 @@ const rpOpen = at => {
   $('repOther')?.addEventListener('click', () => rpPick(true));
   $('repNote').addEventListener('input', e => { rpDraft = e.target.value; e.target.setCustomValidity(''); });
   $('repForm').addEventListener('submit', rpSubmit);
-  $('repModal').hidden = false; $('repNote').focus({ preventScroll: true });
+  $('repModal').hidden = false; document.body.classList.add('rp-on'); $('repNote').focus({ preventScroll: true });
 };
 const rpSubmit = async e => {
   e.preventDefault();
@@ -152,7 +152,7 @@ const rpSubmit = async e => {
   if (ok && !rpAll().length) { rpClose(); return toast(RP.sent); }
   $('repBody').innerHTML = `<p class="rp-ok" role="status">${SH_ICO.ok}<span>${esc(ok ? RP.sent : RP.saved)}</span></p><div id="repList"></div>`; rpList();
 };
-const rpClose = () => { if (!$('repModal').hidden) { $('repModal').hidden = true; $('repBtn').focus({ preventScroll: true }); } };
+const rpClose = () => { if (!$('repModal').hidden) { $('repModal').hidden = true; document.body.classList.remove('rp-on'); $('repBtn').focus({ preventScroll: true }); } };
 
 const rpLabels = () => {
   RP = RP_ALL[PM.lang];

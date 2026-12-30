@@ -685,4 +685,4 @@ html:not([lang="si"]) .saj-p{font-family:inherit}
 .rp-later .btn-pri:last-child{margin-bottom:0}
 .rp-n{margin-left:auto;min-width:22px;padding:1px 6px;border-radius:999px;text-align:center;font-size:13px;color:#fff;background:var(--brand-bg)}
 @media print{.rp-fab,.rp-bar{display:none}}
-body:has(#repModal:not([hidden])) .toast,.rp-pick .toast{bottom:auto;top:calc(12px + env(safe-area-inset-top))}
+.rp-on .toast,.rp-pick .toast{bottom:auto;top:calc(12px + env(safe-area-inset-top))}
