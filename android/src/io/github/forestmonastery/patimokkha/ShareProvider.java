@@ -20,11 +20,11 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
 /** Hands this app's own APK to other apps: as Patimokkha.apk, or inside Patimokkha.zip because
- *  Android's Bluetooth receiver takes .zip files but refuses .apk files. */
+ *  Android's Bluetooth receiver takes .zip files but refuses .apk files. Also hands over the file of error reports. */
 public class ShareProvider extends ContentProvider {
     static final String BASE = "content://io.github.forestmonastery.patimokkha.share/";
     static final String APK = "Patimokkha.apk", ZIP = "Patimokkha.zip";
-    static final String APK_TYPE = "application/vnd.android.package-archive", ZIP_TYPE = "application/zip";
+    static final String APK_TYPE = "application/vnd.android.package-archive", ZIP_TYPE = "application/zip", REPORT_TYPE = "text/html";
 
     static File apk(Context c) { return new File(c.getApplicationInfo().sourceDir); }
     private static File made(Context c, String name) { return new File(new File(c.getCacheDir(), "share"), name); }
@@ -53,6 +53,21 @@ public class ShareProvider extends ContentProvider {
         if (!part.renameTo(out)) throw new IOException("rename");
     }
 
+    private static File reports(Context c) { return new File(c.getCacheDir(), "reports"); }
+    private static boolean isReport(String n) { return n != null && n.matches("patimokkha-waradi-[0-9-]+\\.html"); }
+
+    /** Keeps the reports as a file (only the newest one) and returns its address for other apps. */
+    static Uri report(Context c, String name, String text) throws IOException {
+        if (!isReport(name)) throw new IOException("name");
+        File dir = reports(c);
+        File[] old = dir.listFiles();
+        if (old != null) for (File f : old) f.delete();
+        dir.mkdirs();
+        OutputStream o = new FileOutputStream(new File(dir, name));
+        try { o.write(text.getBytes("UTF-8")); } finally { o.close(); }
+        return Uri.parse(BASE + name);
+    }
+
     static void copy(InputStream in, OutputStream out) throws IOException {
         byte[] b = new byte[65536];
         for (int n; (n = in.read(b)) > 0;) out.write(b, 0, n);
@@ -60,12 +75,12 @@ public class ShareProvider extends ContentProvider {
 
     private File file(Uri uri) {
         String n = uri.getLastPathSegment();
-        return APK.equals(n) || ZIP.equals(n) ? made(getContext(), n) : null;
+        return APK.equals(n) || ZIP.equals(n) ? made(getContext(), n) : isReport(n) ? new File(reports(getContext()), n) : null;
     }
 
     @Override public boolean onCreate() { return true; }
 
-    @Override public String getType(Uri uri) { return ZIP.equals(uri.getLastPathSegment()) ? ZIP_TYPE : APK_TYPE; }
+    @Override public String getType(Uri uri) { String n = uri.getLastPathSegment(); return ZIP.equals(n) ? ZIP_TYPE : isReport(n) ? REPORT_TYPE : APK_TYPE; }
 
     @Override public ParcelFileDescriptor openFile(Uri uri, String mode) throws FileNotFoundException {
         File f = file(uri);

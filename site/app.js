@@ -1320,7 +1320,8 @@ function drawNav(cur) {
 
 let spy;
 function route() {
-  let id = location.hash.slice(1) || 'home';
+  let [id, at] = location.hash.slice(1).split('~');  // #පිටුව~තැන (වැරදි වාර්තාවල link)
+  id = id || 'home'; if (at) pendingToc = at;
   let anchor = null;
   if (!PAGES[id]) { anchor = id; id = 'parajika-1'; }
   if (!anchor && pendingToc) { anchor = pendingToc; pendingToc = null; }
@@ -2819,4 +2820,5 @@ const topEl = document.querySelector('header.top');
 const setTopH = () => document.documentElement.style.setProperty('--toph', topEl.offsetHeight + 'px');
 setTopH(); new ResizeObserver(setTopH).observe(topEl);
 route();
+window.PM = { NAV, main, store, $, esc, toast, openSet, closeSearch, SH_ICO, get lang() { return lang; } };  // report.js සඳහා
 }

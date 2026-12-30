@@ -48,6 +48,7 @@
   </div>
   <div class="sp-sec"><div class="sp-h" data-i18n="යෙදුම">යෙදුම</div>
     <button class="sp-item" id="shareItem"><span class="ic">↗</span><span data-i18n="යෙදුම බෙදාගන්න">යෙදුම බෙදාගන්න</span></button>
+    <button class="sp-item" id="repItem"><span class="ic">⚑</span><span id="repItemT"></span><b class="rp-n" id="repN" hidden></b></button>
     <button class="sp-item" id="installBtn" hidden><span class="ic">⬇</span><span data-i18n="යෙදුම install කරන්න">යෙදුම install කරන්න</span></button>
     <button class="sp-item" id="installHelpBtn"><span class="ic">📱</span><span data-i18n="Install කරන ආකාරය (Android · iPhone · Windows)">Install කරන ආකාරය (Android · iPhone · Windows)</span></button>
     <a class="sp-item" id="zipLink" href="kv-study-offline.zip" download><span class="ic">🗜</span><span data-i18n="Offline ZIP ගොනුව බාගන්න">Offline ZIP ගොනුව බාගන්න</span></a>
@@ -63,6 +64,12 @@
   <div class="modal-hd"><h3 id="shTitle"></h3><button class="modal-x" id="shClose" aria-label="වසන්න" data-i18n-label="වසන්න">✕</button></div>
   <div class="modal-bd" id="shBody"></div>
 </div></div>
+<div class="modal" id="repModal" hidden role="dialog" aria-modal="true" aria-labelledby="repTitle"><div class="modal-card">
+  <div class="modal-hd"><h3 id="repTitle"></h3><button class="modal-x" id="repClose" aria-label="වසන්න" data-i18n-label="වසන්න">✕</button></div>
+  <div class="modal-bd" id="repBody"></div>
+</div></div>
+<button type="button" class="rp-fab" id="repBtn" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 1c4-2.5 7 2 14 0v9c-7 2-10-2.5-14 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="repLbl"></span></button>
+<div class="rp-bar" id="repBar" role="status" hidden><span id="repBarT"></span><button type="button" id="repStop"></button></div>
 <div class="toast" id="toast" hidden><span id="toastMsg"></span><button id="toastBtn" hidden></button></div>
 <div class="scrim" id="scrim"></div>
 <div class="wrap">
@@ -2134,5 +2141,6 @@
 <script src="data/nidana-ru.js"></script>
 <script src="data/nidana-vi.js"></script>
 <script src="app.js"></script>
+<script src="report.js"></script>
 </body>
 </html>
