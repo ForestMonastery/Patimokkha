@@ -715,3 +715,7 @@ html:not([lang="si"]) .saj-p{font-family:inherit}
   .pada td.pc{padding:0 30px 6px 0;font-size:18px}
   .pada td:last-child{font-size:15.5px}
 }
+/* දිගු පාළි පාඨ: කොටසින් කොටසට පාළිය හා ඊට යටින් තේරුම (data/rule-parts.js) */
+.rule .pt+.pt{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.rule .pt .p{margin:0}
+.rule .pt .s{margin-top:4px;padding-top:0;border-top:0}
