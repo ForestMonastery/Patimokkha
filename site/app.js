@@ -1318,6 +1318,14 @@ function drawNav(cur) {
   side.innerHTML = `<a href="#home" class="nhome ${cur === 'home' ? 'on' : ''}">${tr('මුල් පිටුව')}</a>` + NAV.map(g => { const its = g.items.filter(hasTr); return its.length ? `<div class="grp">${esc(grpT(g))}</div>${its.map(it => item(it.kids ? { ...it, kids: it.kids.filter(k => hasTr(k) && !(k.soon && ['pacittiya-uddesa', 'sekhiya-uddesa'].includes(it.id))) } : it)).join('')}` : ''; }).join('');
 }
 
+// පිටුව අවසානයේ “පෙර / ඊළඟ”: අධ්‍යයන පිටු මෙනුවේ පිළිවෙළට (සජ්ඣායන පිටු හැර)
+function pager(id) {
+  const all = NAV.flatMap(g => g.items.flatMap(it => [it, ...(it.kids || [])])).filter(x => !x.soon && PAGES[x.id] && !/^sajjhayana-/.test(x.id) && hasTr(x));
+  const i = all.findIndex(x => x.id === id); if (i < 0) return '';
+  const a = (x, c, l) => x ? `<a class="${c}" href="#${x.id}"><small>${tr(l)}</small><span>${esc(navT(x))}</span></a>` : '';
+  return `<nav class="pager" aria-label="${tr('පෙර')} / ${tr('ඊළඟ')}">${a(all[i - 1], 'pv', 'පෙර')}${a(all[i + 1], 'nt', 'ඊළඟ')}</nav>`;
+}
+
 let spy;
 function route() {
   let [id, at] = location.hash.slice(1).split('~');  // #පිටුව~තැන (වැරදි වාර්තාවල link)
@@ -1328,7 +1336,7 @@ function route() {
   if (main.dataset.page !== id) {
     navOpen = topOf(id);
     main.querySelector('audio')?.pause();
-    main.innerHTML = trPage(PAGES[id]());
+    main.innerHTML = trPage(PAGES[id]()) + pager(id);
     main.dataset.page = id;
     if (id !== 'home') store.set('pm-last', id);
     bindPage();
@@ -1617,6 +1625,7 @@ const EN = {
   '1. මෙථුනධම්ම සික්ඛාපදය': '1. Methunadhamma Sikkhāpada', '2. අදින්නාදාන සික්ඛාපදය': '2. Adinnādāna Sikkhāpada',
   '3. මනුස්සවිග්ගහ සික්ඛාපදය': '3. Manussaviggaha Sikkhāpada', '4. උත්තරිමනුස්සධම්ම සික්ඛාපදය': '4. Uttarimanussadhamma Sikkhāpada',
   'ළඟදී': 'Soon', 'මුල් පිටුව': 'Home', 'කථා වස්තුව': 'Origin story', 'පද භාජනීය': 'Word analysis', 'විනීතවත්ථු': 'Case rulings', 'ඇවැත් විනිශ්චය': 'Rulings on offences',
+  'පෙර': 'Previous', 'ඊළඟ': 'Next',
   'කඞ්ඛාවිතරණී වර්ණනාව': 'Kaṅkhāvitaraṇī commentary', 'කඞ්ඛාවිතරණී': 'Kaṅkhāvitaraṇī', 'සප්තදසාකාරය': 'Seventeen aspects',
   'නිදාන පාඨය': 'Nidāna text', '1. නිදාන පාඨය': '1. Nidāna text',
   'මූලාශ්‍රය:': 'Source:', 'කඞ්ඛාවිතරණී පාළි පාඨය': 'Kaṅkhāvitaraṇī Pāḷi text', 'සමන්තපාසාදිකා පාළි පාඨය': 'Samantapāsādikā Pāḷi text',
@@ -1859,6 +1868,7 @@ const ZH = {
   'ළඟදී': '即将推出', 'මුල් පිටුව': '首页',
   'පාළි පාඨය': '巴利原文', 'කඞ්ඛාවිතරණී පාළි පාඨය': 'Kaṅkhāvitaraṇī 巴利原文', 'සමන්තපාසාදිකා පාළි පාඨය': 'Samantapāsādikā 巴利原文', 'සමන්තපාසාදිකා අට්ඨකථා විනිශ්චය': 'Samantapāsādikā 裁定',
   'කථා වස්තුව': '缘起故事', 'පද භාජනීය': '词句解释', 'විනීතවත්ථු': '判例', 'ඇවැත් විනිශ්චය': '犯戒的判定',
+  'පෙර': '上一篇', 'ඊළඟ': '下一篇',
   'කඞ්ඛාවිතරණී වර්ණනාව': '《疑惑度脱》（Kaṅkhāvitaraṇī）注释', 'කඞ්ඛාවිතරණී': '疑惑度脱', 'සප්තදසාකාරය': '十七方面',
   'නිදාන පාඨය': '序分原文', '1. නිදාන පාඨය': '1. 序分原文', 'මූලාශ්‍රය:': '出处:',
   'පටුන හකුළන්න / දිග හරින්න': '收起 / 展开目录', 'මකන්න': '清除', 'අකුරු කුඩා කරන්න': '缩小字号', 'අකුරු විශාල කරන්න': '放大字号',
@@ -2110,6 +2120,7 @@ const HI = {
   'ළඟදී': 'जल्द ही', 'මුල් පිටුව': 'मुखपृष्ठ',
   'පාළි පාඨය': 'पालि पाठ', 'කඞ්ඛාවිතරණී පාළි පාඨය': 'कङ्खावितरणी पालि पाठ', 'සමන්තපාසාදිකා පාළි පාඨය': 'समन्तपासादिका पालि पाठ', 'සමන්තපාසාදිකා අට්ඨකථා විනිශ්චය': 'समन्तपासादिका अट्ठकथा का निर्णय',
   'කථා වස්තුව': 'निदान कथा', 'පද භාජනීය': 'पद-व्याख्या', 'විනීතවත්ථු': 'विनीतवत्थु', 'ඇවැත් විනිශ්චය': 'आपत्ति-निर्णय',
+  'පෙර': 'पिछला', 'ඊළඟ': 'अगला',
   'කඞ්ඛාවිතරණී වර්ණනාව': 'कङ्खावितरणी वण्णना', 'කඞ්ඛාවිතරණී': 'कङ्खावितरणी', 'සප්තදසාකාරය': 'सत्रह प्रकार',
   'නිදාන පාඨය': 'निदान पाठ', '1. නිදාන පාඨය': '1. निदान पाठ', 'මූලාශ්‍රය:': 'स्रोत:',
   'පටුන හකුළන්න / දිග හරින්න': 'विषय-सूची समेटें / फैलाएँ', 'මකන්න': 'मिटाएँ', 'අකුරු කුඩා කරන්න': 'अक्षर छोटे करें', 'අකුරු විශාල කරන්න': 'अक्षर बड़े करें',
@@ -2152,7 +2163,7 @@ const LX = {
       '10. Saṅghabheda Sikkhāpada': '10. Chia rẽ Tăng (Saṅghabheda)', '11. Bhedānuvattaka Sikkhāpada': '11. Ủng hộ chia rẽ (Bhedānuvattaka)',
       '12. Dubbaca Sikkhāpada': '12. Khó dạy (Dubbaca)', '13. Kuladūsaka Sikkhāpada': '13. Làm hư gia đình (Kuladūsaka)',
       'Soon': 'Sắp có', 'Home': 'Trang chủ', 'Origin story': 'Duyên khởi', 'Word analysis': 'Phân tích từ ngữ', 'Case rulings': 'Các trường hợp phán quyết', 'Rulings on offences': 'Phán quyết về các tội',
-      'Kaṅkhāvitaraṇī commentary': 'Chú giải Kaṅkhāvitaraṇī', 'Kaṅkhāvitaraṇī': 'Kaṅkhāvitaraṇī', 'Seventeen aspects': 'Mười bảy phương diện',
+      'Kaṅkhāvitaraṇī commentary': 'Chú giải Kaṅkhāvitaraṇī', 'Kaṅkhāvitaraṇī': 'Kaṅkhāvitaraṇī', 'Seventeen aspects': 'Mười bảy phương diện', 'Previous': 'Trước', 'Next': 'Tiếp',
       'Nidāna text': 'Văn Duyên khởi', '1. Nidāna text': '1. Văn Duyên khởi', '1. The Nidāna text': '1. Văn Duyên khởi', 'The Nidāna text': 'Văn Duyên khởi',
       'Source:': 'Nguồn:', 'Source': 'Nguồn', 'Kaṅkhāvitaraṇī Pāḷi text': 'Văn Pāḷi Kaṅkhāvitaraṇī', 'Samantapāsādikā Pāḷi text': 'Văn Pāḷi Samantapāsādikā',
       'Pāḷi text': 'Văn Pāḷi', 'Samantapāsādikā ruling': 'Phán quyết của Samantapāsādikā', 'Collapse': 'Thu gọn', 'Expand': 'Mở rộng', 'Close': 'Đóng',
@@ -2202,7 +2213,7 @@ const LX = {
       '10. Saṅghabheda Sikkhāpada': '10. 破僧違諫戒（Saṅghabheda）', '11. Bhedānuvattaka Sikkhāpada': '11. 助破僧違諫戒（Bhedānuvattaka）',
       '12. Dubbaca Sikkhāpada': '12. 悪性拒僧違諫戒（Dubbaca）', '13. Kuladūsaka Sikkhāpada': '13. 汚家擯謗違諫戒（Kuladūsaka）',
       'Soon': '近日公開', 'Home': 'ホーム', 'Origin story': '制戒の因縁', 'Word analysis': '語句の分別', 'Case rulings': '判例（Vinītavatthu）', 'Rulings on offences': 'āpattiの判定',
-      'Kaṅkhāvitaraṇī commentary': '『カンカーヴィタラニー』注', 'Kaṅkhāvitaraṇī': 'Kaṅkhāvitaraṇī', 'Seventeen aspects': '十七の観点',
+      'Kaṅkhāvitaraṇī commentary': '『カンカーヴィタラニー』注', 'Kaṅkhāvitaraṇī': 'Kaṅkhāvitaraṇī', 'Seventeen aspects': '十七の観点', 'Previous': '前へ', 'Next': '次へ',
       'Nidāna text': '序の本文', '1. Nidāna text': '1. 序の本文', '1. The Nidāna text': '1. 序の本文', 'The Nidāna text': '序の本文',
       'Source:': '出典：', 'Source': '出典', 'Kaṅkhāvitaraṇī Pāḷi text': '『カンカーヴィタラニー』パーリ原文', 'Samantapāsādikā Pāḷi text': '『サマンタパーサーディカー』パーリ原文',
       'Pāḷi text': 'パーリ原文', 'Samantapāsādikā ruling': '『サマンタパーサーディカー』の判定', 'Collapse': '折りたたむ', 'Expand': '展開する', 'Close': '閉じる',
@@ -2252,7 +2263,7 @@ const LX = {
       '10. Saṅghabheda Sikkhāpada': '10. Memecah Saṅgha (Saṅghabheda)', '11. Bhedānuvattaka Sikkhāpada': '11. Pendukung perpecahan (Bhedānuvattaka)',
       '12. Dubbaca Sikkhāpada': '12. Sulit dinasihati (Dubbaca)', '13. Kuladūsaka Sikkhāpada': '13. Perusak keluarga (Kuladūsaka)',
       'Soon': 'Segera', 'Home': 'Beranda', 'Origin story': 'Kisah asal-usul', 'Word analysis': 'Analisis kata', 'Case rulings': 'Putusan kasus', 'Rulings on offences': 'Keputusan tentang pelanggaran',
-      'Kaṅkhāvitaraṇī commentary': 'Komentar Kaṅkhāvitaraṇī', 'Kaṅkhāvitaraṇī': 'Kaṅkhāvitaraṇī', 'Seventeen aspects': 'Tujuh belas aspek',
+      'Kaṅkhāvitaraṇī commentary': 'Komentar Kaṅkhāvitaraṇī', 'Kaṅkhāvitaraṇī': 'Kaṅkhāvitaraṇī', 'Seventeen aspects': 'Tujuh belas aspek', 'Previous': 'Sebelumnya', 'Next': 'Berikutnya',
       'Nidāna text': 'Teks Nidāna', '1. Nidāna text': '1. Teks Nidāna', '1. The Nidāna text': '1. Teks Nidāna', 'The Nidāna text': 'Teks Nidāna',
       'Source:': 'Sumber:', 'Source': 'Sumber', 'Kaṅkhāvitaraṇī Pāḷi text': 'Teks Pāḷi Kaṅkhāvitaraṇī', 'Samantapāsādikā Pāḷi text': 'Teks Pāḷi Samantapāsādikā',
       'Pāḷi text': 'Teks Pāḷi', 'Samantapāsādikā ruling': 'Putusan Samantapāsādikā', 'Collapse': 'Ciutkan', 'Expand': 'Bentangkan', 'Close': 'Tutup',
@@ -2302,7 +2313,7 @@ const LX = {
       '10. Saṅghabheda Sikkhāpada': '10. Раскол Сангхи (Saṅghabheda)', '11. Bhedānuvattaka Sikkhāpada': '11. Сторонники раскола (Bhedānuvattaka)',
       '12. Dubbaca Sikkhāpada': '12. Неподатливость к увещеваниям (Dubbaca)', '13. Kuladūsaka Sikkhāpada': '13. Порча мирян (Kuladūsaka)',
       'Soon': 'Скоро', 'Home': 'Главная', 'Origin story': 'Предыстория', 'Word analysis': 'Разбор слов', 'Case rulings': 'Разбор случаев', 'Rulings on offences': 'Решения о проступках',
-      'Kaṅkhāvitaraṇī commentary': 'Комментарий Kaṅkhāvitaraṇī', 'Kaṅkhāvitaraṇī': 'Kaṅkhāvitaraṇī', 'Seventeen aspects': '17 аспектов',
+      'Kaṅkhāvitaraṇī commentary': 'Комментарий Kaṅkhāvitaraṇī', 'Kaṅkhāvitaraṇī': 'Kaṅkhāvitaraṇī', 'Seventeen aspects': '17 аспектов', 'Previous': 'Назад', 'Next': 'Далее',
       'Nidāna text': 'Текст вступления', '1. Nidāna text': '1. Текст вступления', '1. The Nidāna text': '1. Текст вступления', 'The Nidāna text': 'Текст вступления',
       'Source:': 'Источник:', 'Source': 'Источник', 'Kaṅkhāvitaraṇī Pāḷi text': 'Текст Kaṅkhāvitaraṇī на пали', 'Samantapāsādikā Pāḷi text': 'Текст Samantapāsādikā на пали',
       'Pāḷi text': 'Текст на пали', 'Samantapāsādikā ruling': 'Решение Samantapāsādikā', 'Collapse': 'Свернуть', 'Expand': 'Развернуть', 'Close': 'Закрыть',
