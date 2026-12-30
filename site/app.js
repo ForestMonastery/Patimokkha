@@ -833,42 +833,170 @@ function pageAsUddesa() {
 
 // ───────── පාතිමොක්ඛ සජ්ඣායනය (හඬ + පාඨය + තේරුම) ─────────
 const mmss = x => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}`;
+// හඬ ගොනු install කරන විට නොඑයි. සජ්ඣායනාවක් විවෘත කළ විට අසා, එකඟ වුවහොත් සියල්ල බාගෙන 'pm-audio' cache එකේ තබයි.
+// sw.js මේ cache එක ස්පර්ශ නොකරන නිසා යෙදුම යාවත්කාලීන වූවත් එය රැඳේ.
+const SAJ_CACHE = 'pm-audio', sajJobs = new Map();
+const sajAbs = src => new URL(src, location.href.split('#')[0]).href;
+const sajSaved = async src => {
+  try { const r = await (await caches.open(SAJ_CACHE)).match(sajAbs(src)); return r ? await r.blob() : null; } catch { return null; }
+};
+// පිටුවෙන් ඉවත් වුවත් බාගැනීම දිගටම සිදු වේ; එකම ගොනුව දෙවරක් එකවර බා නොගනී
+function sajFetch(src) {
+  let job = sajJobs.get(src);
+  if (job) return job;
+  job = { pct: 0 };
+  job.done = (async () => {
+    const r = await fetch(sajAbs(src));
+    if (!r.ok || /html/.test(r.headers.get('content-type') || '')) throw new Error(src);
+    const size = +r.headers.get('content-length'), rd = r.body.getReader(), parts = [];
+    for (let n = 0; ;) {
+      const { done, value } = await rd.read();
+      if (done) { if (size && n < size) throw new Error(src); break; }
+      parts.push(value); n += value.length;
+      if (size) { job.pct = Math.min(100, Math.floor(n / size * 100)); sajTell(); }
+    }
+    const blob = new Blob(parts, { type: 'audio/mpeg' }), c = await caches.open(SAJ_CACHE);
+    await c.put(sajAbs(src), new Response(blob, { headers: { 'content-type': 'audio/mpeg' } }));
+    // දත්තවල තවදුරටත් නැති (නම වෙනස් කළ) පටිගත කිරීම් ඉවත් කරයි
+    const keep = new Set(window.SAJ.sections.flatMap(x => x.recs.map(y => sajAbs(y.src))));
+    for (const k of await c.keys()) if (!keep.has(k.url)) await c.delete(k);
+    if (matchMedia('(display-mode: standalone)').matches) navigator.storage?.persist?.().catch(() => {});
+    return blob;
+  })().finally(() => sajJobs.delete(src));
+  sajJobs.set(src, job);
+  return job;
+}
+const sajRecs = () => window.SAJ.sections.flatMap(x => x.recs);
+const sajTell = () => dispatchEvent(new Event('pm-saj'));
+const sajCan = () => !!window.caches && /^https?:$/.test(location.protocol);
+const sajMissing = async () => {
+  try { const k = new Set((await (await caches.open(SAJ_CACHE)).keys()).map(x => x.url)); return sajRecs().filter(x => !k.has(sajAbs(x.src))); } catch { return []; }
+};
+// සියල්ල එකින් එක බාගනී; විවෘත කළ එක පළමුව. නැවතුණොත් ඉතිරි ඒවා ඊළඟ වර දිගටම බාගනී ('pm-saj-all')
+const sajAll = { busy: false, err: false, left: null, src: '' };
+async function sajGetAll(first) {
+  if (sajAll.busy || !sajCan()) return;
+  sajAll.busy = true; sajAll.err = false; store.set('pm-saj-all', '1');
+  try {
+    for (let m; (m = await sajMissing()).length;) {
+      const x = m.find(y => y.src === first) || m[0];
+      sajAll.left = m; sajAll.src = x.src; sajTell();
+      await sajFetch(x.src).done;
+    }
+  } catch { sajAll.err = true; }
+  sajAll.left = await sajMissing(); sajAll.src = ''; sajAll.busy = false; sajTell();
+}
+const sajMB = l => Math.max(1, Math.round(l.reduce((a, x) => a + x.kb, 0) / 1000));
+function sajAsk(list, first) {
+  const d = document.createElement('div'), back = document.activeElement;
+  d.className = 'modal'; d.id = 'sajModal';
+  d.innerHTML = `<div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="sajAskT"><div class="modal-hd"><h3 id="sajAskT">${esc(su('askT'))}</h3></div><div class="modal-bd">
+    <p>${esc(su('askP', { n: list.length, mb: sajMB(list) }))}</p>
+    <button type="button" class="btn-pri" id="sajYes">${esc(su('yes'))}</button><button type="button" class="btn-sec" id="sajNo">${esc(su('no'))}</button></div></div>`;
+  const close = () => { d.remove(); removeEventListener('keydown', key); removeEventListener('hashchange', close); back?.isConnected && back.focus(); };
+  const no = () => { sessionStorage.setItem('pm-saj-no', '1'); close(); };
+  const key = e => { if (e.key === 'Escape') no(); else if (e.key === 'Tab') { e.preventDefault(); (document.activeElement.id === 'sajYes' ? $('sajNo') : $('sajYes')).focus(); } };
+  document.body.append(d); addEventListener('keydown', key); addEventListener('hashchange', close);
+  $('sajYes').addEventListener('click', () => { close(); sajGetAll(first); });
+  $('sajNo').addEventListener('click', no);
+  d.addEventListener('click', e => { if (e.target === d) no(); });
+  $('sajYes').focus();
+}
+let sajUrl = '';
+// සිංහල ලේබල; අනෙක් භාෂාවල ඒවා data/sajjhayana-<lang>.js හි ui තුළ ය ({n} ගණන, {k} අවසන් ගණන, {mb} ප්‍රමාණය)
+const SAJ_SI = {
+  grp: 'පාතිමොක්ඛ සජ්ඣායනය', by: 'සජ්ඣායනය', mean: 'සිංහල තේරුම', smaller: 'අකුරු කුඩා කරන්න', larger: 'අකුරු විශාල කරන්න', theme: 'ආලෝක / අඳුරු පෙනුම',
+  err: 'හඬ ගොනුව ලබාගත නොහැක. අන්තර්ජාල සම්බන්ධතාව බලන්න, නැතහොත් mp3 ගොනුව තෝරන්න.', file: 'mp3 ගොනුව තෝරන්න',
+  player: 'සජ්ඣායනා වාදකය', play: 'වාදනය', pause: 'නවත්වන්න', back: 'තත්පර 5ක් ආපසු', pos: 'ස්ථානය', rep: 'මේ පාඨය නැවත නැවත', rate: 'වේගය',
+  askT: 'සජ්ඣායනා බාගන්න ද?', askP: 'සජ්ඣායනා {n}ම යෙදුමට බාගෙන save කරයි (MB {mb}ක් පමණ). ඉන්පසු අන්තර්ජාලය නැතිව ද අසන්න පුළුවන්.',
+  yes: '⬇ සියල්ල බාගන්න', no: 'දැන් එපා', busy: '⬇ සජ්ඣායනා save වෙමින් පවතී: {n}න් {k}ක් අවසන්.',
+  stop: 'බාගැනීම නැවතුණි: {n}න් {k}ක් save වී ඇත. අන්තර්ජාලය ලැබුණු විට ඉතිරිය බාගනී.', again: 'නැවත උත්සාහ කරන්න',
+  one: '✓ මෙය යෙදුමේ save වී ඇත.', all: '✓ සජ්ඣායනා {n}ම යෙදුමේ save වී ඇත. අන්තර්ජාලය නැතිව ද අසන්න පුළුවන්.', get: '⬇ සියල්ල බාගන්න (MB {mb})'
+};
+const sajTr = () => lang === 'si' ? null : window[`SAJ_${lang.toUpperCase()}`];
+const su = (k, v = {}) => (sajTr()?.ui || SAJ_SI)[k].replace(/\{(\w+)\}/g, (m, x) => v[x]);
+// මෙනුවේ සහ සෙවුමේ නම: සජ්ඣායනා පිටු වල නම් ඒ භාෂාවේ ගොනුවෙන්
+const navT = it => { const i = window.SAJ.sections.findIndex(x => x.id === it.id); return i >= 0 && sajTr()?.t[i] || tr(it.t); };
+const grpT = g => g.grp === SAJ_SI.grp ? su('grp') : tr(g.grp);
+// සජ්ඣායනා පාඨයේ ං + ක වර්ගය අනෙක් පිටු වල මෙන් ṅ / ङ් ලෙස; සිංහල සටහන (තුන් වරක්) තේරුමේ ඇති නිසා හැරේ
+const sajP = s => pTxt(lang === 'si' ? s : s.replace(/ \(තුන් වරක්\)/g, '').replace(/ං(?=[කඛගඝ])/g, 'ඞ්'));
 function pageSaj(id) {
-  const S = window.SAJ.sections.find(x => x.id === id);
+  const n = window.SAJ.sections.findIndex(x => x.id === id), S = window.SAJ.sections[n], X = sajTr();
+  const by = r => esc(X?.by[r.by] || window.SAJ.reciters[r.by]), L = X?.lines[id.slice(11)], A = X ? 'A' : 'අ';
   return `<div class="saj" data-saj="${id}">
-  <p class="eyebrow">පාතිමොක්ඛ සජ්ඣායනය</p>
-  <h2 class="saj-h">${esc(S.t)}</h2>
+  <p class="eyebrow">${esc(su('grp'))}</p>
+  <h2 class="saj-h">${esc(X?.t[n] || S.t)}</h2>
   <div class="saj-by">${S.recs.length > 1
-    ? `<label for="sajBy">සජ්ඣායනය</label> <select id="sajBy">${S.recs.map((r, i) => `<option value="${i}">${esc(window.SAJ.reciters[r.by])}</option>`).join('')}</select>`
-    : `සජ්ඣායනය: <b>${esc(window.SAJ.reciters[S.recs[0].by])}</b>`}</div>
+    ? `<label for="sajBy">${esc(su('by'))}</label> <select id="sajBy">${S.recs.map((r, i) => `<option value="${i}">${by(r)}</option>`).join('')}</select>`
+    : `${esc(su('by'))}: <b>${by(S.recs[0])}</b>`}</div>
+  <div class="saj-save"><span id="sajSave" role="status"></span> <span id="sajPct" aria-hidden="true"></span> <button type="button" id="sajGet" hidden></button></div>
   <div class="saj-tools">
-    <button type="button" id="sajMean" aria-pressed="true">සිංහල තේරුම</button>
-    <button type="button" id="sajFsDown" aria-label="අකුරු කුඩා කරන්න">අ−</button>
-    <button type="button" id="sajFsUp" aria-label="අකුරු විශාල කරන්න">අ+</button>
-    <button type="button" id="sajTheme" aria-label="ආලෝක / අඳුරු පෙනුම">◐</button>
+    <button type="button" id="sajMean" aria-pressed="true">${esc(su('mean'))}</button>
+    <button type="button" id="sajFsDown" aria-label="${esc(su('smaller'))}">${A}−</button>
+    <button type="button" id="sajFsUp" aria-label="${esc(su('larger'))}">${A}+</button>
+    <button type="button" id="sajTheme" aria-label="${esc(su('theme'))}">◐</button>
   </div>
-  <div class="saj-err" id="sajErr" role="alert" hidden>හඬ ගොනුව ලබාගත නොහැක. අන්තර්ජාල සම්බන්ධතාව බලන්න, නැතහොත් mp3 ගොනුව තෝරන්න.
-    <input type="file" id="sajFile" accept="audio/*,.mp3" aria-label="mp3 ගොනුව තෝරන්න"></div>
-  <ol class="saj-lines">${S.lines.map((l, i) => `<li><button type="button" class="saj-l" data-i="${i}"><span class="saj-n">${esc(l.h)}<span class="saj-c"></span></span><span class="saj-p">${esc(l.p).replace(/\n/g, '<br>')}</span><span class="saj-s">${esc(l.s)}</span></button></li>`).join('')}</ol>
-  <div class="saj-bar" role="group" aria-label="සජ්ඣායනා වාදකය">
+  <div class="saj-err" id="sajErr" role="alert" hidden>${esc(su('err'))}
+    <input type="file" id="sajFile" accept="audio/*,.mp3" aria-label="${esc(su('file'))}"></div>
+  <ol class="saj-lines">${S.lines.map((l, i) => `<li><button type="button" class="saj-l" data-i="${i}"><span class="saj-n">${esc(L ? L[i][0] : l.h)}<span class="saj-c"></span></span><span class="saj-p">${esc(sajP(l.p)).replace(/\n/g, '<br>')}</span><span class="saj-s">${esc(L ? L[i][1] : l.s)}</span></button></li>`).join('')}</ol>
+  <div class="saj-bar" role="group" aria-label="${esc(su('player'))}">
     <audio id="sajA" preload="metadata"></audio>
-    <button type="button" id="sajPlay" class="saj-play" aria-label="වාදනය"></button>
-    <button type="button" id="sajBack" aria-label="තත්පර 5ක් ආපසු">−5</button>
-    <input type="range" id="sajPos" min="0" max="1" step="0.1" value="0" aria-label="ස්ථානය">
+    <button type="button" id="sajPlay" class="saj-play" aria-label="${esc(su('play'))}"></button>
+    <button type="button" id="sajBack" aria-label="${esc(su('back'))}">−5</button>
+    <input type="range" id="sajPos" min="0" max="1" step="0.1" value="0" aria-label="${esc(su('pos'))}">
     <span class="saj-t" id="sajT">0:00</span>
-    <button type="button" id="sajRep" aria-pressed="false" aria-label="මේ පාඨය නැවත නැවත">↻</button>
-    <select id="sajRate" aria-label="වේගය"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option></select>
+    <button type="button" id="sajRep" aria-pressed="false" aria-label="${esc(su('rep'))}">↻</button>
+    <select id="sajRate" aria-label="${esc(su('rate'))}"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option></select>
   </div></div>`;
 }
 function bindSaj() {
   const root = main.querySelector('.saj'); if (!root) return;
   const S = window.SAJ.sections.find(x => x.id === root.dataset.saj), A = $('sajA'), btns = [...root.querySelectorAll('.saj-l')];
   const ICON = { play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>', pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4v15H6zM14 4.5h4v15h-4z" fill="currentColor"/></svg>' };
-  let T, cur = -1, rep = false, drag = false;
+  let T, cur = -1, rep = false, drag = false, src = '', saved = null, local = false, own = false, ready = Promise.resolve();
   const fail = () => { if (root.isConnected) $('sajErr').hidden = false; };
   // pause හෝ seek නිසා වන AbortError නොසලකයි
-  const play = () => A.play().catch(e => { if (e.name !== 'AbortError') fail(); });
+  const play = () => ready.then(() => { if (saved && !local) useSaved(); return A.play(); }).catch(e => { if (e.name !== 'AbortError' && !(saved && !local)) fail(); });
   const setRate = () => { A.defaultPlaybackRate = A.playbackRate = +$('sajRate').value; };
+  // save වූ පිටපතට මාරු වේ; සිටි ස්ථානය රැකේ
+  const useSaved = () => {
+    if (own) return;
+    const t = A.currentTime;
+    URL.revokeObjectURL(sajUrl); sajUrl = URL.createObjectURL(saved);
+    local = true; A.src = sajUrl; setRate();
+    if (t) A.currentTime = t;
+  };
+  const say = (m, pct = '', btn = '') => {
+    if ($('sajSave').textContent !== m) $('sajSave').textContent = m;
+    $('sajPct').textContent = pct; $('sajGet').textContent = btn; $('sajGet').hidden = !btn;
+  };
+  // බාගැනීමේ තත්ත්වය පෙන්වයි; මේ පිටුවේ හඬ save වූ වහාම එයට මාරු වේ
+  const state = async () => {
+    if (!root.isConnected) return removeEventListener('pm-saj', state);
+    if (!sajCan()) return;
+    const s = src, all = sajRecs().length, left = sajAll.busy && sajAll.left || await sajMissing();
+    if (!root.isConnected || s !== src) return;
+    if (!saved && !left.some(x => x.src === s)) {
+      const b = await sajSaved(s);
+      if (!root.isConnected || s !== src) return;
+      if (b && !saved) { saved = b; if (A.paused || A.error) useSaved(); }  // වාදනය වෙමින් තිබේ නම් බාධා නොකරයි
+    }
+    const num = { n: all, k: all - left.length, mb: sajMB(left) };
+    if (sajAll.busy) say(su('busy', num), `${sajJobs.get(sajAll.src)?.pct ?? 0}%`);
+    else if (!left.length) say(su('all', num));
+    else if (sajAll.err) say(su('stop', num), '', su('again'));
+    else say(saved ? su('one') : '', '', su('get', num));
+  };
+  // පෙර එකඟ වී ඇත්නම් ඉතිරි ඒවා නොඅසා බාගනී; නැතිනම් අසයි ("දැන් එපා" කීවොත් යෙදුම නැවත විවෘත කරන තුරු නොඅසයි)
+  const offer = async () => {
+    await state();
+    const left = await sajMissing();
+    if (!root.isConnected || !sajCan() || !left.length || sajAll.busy || $('sajModal')) return;
+    if (store.get('pm-saj-all')) sajGetAll(src);
+    else if (navigator.onLine && !sessionStorage.getItem('pm-saj-no')) sajAsk(left, src);
+  };
+  addEventListener('pm-saj', state);
+  $('sajGet').addEventListener('click', () => sajGetAll(src));
   const mark = i => {
     if (i === cur) return;
     cur = i;
@@ -884,17 +1012,24 @@ function bindSaj() {
   };
   // timeupdate තත්පරයට ~4 වරක් පමණි; වාදනය අතර සෑම රාමුවකම බලා highlight එක හඬ සමඟ තබයි
   const loop = () => { if (!root.isConnected || A.paused) return; tick(); requestAnimationFrame(loop); };
-  const icon = () => { if (!root.isConnected) return; $('sajPlay').innerHTML = A.paused ? ICON.play : ICON.pause; $('sajPlay').setAttribute('aria-label', A.paused ? 'වාදනය' : 'නවත්වන්න'); };
+  const icon = () => { if (!root.isConnected) return; $('sajPlay').innerHTML = A.paused ? ICON.play : ICON.pause; $('sajPlay').setAttribute('aria-label', su(A.paused ? 'play' : 'pause')); };
   const load = i => {
     T = S.recs[i].t; mark(-1); $('sajErr').hidden = true;
     btns.forEach((b, k) => { b.querySelector('.saj-c').textContent = mmss(T[k][0]); });
-    A.src = S.recs[i].src; setRate();
+    const s = src = S.recs[i].src; saved = null; local = own = false; A.removeAttribute('src');
+    ready = sajSaved(s).then(b => {
+      if (!root.isConnected || s !== src || own) return;
+      if (b) { saved = b; useSaved(); } else { A.src = s; setRate(); }
+      offer();
+    });
   };
   A.addEventListener('loadedmetadata', () => { $('sajErr').hidden = true; $('sajPos').max = A.duration; tick(); });
   A.addEventListener('timeupdate', tick);
   A.addEventListener('play', () => { icon(); loop(); }); A.addEventListener('pause', icon);
   A.addEventListener('ended', () => { if (rep && cur >= 0) { A.currentTime = T[cur][0]; play(); } });
-  A.addEventListener('error', fail);
+  A.addEventListener('error', () => { if (saved && !local && !own) { const on = !A.paused; useSaved(); if (on) play(); } else fail(); });
+  const online = () => { if (!root.isConnected) removeEventListener('online', online); else if (store.get('pm-saj-all')) sajGetAll(src); };
+  addEventListener('online', online);
   $('sajPlay').addEventListener('click', () => { if (A.paused) { if (A.error) A.load(); play(); } else A.pause(); });
   $('sajBack').addEventListener('click', () => { A.currentTime = Math.max(0, A.currentTime - 5); if (rep) mark(at(A.currentTime)); });
   $('sajPos').addEventListener('input', e => { drag = true; $('sajT').textContent = `${mmss(+e.target.value)} / ${mmss(A.duration || 0)}`; });
@@ -902,7 +1037,7 @@ function bindSaj() {
   $('sajRep').addEventListener('click', e => { rep = !rep; e.currentTarget.setAttribute('aria-pressed', rep); });
   $('sajRate').addEventListener('change', setRate);
   btns.forEach((b, i) => b.addEventListener('click', () => { A.currentTime = T[i][0]; mark(i); play(); }));
-  $('sajFile').addEventListener('change', e => { const f = e.target.files[0]; if (f) { A.src = URL.createObjectURL(f); setRate(); } });
+  $('sajFile').addEventListener('change', e => { const f = e.target.files[0]; if (f) { own = true; A.src = URL.createObjectURL(f); setRate(); } });
   $('sajBy')?.addEventListener('change', e => load(+e.target.value));
   const mean = v => { root.classList.toggle('nomean', !v); $('sajMean').setAttribute('aria-pressed', v); };
   mean(store.get('pm-saj-mean') !== '0');
@@ -1167,11 +1302,11 @@ const hasTr = it => {
   if (lang === 'si') return true;
   const U = lang.toUpperCase(), w = k => !!window[`${k}_${U}`];
   const m = it.id.match(/^(parajika|sanghadisesa|aniyata|nissaggiya|pacittiya|patidesaniya|sekhiya)-(\d+)$/);
-  const own = m ? w(pkey(it.id).toUpperCase()) : it.id === 'bahira-nidana' ? w('BN') : it.id === 'nidana-uddesa' ? w('NID') : it.id === 'adhikaranasamatha-uddesa' ? w('AS') : false;
+  const own = m ? w(pkey(it.id).toUpperCase()) : it.id === 'bahira-nidana' ? w('BN') : it.id === 'nidana-uddesa' ? w('NID') : it.id === 'adhikaranasamatha-uddesa' ? w('AS') : /^sajjhayana-/.test(it.id) ? w('SAJ') : false;
   return own || (it.kids || []).some(hasTr);
 };
 function drawNav(cur) {
-  const link = it => `<a href="#${it.id}" class="${it.id === cur ? 'on' : ''} ${it.soon ? 'off' : ''}">${esc(tr(it.t))}${it.soon ? `<span class="soon">${tr('ළඟදී')}</span>` : ''}</a>`;
+  const link = it => `<a href="#${it.id}" class="${it.id === cur ? 'on' : ''} ${it.soon ? 'off' : ''}">${esc(navT(it))}${it.soon ? `<span class="soon">${tr('ළඟදී')}</span>` : ''}</a>`;
   const toc = id => `<div class="toc">${tocFor(id).map(([i, t]) => `<a href="#${id}" data-toc="${i}" data-pg="${id}">${esc(tr(t))}</a>`).join('')}</div>`;
   const item = it => {
     const body = it.kids ? `<div class="sub">${it.kids.map(k => link(k) + (k.id === cur && tocFor(k.id) ? toc(k.id) : '')).join('')}</div>` : tocFor(it.id) ? toc(it.id) : '';
@@ -1179,7 +1314,7 @@ function drawNav(cur) {
     const open = navOpen === it.id;
     return `<div class="nx${open ? ' open' : ''}"><div class="nrow">${link(it)}<button class="ntog" data-tog="${it.id}" aria-expanded="${open}" aria-label="${tr(open ? 'හකුළන්න' : 'දිග හරින්න')}"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>${open ? body : ''}</div>`;
   };
-  side.innerHTML = `<a href="#home" class="nhome ${cur === 'home' ? 'on' : ''}">${tr('මුල් පිටුව')}</a>` + NAV.map(g => { const its = g.items.filter(hasTr); return its.length ? `<div class="grp">${tr(g.grp)}</div>${its.map(it => item(it.kids ? { ...it, kids: it.kids.filter(k => hasTr(k) && !(k.soon && ['pacittiya-uddesa', 'sekhiya-uddesa'].includes(it.id))) } : it)).join('')}` : ''; }).join('');
+  side.innerHTML = `<a href="#home" class="nhome ${cur === 'home' ? 'on' : ''}">${tr('මුල් පිටුව')}</a>` + NAV.map(g => { const its = g.items.filter(hasTr); return its.length ? `<div class="grp">${esc(grpT(g))}</div>${its.map(it => item(it.kids ? { ...it, kids: it.kids.filter(k => hasTr(k) && !(k.soon && ['pacittiya-uddesa', 'sekhiya-uddesa'].includes(it.id))) } : it)).join('')}` : ''; }).join('');
 }
 
 let spy;
@@ -2321,6 +2456,9 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     });
     navigator.serviceWorker.ready.then(() => { sw()?.postMessage({ type: 'status' }); ask(); });
     addEventListener('online', ask);
+    // Phone එකේ යෙදුම වසා නොදමා නැවත ඉදිරියට ගත් විට ද පරීක්ෂා කරයි
+    let asked = Date.now();
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - asked > 60000) { asked = Date.now(); ask(); } });
     setInterval(ask, 30 * 60 * 1000);
     $('updBtn').addEventListener('click', () => { sw() ? sw().postMessage({ type: 'check', manual: true, lang }) : reg.update(); });
   }).catch(() => { $('updBtn').hidden = true; });
@@ -2458,8 +2596,8 @@ const buildNames = () => {
     const kids = it.kids && it.kids.length ? it.kids : [it];
     kids.forEach(k => {
       if (!hasTr(k) || k.soon) return;
-      const title = tr(k.t), sub = (k.pl || '').replace(/…/g, ' ').slice(0, 90);
-      const e = { pg: k.id, id: 'main', crumb: it.kids ? tr(it.t) : tr(g.grp), title, sub, n: norm(k.t + ' ' + title + ' ' + (k.pl || '') + ' ' + (k.id.replace(/-/g, ' '))) };
+      const title = navT(k), sub = (k.pl || '').replace(/…/g, ' ').slice(0, 90);
+      const e = { pg: k.id, id: 'main', crumb: it.kids ? tr(it.t) : grpT(g), title, sub, n: norm(k.t + ' ' + title + ' ' + (k.pl || '') + ' ' + (k.id.replace(/-/g, ' '))) };
       e.r = ROM(e.n).s; e.rt = ROM(k.t + ' ' + title).s; N.push(e);
     });
   }));
