@@ -53,6 +53,16 @@ async function page() {
   js = await page(); await js(`document.getElementById('shQs').click()`); await wait(4000);
   f = front(); shot('7-send'); log('Quick Share button opens chooser', /chooser|resolver/i.test(f), f);
   adb('input keyevent BACK'); await wait(1500);
+  // an error report without internet stays on the phone and can be kept as a file or sent
+  await js(`document.getElementById('shClose').click(); location.hash = '#parajika-1'`); await wait(2500);
+  await js(`document.getElementById('repBtn').click(); document.querySelector('#main .canon p, #main .canon li').click(); const n = document.getElementById('repNote'); n.value = 'test ක'; document.getElementById('repSend').click()`); await wait(2500);
+  const rep = await js(`return JSON.parse(localStorage['pm-reports'] || '[]')`);
+  log('report kept offline', rep?.length === 1 && rep[0].page === 'parajika-1' && !!rep[0].quote, rep); shot('7-report');
+  await js(`document.getElementById('repShare').click()`); await wait(3000);
+  f = front(); log('report file: send opens the phone menu', /chooser|resolver/i.test(f), f); adb('input keyevent BACK'); await wait(1500);
+  const kept = sh(`adb shell "run-as ${PKG} sh -c 'cat cache/reports/*.html'"`); log('report file is complete', /PMREPORTS:[A-Za-z0-9+/=]+:END/.test(kept) && kept.includes('test ක'), String(kept.length));
+  await js(`document.getElementById('repSave').click()`); await wait(4000);
+  f = front(); log('report file: save asks where', /documentsui/i.test(f), f); shot('7-save'); adb('input keyevent BACK'); await wait(1500);
   adb(`am force-stop ${PKG}`); adb(`am start -W -n ${PKG}/.MainActivity`); js = await page();
   const LOOK = `return { lang: document.documentElement.lang, hash: location.hash, state: document.readyState, home: !!document.querySelector('.hm-hero'), st: document.getElementById('updStatus')?.textContent, ms: Math.round(performance.now()), load: Math.round(performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd), res: performance.getEntriesByType('resource').length, chosen: localStorage['pm-lang-chosen'], ctl: !!navigator.serviceWorker.controller }`;
   let x; for (let i = 0; i < 12; i++) { await wait(3000); x = await js(LOOK); if (x?.home && x.st) break; }

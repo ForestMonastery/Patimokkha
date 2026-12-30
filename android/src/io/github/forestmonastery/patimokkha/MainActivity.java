@@ -22,10 +22,13 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
+import java.io.OutputStream;
 
 public class MainActivity extends Activity {
     private WebView web;
     private Site site;
+    private static final int SAVE = 1;
+    private String toSave;  // the report file while the person picks where to keep it
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -89,6 +92,22 @@ public class MainActivity extends Activity {
 
     private void failed() { web.evaluateJavascript("window.pmShareFail && pmShareFail()", null); }
 
+    @Override protected void onActivityResult(int req, int result, Intent data) {
+        super.onActivityResult(req, result, data);
+        if (req != SAVE) return;
+        String text = toSave;
+        toSave = null;
+        if (result != RESULT_OK || data == null || data.getData() == null) return;
+        boolean ok = false;
+        if (text != null) try {
+            OutputStream o = getContentResolver().openOutputStream(data.getData());
+            try { o.write(text.getBytes("UTF-8")); ok = true; } finally { o.close(); }
+        } catch (Exception e) { Log.w("Patimokkha", e); }
+        fileDone(ok);
+    }
+
+    private void fileDone(boolean ok) { web.evaluateJavascript("window.pmFileDone && pmFileDone(" + ok + ")", null); }
+
     private void send(boolean bluetooth) {
         String type = bluetooth ? ShareProvider.ZIP_TYPE : ShareProvider.APK_TYPE;
         Uri u = Uri.parse(ShareProvider.BASE + (bluetooth ? ShareProvider.ZIP : ShareProvider.APK));
@@ -121,6 +140,28 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void shareText(final String text) {
             runOnUiThread(new Runnable() { @Override public void run() {
                 open(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null));
+            } });
+        }
+
+        /** Asks where to keep the error reports (phone memory, pen drive ...), writes them there, then calls pmFileDone(ok). */
+        @JavascriptInterface public void saveFile(final String name, final String text) {
+            runOnUiThread(new Runnable() { @Override public void run() {
+                toSave = text;
+                Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("text/html").putExtra(Intent.EXTRA_TITLE, name);
+                try { startActivityForResult(i, SAVE); } catch (RuntimeException e) { Log.w("Patimokkha", e); toSave = null; fileDone(false); }
+            } });
+        }
+
+        /** Hands the error reports to another app (Bluetooth, Quick Share ...). */
+        @JavascriptInterface public void sendFile(String name, String text) {
+            Uri made = null;
+            try { made = ShareProvider.report(MainActivity.this, name, text); } catch (Exception e) { Log.w("Patimokkha", e); }
+            final Uri u = made;
+            runOnUiThread(new Runnable() { @Override public void run() {
+                if (u == null) { fileDone(false); return; }
+                Intent i = new Intent(Intent.ACTION_SEND).setType(ShareProvider.REPORT_TYPE).putExtra(Intent.EXTRA_STREAM, u).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                i.setClipData(ClipData.newRawUri("Patimokkha", u));
+                if (!open(Intent.createChooser(i, null))) fileDone(false);
             } });
         }
 
