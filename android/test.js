@@ -55,7 +55,7 @@ async function page() {
   adb('input keyevent BACK'); await wait(1500);
   // an error report without internet stays on the phone and can be kept as a file or sent
   await js(`document.getElementById('shClose').click(); location.hash = '#parajika-1'`); await wait(2500);
-  await js(`document.getElementById('repBtn').click(); document.querySelector('#main .canon p, #main .canon li').click(); const n = document.getElementById('repNote'); n.value = 'test ක'; document.getElementById('repSend').click()`); await wait(2500);
+  await js(`document.getElementById('repBtn').click(); const n = document.getElementById('repNote'); n.value = 'test ක'; document.getElementById('repSend').click()`); await wait(2500);
   const rep = await js(`return JSON.parse(localStorage['pm-reports'] || '[]')`);
   log('report kept offline', rep?.length === 1 && rep[0].page === 'parajika-1' && !!rep[0].quote, rep); shot('7-report');
   await js(`document.getElementById('repShare').click()`); await wait(3000);

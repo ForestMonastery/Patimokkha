@@ -667,12 +667,14 @@ html:not([lang="si"]) .saj-p{font-family:inherit}
 .rp-at{padding:10px 14px;border-radius:12px;background:var(--bg2);font-size:15px;line-height:1.55}
 .rp-at b,.rp-at small,.rp-at q{display:block}
 .rp-at small{color:var(--ink2);font-size:13.5px}
-.rp-at q{quotes:none;margin-top:6px;max-height:7.8em;overflow:auto;padding-left:10px;border-left:3px solid var(--brand)}
-.rp-other{border:0;padding:8px 2px;background:none;cursor:pointer;font:inherit;font-size:14px;font-weight:600;color:var(--brand)}
-#repForm label{display:block;margin:10px 0 5px;font-size:15px;font-weight:600}
-#repForm textarea,#repForm input{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg)}
+.rp-at q{quotes:none;white-space:pre-line;margin-top:6px;max-height:7.8em;overflow:auto;padding-left:10px;border-left:3px solid var(--brand)}
+.rp-other{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:46px;margin-top:10px;padding:8px 14px;border:1.5px solid var(--brand);border-radius:12px;background:var(--card);cursor:pointer;font:inherit;font-size:15px;font-weight:700;color:var(--brand)}
+.rp-other:hover{background:var(--hl-s)}
+.rp-other svg{flex:none;width:20px;height:20px}
+#repForm label{display:block;margin:16px 0 5px;font-size:15px;font-weight:600}
+#repForm textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg)}
 #repForm textarea{resize:vertical;min-height:96px}
-#repForm textarea:focus,#repForm input:focus{outline:2px solid #f0a868;outline-offset:0}
+#repForm textarea:focus{outline:2px solid #f0a868;outline-offset:0}
 #repForm .btn-pri{margin:16px 0 0}
 #repForm .btn-pri:disabled{opacity:.6}
 .rp-ok{display:flex;align-items:center;gap:10px;margin:4px 0;font-weight:600}
